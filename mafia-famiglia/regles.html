@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAFIA FAMIGLIA – Règles du jeu</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Playfair+Display:ital@0;1&family=Oswald:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ===== STYLES SPÉCIFIQUES À LA PAGE RÈGLES ===== */
+        .rules-card {
+            background: var(--gris-anthracite);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--or-vieilli);
+            border-radius: 20px;
+            padding: 1.5rem;
+        }
+
+        .rules-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: var(--jaune-pale);
+            text-align: center;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            border-bottom: 2px solid var(--or-vieilli);
+            padding-bottom: 0.8rem;
+        }
+
+        .rules-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--or-vieilli);
+            padding-bottom: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: 2px solid var(--or-vieilli);
+            border-radius: 40px;
+            padding: 0.6rem 1.5rem;
+            color: var(--blanc-pur);
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .tab-btn:hover {
+            background: var(--or-vieilli);
+            color: var(--gris-anthracite);
+        }
+
+        .tab-btn.active {
+            background: var(--or-vieilli);
+            color: var(--gris-anthracite);
+            border-color: var(--jaune-pale);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== SECTIONS DE RÈGLES ===== */
+        .rules-section {
+            background: rgba(26, 29, 30, 0.7);
+            border: 2px solid var(--or-vieilli);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .rules-section::before {
+            content: "⚜️";
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 8rem;
+            opacity: 0.05;
+            transform: rotate(15deg);
+            pointer-events: none;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+            border-bottom: 1px solid var(--or-vieilli);
+            padding-bottom: 0.8rem;
+        }
+
+        .section-icon {
+            font-size: 2rem;
+            color: var(--jaune-pale);
+        }
+
+        .section-header h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            color: var(--jaune-pale);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-header h2 span {
+            color: var(--cyan-brume);
+            font-size: 0.9rem;
+            margin-left: 1rem;
+            font-style: italic;
+        }
+
+        .rule-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.2rem;
+            margin-top: 1rem;
+        }
+
+        .rule-card {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--or-vieilli);
+            border-radius: 15px;
+            padding: 1.2rem;
+            transition: transform 0.2s;
+        }
+
+        .rule-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(195, 154, 91, 0.2);
+            border-color: var(--jaune-pale);
+        }
+
+        .rule-card h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--jaune-pale);
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            border-bottom: 1px solid var(--or-vieilli);
+            padding-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .rule-card h3 i {
+            color: var(--or-vieilli);
+            font-size: 1rem;
+        }
+
+        .rule-card p {
+            color: var(--blanc-pur);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 0.8rem;
+        }
+
+        .rule-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .rule-card li {
+            color: var(--cyan-brume);
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+            padding-left: 1.2rem;
+            position: relative;
+        }
+
+        .rule-card li::before {
+            content: "•";
+            color: var(--or-vieilli);
+            position: absolute;
+            left: 0;
+            font-size: 1.2rem;
+        }
+
+        .rule-card li span {
+            color: var(--jaune-pale);
+            font-weight: 600;
+        }
+
+        /* ===== TABLEAUX DE BONUS ===== */
+        .bonus-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+
+        .bonus-table th {
+            background: var(--bleu-nuit);
+            color: var(--jaune-pale);
+            padding: 0.8rem;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            border: 1px solid var(--or-vieilli);
+        }
+
+        .bonus-table td {
+            padding: 0.6rem;
+            font-size: 0.8rem;
+            border: 1px solid var(--or-vieilli);
+            text-align: center;
+            background: rgba(26, 29, 30, 0.8);
+        }
+
+        .bonus-table td:first-child {
+            color: var(--jaune-pale);
+            font-weight: 600;
+        }
+
+        .bonus-positive {
+            color: var(--succes-vert) !important;
+            font-weight: 600;
+        }
+
+        .bonus-negative {
+            color: var(--erreur-rouge) !important;
+            font-weight: 600;
+        }
+
+        /* ===== EXEMPLES INTERACTIFS ===== */
+        .example-box {
+            background: var(--bleu-nuit);
+            border: 2px solid var(--or-vieilli);
+            border-radius: 15px;
+            padding: 1.2rem;
+            margin: 1.5rem 0;
+        }
+
+        .example-title {
+            color: var(--jaune-pale);
+            font-family: 'Cinzel';
+            font-size: 1rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .example-title i {
+            color: var(--cadeau-or);
+        }
+
+        .example-calc {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            padding: 1rem;
+            font-family: monospace;
+            font-size: 0.9rem;
+            color: var(--blanc-pur);
+        }
+
+        .example-calc .formula {
+            color: var(--cyan-brume);
+        }
+
+        .example-calc .result {
+            color: var(--jaune-pale);
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+            border-top: 1px dashed var(--or-vieilli);
+            padding-top: 0.5rem;
+        }
+
+        /* ===== GLOSSAIRE ===== */
+        .glossary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .glossary-item {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--or-vieilli);
+            border-radius: 10px;
+            padding: 1rem;
+        }
+
+        .glossary-term {
+            color: var(--jaune-pale);
+            font-family: 'Cinzel';
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .glossary-def {
+            color: var(--cyan-brume);
+            font-size: 0.8rem;
+            line-height: 1.4;
+        }
+
+        /* ===== ASTUCES ===== */
+        .tips-section {
+            background: linear-gradient(145deg, rgba(195, 154, 91, 0.1), rgba(0, 0, 0, 0.3));
+            border: 2px solid var(--cadeau-or);
+            border-radius: 15px;
+            padding: 1.2rem;
+            margin-top: 1.5rem;
+        }
+
+        .tips-section h3 {
+            color: var(--cadeau-or);
+            font-family: 'Cinzel';
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tips-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .tips-list li {
+            color: var(--blanc-pur);
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .tips-list li::before {
+            content: "💡";
+            position: absolute;
+            left: 0;
+            color: var(--cadeau-or);
+        }
+
+        @media (max-width: 768px) {
+            .glossary-grid {
+                grid-template-columns: 1fr;
+            }
+            .rules-tabs {
+                flex-direction: column;
+            }
+            .tab-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- POPUP -->
+    <div class="action-popup" id="resultPopup">
+        <div class="popup-content">
+            <div class="popup-close-x" onclick="document.getElementById('resultPopup').classList.remove('show')">✕</div>
+            <div class="popup-header">
+                <h3 id="popupTitle">RÈGLES</h3>
+            </div>
+            <div class="popup-message" id="popupMessage"></div>
+            <div class="popup-details" id="popupDetails"></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- TOP BAR -->
+        <div class="top-bar">
+            <div class="left-section">
+                <a href="villes.html" class="ville-actuelle" id="villeActuelle">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Paris</span>
+                    <i class="fas fa-chevron-right" style="font-size: 0.7rem;"></i>
+                </a>
+            </div>
+            
+            <div class="logo-section">
+                <div class="logo-small-img">
+                    <img src="https://i.postimg.cc/VkPh6787/Gemini-Generated-Image-gkkohwgkkohwgkko.png" alt="Mafia Famiglia Logo">
+                </div>
+                <div class="logo-small-text">
+                    MAFIA <span class="family">FAMIGLIA</span>
+                </div>
+            </div>
+
+            <div class="right-controls">
+                <button class="music-btn" id="playMusicBtn"><i class="fas fa-play"></i></button>
+                <div class="lang-switch">
+                    <button class="lang-btn active" onclick="setLang('fr')"><img src="https://flagcdn.com/w20/fr.png" alt="FR"> FR</button>
+                    <button class="lang-btn" onclick="setLang('en')"><img src="https://flagcdn.com/w20/gb.png" alt="EN"> EN</button>
+                    <button class="lang-btn" onclick="setLang('de')"><img src="https://flagcdn.com/w20/de.png" alt="DE"> DE</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MENU -->
+        <div class="menu-grid">
+            <a href="regles.html" class="menu-item active">RÈGLES</a>
+            <a href="recrutement.html" class="menu-item">RECRUTEMENT</a>
+            <a href="production.html" class="menu-item">PRODUCTION</a>
+            <a href="villes.html" class="menu-item">VILLES</a>
+            <a href="famille.html" class="menu-item">FAMILLE</a>
+            <a href="classement.html" class="menu-item">PODIUM</a>
+            <a href="profil.html" class="menu-item">PROFIL</a>
+            <a href="banque.html" class="menu-item">BANQUE</a>
+        </div>
+
+        <!-- BANDE INFO -->
+        <div class="info-band">
+            <div class="info-item round">
+                <i class="fas fa-hourglass-half"></i>
+                <span>Fin du round :</span>
+                <span class="round-timer" id="roundTimer">14j 12h 20m</span>
+            </div>
+            <div class="info-item cadeaux">
+                <span class="cadeau-icon">🎁</span>
+                <div class="cadeau-text">
+                    <span class="cadeau-titre">Cadeaux du round</span>
+                    <span class="cadeau-valeur">10 000 💎</span>
+                </div>
+                <span class="cadeau-icon">🎁</span>
+            </div>
+            <div class="info-item bonus">
+                <i class="fas fa-gem"></i>
+                <span>Bonus diamonds dans :</span>
+                <span class="bonus-timer" id="bonusTimer">59:59</span>
+            </div>
+        </div>
+
+        <!-- GRILLE PRINCIPALE -->
+        <div class="dashboard-grid">
+            <!-- FICHE JOUEUR GAUCHE -->
+            <div class="player-card">
+                <div class="player-header">
+                    <div class="player-avatar" id="playerAvatar">VL</div>
+                    <div class="player-info">
+                        <h3 id="playerName">VitoLuciano</h3>
+                        <div class="famille" id="playerFamily">Famiglia Noctera</div>
+                        <div class="role-palier" id="playerGrade">Capo • P2</div>
+                    </div>
+                </div>
+
+                <div class="stat-row">
+                    <span>💰 Argent</span>
+                    <span class="stat-value" id="playerMoney">1 245 000 $</span>
+                </div>
+                <div class="stat-row">
+                    <span>💎 Diamonds</span>
+                    <span class="stat-value" id="playerDiamonds">3 500</span>
+                </div>
+                <div class="stat-row">
+                    <span>💎 VIP</span>
+                    <span class="stat-value" id="playerVip">1 200</span>
+                </div>
+
+                <div class="section-title">ARMES & ARMURES</div>
+                <div class="ressource-item"><span class="label">9mm</span> <span class="value" id="stock9mm">1 000</span></div>
+                <div class="ressource-item"><span class="label">AK47</span> <span class="value" id="stockAK47">540</span></div>
+                <div class="ressource-item"><span class="label">Thompson T1</span> <span class="value" id="stockThompson">820</span></div>
+                <div class="ressource-item"><span class="label">Gilets pare-balles</span> <span class="value" id="stockGiletsSimples">980</span></div>
+                <div class="ressource-item"><span class="label">Gilets renforcés</span> <span class="value" id="stockGiletsRenforces">420</span></div>
+
+                <div class="section-title">HOMMES</div>
+                <div class="ressource-item"><span class="label">Garde du corps</span> <span class="value" id="stockGardes">2 500</span></div>
+                <div class="ressource-item"><span class="label">Gangsters</span> <span class="value" id="stockGangsters">3 200</span></div>
+                <div class="ressource-item"><span class="label">Tueurs</span> <span class="value" id="stockTueurs">1 800</span></div>
+
+                <div class="section-title">TRAVAILLEURS</div>
+                <div class="ressource-item"><span class="label">Braqueurs</span> <span class="value" id="stockBraqueurs">890</span></div>
+                <div class="ressource-item"><span class="label">Tricheurs</span> <span class="value" id="stockTricheurs">450</span></div>
+                <div class="ressource-item"><span class="label">Faussaires</span> <span class="value" id="stockFaussaires">380</span></div>
+
+                <div class="section-title">RESSOURCES</div>
+                <div class="ressource-item"><span class="label">Vans</span> <span class="value" id="stockVans">24</span></div>
+                <div class="ressource-item"><span class="label">Tabac</span> <span class="value" id="stockTabac">1 200</span></div>
+                <div class="ressource-item"><span class="label">Alcool</span> <span class="value" id="stockAlcool">950</span></div>
+                
+                <div class="stat-row" style="margin-top: 1rem;">
+                    <span>Revenu horaire</span>
+                    <span class="stat-value" id="revenuHoraire">+ 172 000 $</span>
+                </div>
+            </div>
+
+            <!-- PARTIE DROITE : RÈGLES -->
+            <div class="rules-card">
+                <h1 class="rules-title">⚜️ RÈGLES DU JEU ⚜️</h1>
+
+                <!-- ONGLETS -->
+                <div class="rules-tabs">
+                    <button class="tab-btn active" onclick="switchRulesTab('general')">📜 GÉNÉRAL</button>
+                    <button class="tab-btn" onclick="switchRulesTab('economie')">💰 ÉCONOMIE</button>
+                    <button class="tab-btn" onclick="switchRulesTab('combat')">⚔️ COMBAT</button>
+                    <button class="tab-btn" onclick="switchRulesTab('villes')">🏙️ VILLES</button>
+                    <button class="tab-btn" onclick="switchRulesTab('familles')">👪 FAMILLES</button>
+                    <button class="tab-btn" onclick="switchRulesTab('glossaire')">📚 GLOSSAIRE</button>
+                </div>
+
+                <!-- TAB GÉNÉRAL -->
+                <div id="tab-general" class="tab-content active">
+                    <div class="rules-section">
+                        <div class="section-header">
+                            <div class="section-icon">🎯</div>
+                            <h2>Objectif du jeu <span>Devenir le Parrain suprême</span></h2>
+                        </div>
+                        <p style="color: var(--blanc-pur); font-size: 1rem; margin-bottom: 1.5rem;">
+                            Dans Mafia Famiglia, vous incarnez un membre d'une famille mafieuse. Votre objectif est de développer votre empire, recruter des hommes, produire des ressources, conquérir des villes et devenir la famille la plus puissante.
+                        </p>
+                        
+                        <div class="rule-grid">
+                            <div class="rule-card">
+                                <h3><i class="fas fa-coins"></i> Richesse</h3>
+                                <p>Accumulez de l'argent et des diamants pour agrandir votre organisation.</p>
+                                <ul>
+                                    <li><span>💰 Argent</span> : Acheter des équipements, payer vos hommes</li>
+                                    <li><span>💎 Diamants</span> : Recrutement spécial, déplacements, bonus</li>
+                                    <li><span>💎 VIP</span> : Diamants premium pour actions exclusives</li>
+                                </ul>
+                            </div>
+
+                            <div class="rule-card">
+                                <h3><i class="fas fa-users"></i> Hiérarchie</h3>
+                                <p>Grimpez les échelons de la famille.</p>
+                                <ul>
+                                    <li><span>Soldat</span> : Niveau 1-10</li>
+                                    <li><span>Capo</span> : Niveau 11-25</li>
+                                    <li><span>Sous-Chef</span> : Niveau 26-40</li>
+                                    <li><span>Chef</span> : Niveau 41-60</li>
+                                    <li><span>Parrain</span> : Niveau 61+</li>
+                                </ul>
+                            </div>
+
+                            <div class="rule-card">
+                                <h3><i class="far fa-clock"></i> Rounds</h3>
+                                <p>Chaque round dure 14 jours. À la fin, les récompenses sont distribuées selon le classement.</p>
+                                <ul>
+                                    <li>Top 10 : <span>10 000 💎</span></li>
+                                    <li>Top 25 : <span>5 000 💎</span></li>
+                                    <li>Top 50 : <span>2 000 💎</span></li>
+                                    <li>Bonus horaire : <span>100 💎</span> toutes les heures</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="example-box">
+                        <div class="example-title">
+                            <i class="fas fa-calculator"></i> Exemple de progression
+                        </div>
+                        <div class="example-calc">
+                            <div class="formula">XP gagnée = Actions × Coefficient</div>
+                            <div>• Recrutement : +50 XP</div>
+                            <div>• Production : +20 XP</div>
+                            <div>• Combat gagné : +100 XP</div>
+                            <div>• Ville conquise : +500 XP</div>
+                            <div class="result">Pour passer niveau 32 → 33 : besoin de 8,500 XP</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB ÉCONOMIE -->
+                <div id="tab-economie" class="tab-content">
+                    <div class="rules-section">
+                        <div class="section-header">
+                            <div class="section-icon">💰</div>
+                            <h2>Système économique <span>Produire, acheter, vendre</span></h2>
+                        </div>
+
+                        <h3 style="color: var(--jaune-pale); margin: 1.5rem 0 1rem;">📊 Les ressources</h3>
+                        <div class="rule-grid">
+                            <div class="rule-card">
+                                <h3><i class="fas fa-gun"></i> Armes</h3>
+                                <ul>
+                                    <li><span>9mm</span> : Achat 500$ / Vente 400$</li>
+                                    <li><span>AK47</span> : Achat 1 200$ / Vente 1 000$</li>
+                                    <li><span>Thompson T1</span> : Achat 2 500$ / Vente 2 000$</li>
+                                </ul>
+                                <p style="margin-top: 0.5rem;">Les armes sont utilisées pour équiper vos hommes et gagner des combats.</p>
+                            </div>
+
+                            <div class="rule-card">
+                                <h3><i class="fas fa-shield-halved"></i> Armures</h3>
+                                <ul>
+                                    <li><span>Gilet simple</span> : Achat 500$ / Vente 400$</li>
+                                    <li><span>Gilet renforcé</span> : Achat 800$ / Vente 600$</li>
+                                </ul>
+                                <p>Protège vos hommes et réduit les pertes.</p>
+                            </div>
+
+                            <div class="rule-card">
+                                <h3><i class="fas fa-truck"></i> Ressources</h3>
+                                <ul>
+                                    <li><span>Vans</span> : Achat 300 000$ / Vente 200 000$</li>
+                                    <li><span>Tabac</span> : Achat 5$ / Vente 3$</li>
+                                    <li><span>Alcool</span> : Achat 10$ / Vente 8$</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <h3 style="color: var(--jaune-pale); margin: 2rem 0 1rem;">👥 Les travailleurs</h3>
+                        <div class="rule-grid">
+                            <div class="rule-card">
+                                <h3><i class="fas fa-mask"></i> Braqueurs</h3>
+                                <p><span>Production</span> : 154 000$ par opération</p>
+                                <p><span>Perte</span> : Variable selon bonus</p>
+                                <p><span>Coût</span> : 100 💎</p>
+                            </div>
+
+                            <div class="rule-card">
+                                <h3><i class="fas fa-chess-queen"></i> Tricheurs</h3>
+                                <p><span>Production</span> : 123 200$ par opération</p>
+                                <p><span>Perte</span> : Variable selon bonus</p>
+                                <p><span>Coût</span> : 100 💎</p>
+                            </div>
+
+                            <div class="rule-card">
+                                <h3><i class="fas fa-print"></i> Faussaires</h3>
+                                <p><span>Production</span> : 222 180$ par opération</p>
+                                <p><span>Perte</span> : Variable selon bonus</p>
+                                <p><span>Coût</span> : 100 💎</p>
+                            </div>
+                        </div>
+
+                        <div class="example-box">
+                            <div class="example-title">
+                                <i class="fas fa-calculator"></i> Calcul de production
+                            </div>
+                            <div class="example-calc">
+                                <div class="formula">Gain final = Gain de base × Bonus × Quantité</div>
+                                <div>Exemple : 10 Braqueurs avec +25% de bonus</div>
+                                <div>• Gain de base : 154 000$ × 10 = 1 540 000$</div>
+                                <div>• Bonus : +25% = 1 540 000$ × 1.25 = 1 925 000$</div>
+                                <div>• Perte de travailleurs : 10 × (2% - bonus) = 10 × 1.5% = 15 travailleurs</div>
+                                <div class="result">Gain net : 1 925 000$ - (15 × 1 000$) = 1 910 000$</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB COMBAT -->
+                <div id="tab-combat" class="tab-content">
+                    <div class="rules-section">
+                        <div class="section-header">
+                            <div class="section-icon">⚔️</div>
+                            <h2>Système de combat <span>Affrontez les autres familles</span></h2>
+                        </div>
+
+                        <div class="rule-grid">
+                            <div class="rule-card">
+                                <h3><i class="fas fa-users"></i> Hommes</h3>
+                                <ul>
+                                    <li><span>Gardes du corps</span> : Défense</li>
+                                    <li><span>Gangsters</span> : Attaque/neutralisation</li>
+                                    <li><span>Tueurs</span> : Élimination d'élite</li>
+                                </ul>
+                            </div>
+
+                            <div class="rule-card">
+                                <h3><i class="fas fa-calculator"></i> Calcul de force</h3>
+                                <p>Force totale = (Nombre × Efficacité) + Bonus</p>
+                                <ul>
+                                    <li><span>Gardes</span> : Efficacité 1.0 en défense</li>
+                                    <li><span>Gangsters</span> : Efficacité 1.2 en attaque</li>
+                                    <li><span>Tueurs</span> : Efficacité 1.5</li>
+                                </ul>
+                            </div>
+
+                            <div class="rule-card">
+                                <h3><i class="fas fa-skull"></i> Pertes</h3>
+                                <p>Les pertes dépendent de la différence de force :</p>
+                                <ul>
+                                    <li>Victoire écrasante : <span>-5%</span></li>
+                                    <li>Victoire serrée : <span>-15%</span></li>
+                                    <li>Défaite : <span>-30%</span></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="bonus-table" style="margin-top: 1.5rem;">
+                            <table class="bonus-table">
+                                <tr>
+                                    <th>Différence de force</th>
+                                    <th>Résultat</th>
+                                    <th>Pertes</th>
+                                </tr>
+                                <tr>
+                                    <td>+50% ou plus</td>
+                                    <td class="bonus-positive">Victoire écrasante</td>
+                                    <td class="bonus-positive">-5%</td>
+                                </tr>
+                                <tr>
+                                    <td>+10% à +49%</td>
+                                    <td class="bonus-positive">Victoire</td>
+                                    <td class="bonus-negative">-10%</td>
+                                </tr>
+                                <tr>
+                                    <td>-9% à +9%</td>
+                                    <td>Égalité</td>
+                                    <td class="bonus-negative">-15%</td>
+                                </tr>
+                                <tr>
+                                    <td>-10% à -49%</td>
+                                    <td class="bonus-negative">Défaite</td>
+                                    <td class="bonus-negative">-20%</td>
+                                </tr>
+                                <tr>
+                                    <td>-50% ou moins</td>
+                                    <td class="bonus-negative">Défaite écrasante</td>
+                                    <td class="bonus-negative">-30%</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB VILLES -->
+                <div id="tab-villes" class="tab-content">
+                    <div class="rules-section">
+                        <div class="section-header">
+                            <div class="section-icon">🏙️</div>
+                            <h2>Système de villes <span>Conquérez et dominez</span></h2>
+                        </div>
+
+                        <div class="rule-grid">
+                            <div class="rule-card">
+                                <h3><i class="fas fa-map-marker-alt"></i> Villes disponibles</h3>
+                                <ul>
+                                    <li><span>Paris</span> : +5% Gardes, +10% Faussaires</li>
+                                    <li><span>New York</span> : +8% Gangsters, +12% Braqueurs</li>
+                                    <li><span>Las Vegas</span> : +5% Tueurs, +15% Tricheurs</li>
+                                    <li><span>Sicile</span> : +5% Gardes, +10% Tueurs, +5% Faussaires</li>
+                                </ul>
+                            </div>
+
+                            <div class="rule-card">
+                                <h3><i class="fas fa-rocket"></i> Déplacement</h3>
+                                <p>Changer de ville coûte <span>5 💎</span></p>
+                                <p>Le déplacement est instantané</p>
+                                <p>Les bonus s'appliquent immédiatement</p>
+                            </div>
+                        </div>
+
+                        <div class="bonus-table">
+                            <table class="bonus-table">
+                                <tr>
+                                    <th>Ville</th>
+                                    <th>Gardes</th>
+                                    <th>Gangsters</th>
+                                    <th>Tueurs</th>
+                                    <th>Braqueurs</th>
+                                    <th>Tricheurs</th>
+                                    <th>Faussaires</th>
+                                </tr>
+                                <tr>
+                                    <td>Paris</td>
+                                    <td class="bonus-positive">+5%</td>
+                                    <td>-</td>
+                                    <td>-</td>
+                                    <td>-</td>
+                                    <td>-</td>
+                                    <td class="bonus-positive">+10%</td>
+                                </tr>
+                                <tr>
+                                    <td>New York</td>
+                                    <td>-</td>
+                                    <td class="bonus-positive">+8%</td>
+                                    <td>-</td>
+                                    <td class="bonus-positive">+12%</td>
+                                    <td>-</td>
+                                    <td>-</td>
+                                </tr>
+                                <tr>
+                                    <td>Las Vegas</td>
+                                    <td>-</td>
+                                    <td>-</td>
+                                    <td class="bonus-positive">+5%</td>
+                                    <td>-</td>
+                                    <td class="bonus-positive">+15%</td>
+                                    <td>-</td>
+                                </tr>
+                                <tr>
+                                    <td>Sicile</td>
+                                    <td class="bonus-positive">+5%</td>
+                                    <td>-</td>
+                                    <td class="bonus-positive">+10%</td>
+                                    <td>-</td>
+                                    <td>-</td>
+                                    <td class="bonus-positive">+5%</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB FAMILLES -->
+                <div id="tab-familles" class="tab-content">
+                    <div class="rules-section">
+                        <div class="section-header">
+                            <div class="section-icon">👪</div>
+                            <h2>Les familles <span>Choisissez votre clan</span></h2>
+                        </div>
+
+                        <div class="bonus-table">
+                            <table class="bonus-table">
+                                <tr>
+                                    <th>Famille</th>
+                                    <th>Gardes</th>
+                                    <th>Gangsters</th>
+                                    <th>Tueurs</th>
+                                    <th>Braqueurs</th>
+                                    <th>Tricheurs</th>
+                                    <th>Faussaires</th>
+                                </tr>
+                                <tr>
+                                    <td>Noctera</td>
+                                    <td class="bonus-positive">+10%</td>
+                                    <td class="bonus-positive">+5%</td>
+                                    <td>-</td>
+                                    <td>-</td>
+                                    <td class="bonus-positive">+5%</td>
+                                    <td class="bonus-positive">+10%</td>
+                                </tr>
+                                <tr>
+                                    <td>Dravello</td>
+                                    <td>-</td>
+                                    <td class="bonus-positive">+10%</td>
+                                    <td class="bonus-positive">+15%</td>
+                                    <td class="bonus-positive">+10%</td>
+                                    <td>-</td>
+                                    <td>-</td>
+                                </tr>
+                                <tr>
+                                    <td>Bellarco</td>
+                                    <td class="bonus-positive">+5%</td>
+                                    <td>-</td>
+                                    <td class="bonus-positive">+5%</td>
+                                    <td class="bonus-positive">+15%</td>
+                                    <td class="bonus-positive">+10%</td>
+                                    <td>-</td>
+                                </tr>
+                                <tr>
+                                    <td>Valtorio</td>
+                                    <td class="bonus-positive">+15%</td>
+                                    <td class="bonus-positive">+10%</td>
+                                    <td>-</td>
+                                    <td>-</td>
+                                    <td>-</td>
+                                    <td class="bonus-positive">+5%</td>
+                                </tr>
+                                <tr>
+                                    <td>Montelaro</td>
+                                    <td>-</td>
+                                    <td class="bonus-positive">+5%</td>
+                                    <td class="bonus-positive">+10%</td>
+                                    <td class="bonus-positive">+5%</td>
+                                    <td class="bonus-positive">+15%</td>
+                                    <td>-</td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <div class="tips-section">
+                            <h3><i class="fas fa-lightbulb"></i> Astuces de combinaison</h3>
+                            <ul class="tips-list">
+                                <li><span>Noctera + Paris</span> : Idéal pour les Faussaires (jusqu'à +20%)</li>
+                                <li><span>Dravello + New York</span> : Parfait pour les Braqueurs (+22%)</li>
+                                <li><span>Montelaro + Las Vegas</span> : Optimise les Tricheurs (+30%)</li>
+                                <li><span>Valtorio + Sicile</span> : Spécialiste en Gardes (+20%)</li>
+                                <li><span>Bellarco</span> : Bon équilibre général</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB GLOSSAIRE -->
+                <div id="tab-glossaire" class="tab-content">
+                    <div class="rules-section">
+                        <div class="section-header">
+                            <div class="section-icon">📚</div>
+                            <h2>Glossaire <span>Tous les termes expliqués</span></h2>
+                        </div>
+
+                        <div class="glossary-grid">
+                            <div class="glossary-item">
+                                <div class="glossary-term">Capo</div>
+                                <div class="glossary-def">Chef de rang intermédiaire dans la hiérarchie mafieuse</div>
+                            </div>
+                            <div class="glossary-item">
+                                <div class="glossary-term">Parrain</div>
+                                <div class="glossary-def">Plus haut grade, chef suprême de la famille</div>
+                            </div>
+                            <div class="glossary-item">
+                                <div class="glossary-term">Soldat</div>
+                                <div class="glossary-def">Membre de base, exécutant</div>
+                            </div>
+                            <div class="glossary-item">
+                                <div class="glossary-term">Faussaire</div>
+                                <div class="glossary-def">Spécialiste de la contrefaçon, produit de faux billets</div>
+                            </div>
+                            <div class="glossary-item">
+                                <div class="glossary-term">Braqueur</div>
+                                <div class="glossary-def">Spécialiste des vols à main armée</div>
+                            </div>
+                            <div class="glossary-item">
+                                <div class="glossary-term">Tricheur</div>
+                                <div class="glossary-def">Maître de la manipulation et des jeux d'argent</div>
+                            </div>
+                            <div class="glossary-item">
+                                <div class="glossary-term">Tueur</div>
+                                <div class="glossary-def">Assassin professionnel, élimination d'élite</div>
+                            </div>
+                            <div class="glossary-item">
+                                <div class="glossary-term">Gangster</div>
+                                <div class="glossary-def">Homme de main polyvalent</div>
+                            </div>
+                            <div class="glossary-item">
+                                <div class="glossary-term">Garde du corps</div>
+                                <div class="glossary-def">Protection rapprochée</div>
+                            </div>
+                            <div class="glossary-item">
+                                <div class="glossary-term">Diamants (💎)</div>
+                                <div class="glossary-def">Monnaie premium, s'obtient par bonus, récompenses, achats</div>
+                            </div>
+                            <div class="glossary-item">
+                                <div class="glossary-term">VIP</div>
+                                <div class="glossary-def">Diamants spéciaux pour actions exclusives</div>
+                            </div>
+                            <div class="glossary-item">
+                                <div class="glossary-term">Round</div>
+                                <div class="glossary-def">Période de 14 jours, classement et récompenses à la fin</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION ASTUCES GÉNÉRALES -->
+                <div class="tips-section">
+                    <h3><i class="fas fa-crown"></i> Devenir le Parrain suprême</h3>
+                    <ul class="tips-list">
+                        <li><span>Débutant</span> : Concentrez-vous sur le recrutement de base et les productions simples</li>
+                        <li><span>Intermédiaire</span> : Combinez les bonus de ville et famille pour maximiser vos gains</li>
+                        <li><span>Expert</span> : Planifiez vos attaques selon les forces/faiblesses des autres familles</li>
+                        <li><span>Connectez-vous régulièrement</span> pour récupérer le bonus horaire de 100 💎</li>
+                        <li><span>Le classement</span> rapporte gros : visez le top 10 pour les meilleures récompenses</li>
+                        <li><span>Protégez vos travailleurs</span> : Les pertes peuvent être lourdes si vous produisez trop</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- BARRE SOCIALE -->
+        <div class="social-bar">
+            <div class="social-links">
+                <a href="#" class="social-link" onclick="alert('Rejoignez notre Discord !')">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/discord.svg" alt="Discord" width="20" height="20" style="filter: invert(1);"> Discord
+                </a>
+                <a href="#" class="social-link" onclick="alert('Suivez-nous sur Facebook !')">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/facebook.svg" alt="Facebook" width="20" height="20" style="filter: invert(1);"> Facebook
+                </a>
+            </div>
+            <div class="parrainage-box">
+                <span>🎁 Parrainage</span>
+                <span>Invite un ami → 500 💎 + 1M$</span>
+                <button class="parrainage-btn" onclick="alert('Lien de parrainage copié !')">INVITER</button>
+            </div>
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="audio/mafia-theme.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="state.js"></script>
+    <script>
+        // Vérifier connexion
+        const player = GameState.getCurrentPlayer();
+        if (!player) {
+            window.location.href = 'index.html';
+        }
+
+        // Mettre à jour la fiche joueur
+        DisplayUtils.updatePlayerCard();
+
+        // Changer d'onglet
+        function switchRulesTab(tabId) {
+            // Cacher tous les onglets
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Enlever la classe active de tous les boutons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Activer l'onglet sélectionné
+            document.getElementById(`tab-${tabId}`).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function setLang(lang) {
+            // À implémenter si besoin
+        }
+    </script>
+</body>
+</html>

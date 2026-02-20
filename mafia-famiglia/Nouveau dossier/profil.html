@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAFIA FAMIGLIA – Profil & Succès</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Playfair+Display:ital@0;1&family=Oswald:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bleu-nuit: #152226;
+            --gris-anthracite: #1A1D1E;
+            --or-vieilli: #C39A5B;
+            --cyan-brume: #4A6B70;
+            --rouge-sang: #B22222;
+            --blanc-pur: #FFFFFF;
+            --erreur-rouge: #FF4444;
+            --succes-vert: #2E7D32;
+            --cadeau-or: #FFD700;
+            
+            /* Couleurs des familles */
+            --noctera: #4A6B70;
+            --dravello: #8B4513;
+            --bellarco: #2C3E50;
+            --valtorio: #800020;
+            --montelaro: #556B2F;
+        }
+
+        body {
+            font-family: 'Playfair Display', serif;
+            background-color: var(--bleu-nuit);
+            color: var(--blanc-pur);
+            min-height: 100vh;
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        /* Fond d'écran avec 15% d'opacité */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://i.postimg.cc/cCp3Nsnf/Ultra-realistic-cinematic-poster-of-1920s-mafia-city-street-at-night-vintage-gangster-atmosphere-d.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            opacity: 0.15;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== AUDIO ===== */
+        audio {
+            display: none;
+        }
+
+        /* ===== TOP BAR ===== */
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            padding: 0.8rem 1.5rem;
+            background: rgba(26, 29, 30, 0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 50px;
+            border: 2px solid var(--or-vieilli);
+            position: relative;
+        }
+
+        .left-section {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex: 1;
+        }
+
+        .ville-actuelle {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--or-vieilli);
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .ville-actuelle i {
+            color: var(--or-vieilli);
+            font-size: 1.2rem;
+        }
+
+        .logo-section {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            z-index: 10;
+        }
+
+        .logo-small-img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 2px solid var(--or-vieilli);
+            overflow: hidden;
+        }
+
+        .logo-small-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .logo-small-text {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--or-vieilli);
+            letter-spacing: 2px;
+        }
+
+        .logo-small-text .family {
+            color: var(--or-vieilli);
+        }
+
+        .right-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-left: auto;
+            flex: 1;
+            justify-content: flex-end;
+        }
+
+        .music-btn {
+            background: transparent;
+            border: 2px solid var(--or-vieilli);
+            color: var(--or-vieilli);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+        }
+
+        .music-btn:hover {
+            background: var(--or-vieilli);
+            color: var(--gris-anthracite);
+            transform: scale(1.1);
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 0.3rem;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 2px solid var(--or-vieilli);
+            border-radius: 40px;
+            padding: 0.2rem 0.7rem;
+            color: var(--or-vieilli);
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            gap: 0.2rem;
+        }
+
+        .lang-btn img {
+            width: 16px;
+            height: 11px;
+            border-radius: 2px;
+            object-fit: cover;
+        }
+
+        .lang-btn.active {
+            background: var(--or-vieilli);
+            color: var(--gris-anthracite);
+        }
+
+        /* ===== MENU SANS BOUTIQUE ===== */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .menu-item {
+            background: rgba(26, 29, 30, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--or-vieilli);
+            border-radius: 16px;
+            padding: 0.6rem 0.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--or-vieilli);
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            transition: 0.2s;
+            text-align: center;
+        }
+
+        .menu-item:hover {
+            background: var(--or-vieilli);
+            color: var(--gris-anthracite);
+            border-color: var(--or-vieilli);
+            transform: translateY(-2px);
+        }
+
+        .menu-item.active {
+            background: var(--or-vieilli);
+            color: var(--gris-anthracite);
+            border-color: var(--or-vieilli);
+        }
+
+        /* ===== BANDE INFO ===== */
+        .info-band {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 0.8rem 1.5rem;
+            background: rgba(26, 29, 30, 0.7);
+            backdrop-filter: blur(8px);
+            border: 2px solid var(--or-vieilli);
+            border-radius: 50px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(195, 154, 91, 0.3);
+        }
+
+        .info-item.round {
+            color: var(--or-vieilli);
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .round-timer {
+            font-family: monospace;
+            font-size: 1rem;
+            color: var(--or-vieilli);
+            font-weight: 900;
+        }
+
+        .info-item.cadeaux {
+            background: linear-gradient(145deg, rgba(255, 215, 0, 0.2), rgba(178, 34, 34, 0.2));
+            border: 2px solid var(--cadeau-or);
+            animation: flashCadeauDoux 10s infinite;
+        }
+
+        @keyframes flashCadeauDoux {
+            0% { border-color: var(--cadeau-or); }
+            50% { border-color: var(--or-vieilli); }
+            100% { border-color: var(--cadeau-or); }
+        }
+
+        .cadeau-icon {
+            font-size: 1.3rem;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        .cadeau-valeur {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: var(--or-vieilli);
+        }
+
+        .info-item.bonus {
+            color: var(--or-vieilli);
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .bonus-timer {
+            font-family: monospace;
+            font-size: 1.2rem;
+            color: var(--or-vieilli);
+            font-weight: 900;
+        }
+
+        /* ===== GRILLE 2 COLONNES ===== */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 230px 1fr;
+            gap: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* ===== FICHE JOUEUR GAUCHE EXACTE ===== */
+        .player-card {
+            background: var(--gris-anthracite);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--or-vieilli);
+            border-radius: 20px;
+            padding: 1.2rem;
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+
+        .player-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+            border-bottom: 1px solid var(--or-vieilli);
+            padding-bottom: 0.8rem;
+        }
+
+        .player-avatar {
+            width: 48px;
+            height: 48px;
+            background: var(--or-vieilli);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 900;
+            border: 2px solid var(--blanc-pur);
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--gris-anthracite);
+        }
+
+        .player-avatar:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px var(--or-vieilli);
+        }
+
+        .player-info h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            color: var(--or-vieilli);
+        }
+
+        .player-info .famille {
+            color: var(--or-vieilli);
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-top: 0.15rem;
+        }
+
+        .player-info .role-palier {
+            color: var(--cyan-brume);
+            font-size: 0.65rem;
+            margin-top: 0.1rem;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            background: var(--bleu-nuit);
+            padding: 0.4rem 0.6rem;
+            border-radius: 6px;
+            margin-bottom: 0.25rem;
+            border-left: 2px solid var(--or-vieilli);
+            font-size: 0.75rem;
+            color: var(--or-vieilli);
+        }
+
+        .stat-value {
+            color: var(--or-vieilli);
+            font-weight: 600;
+        }
+
+        .section-title {
+            color: var(--or-vieilli);
+            font-family: 'Cinzel';
+            font-size: 0.85rem;
+            margin: 0.8rem 0 0.4rem;
+            border-bottom: 1px solid var(--or-vieilli);
+            padding-bottom: 0.15rem;
+        }
+
+        .ressource-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.25rem 0;
+            font-size: 0.7rem;
+            border-bottom: 1px solid var(--cyan-brume);
+        }
+
+        .ressource-item .value {
+            color: var(--or-vieilli);
+            font-weight: 600;
+        }
+
+        .ressource-item .label {
+            color: var(--cyan-brume);
+        }
+
+        /* ===== CONTENU PRINCIPAL DROIT ===== */
+        .main-content {
+            background: var(--gris-anthracite);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--or-vieilli);
+            border-radius: 20px;
+            padding: 1.2rem;
+        }
+
+        .page-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: var(--or-vieilli);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            border-bottom: 2px solid var(--or-vieilli);
+            padding-bottom: 0.8rem;
+        }
+
+        /* ===== STYLE DE PROGRESSION COMME BANDE INFO ===== */
+        .progression-section {
+            background: rgba(26, 29, 30, 0.7);
+            border: 2px solid var(--or-vieilli);
+            border-radius: 50px;
+            padding: 1rem 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .progression-text {
+            font-family: 'Cinzel', serif;
+            color: var(--or-vieilli);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .progression-bar-container {
+            flex: 1;
+            margin: 0 2rem;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 40px;
+            height: 20px;
+            border: 1px solid var(--or-vieilli);
+            overflow: hidden;
+        }
+
+        .progression-fill {
+            height: 100%;
+            width: 60%;
+            background: linear-gradient(90deg, var(--or-vieilli), #E5B73B);
+            border-radius: 40px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--gris-anthracite);
+        }
+
+        .progression-xp {
+            font-family: 'Cinzel', serif;
+            color: var(--or-vieilli);
+            font-weight: 900;
+            font-size: 1.2rem;
+            text-shadow: 0 0 10px rgba(195,154,91,0.3);
+        }
+
+        /* ===== SUCCÈS (30/30) ===== */
+        .success-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .success-card {
+            background: rgba(26, 29, 30, 0.6);
+            border: 2px solid;
+            border-radius: 15px;
+            padding: 1rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .success-card.completed {
+            border-color: var(--or-vieilli);
+            background: linear-gradient(145deg, rgba(195,154,91,0.1), rgba(0,0,0,0.3));
+        }
+
+        .success-card:not(.completed) {
+            border-color: var(--cyan-brume);
+            opacity: 0.8;
+        }
+
+        .success-name {
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            color: var(--or-vieilli);
+            margin-bottom: 0.3rem;
+        }
+
+        .success-desc {
+            font-size: 0.75rem;
+            color: var(--cyan-brume);
+            margin-bottom: 0.5rem;
+        }
+
+        .success-reward {
+            display: flex;
+            gap: 0.8rem;
+            font-size: 0.7rem;
+            color: var(--or-vieilli);
+        }
+
+        .success-check {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            color: var(--succes-vert);
+            font-size: 1rem;
+        }
+
+        /* ===== BARRE SOCIALE ===== */
+        .social-bar {
+            margin-top: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            background: var(--gris-anthracite);
+            backdrop-filter: blur(8px);
+            border-radius: 40px;
+            padding: 0.6rem 1.2rem;
+            border: 1px solid var(--or-vieilli);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            background: transparent;
+            border: 2px solid var(--or-vieilli);
+            border-radius: 40px;
+            padding: 0.3rem 0.8rem;
+            color: var(--or-vieilli);
+            text-decoration: none;
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            transition: 0.2s;
+        }
+
+        .social-link:hover {
+            background: var(--or-vieilli);
+            color: var(--gris-anthracite);
+        }
+
+        .parrainage-box {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: var(--bleu-nuit);
+            border-radius: 40px;
+            padding: 0.25rem 0.8rem;
+        }
+
+        .parrainage-box span {
+            color: var(--or-vieilli);
+            font-weight: 600;
+            font-size: 0.7rem;
+        }
+
+        .parrainage-btn {
+            background: var(--rouge-sang);
+            border: none;
+            color: white;
+            padding: 0.25rem 0.8rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid var(--or-vieilli);
+        }
+
+        .parrainage-btn:hover {
+            background: #8b1a1a;
+        }
+
+        @media (max-width: 1024px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            .success-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .progression-section {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            .progression-bar-container {
+                margin: 0;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <audio id="bgMusic" loop preload="auto">
+        <source src="audio/ta-musique.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <!-- TOP BAR -->
+        <div class="top-bar">
+            <div class="left-section">
+                <div class="ville-actuelle">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span data-i18n="ville">New York</span>
+                </div>
+            </div>
+            
+            <div class="logo-section">
+                <div class="logo-small-img">
+                    <img src="https://i.postimg.cc/VkPh6787/Gemini-Generated-Image-gkkohwgkkohwgkko.png" alt="Mafia Famiglia Logo">
+                </div>
+                <div class="logo-small-text">
+                    <span data-i18n="mafia">MAFIA</span> <span class="family" data-i18n="famiglia">FAMIGLIA</span>
+                </div>
+            </div>
+
+            <div class="right-controls">
+                <button class="music-btn" id="playMusicBtn">
+                    <i class="fas fa-play"></i>
+                </button>
+                <div class="lang-switch">
+                    <button class="lang-btn active" onclick="setLang('fr')">
+                        <img src="https://flagcdn.com/w20/fr.png" alt="FR"> FR
+                    </button>
+                    <button class="lang-btn" onclick="setLang('en')">
+                        <img src="https://flagcdn.com/w20/gb.png" alt="EN"> EN
+                    </button>
+                    <button class="lang-btn" onclick="setLang('de')">
+                        <img src="https://flagcdn.com/w20/de.png" alt="GER"> GER
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MENU SANS BOUTIQUE -->
+        <div class="menu-grid">
+            <a href="#" class="menu-item" data-i18n="regles">RÈGLES</a>
+            <a href="#" class="menu-item" data-i18n="recrutement">RECRUTEMENT</a>
+            <a href="#" class="menu-item" data-i18n="production">PRODUCTION</a>
+            <a href="#" class="menu-item" data-i18n="villes">VILLES</a>
+            <a href="#" class="menu-item" data-i18n="famille">FAMILLE</a>
+            <a href="#" class="menu-item" data-i18n="podium">PODIUM</a>
+            <a href="#" class="menu-item active" data-i18n="profil">PROFIL</a>
+            <a href="#" class="menu-item" data-i18n="banque">BANQUE</a>
+        </div>
+
+        <!-- BANDE INFO -->
+        <div class="info-band">
+            <div class="info-item round">
+                <i class="fas fa-hourglass-half"></i>
+                <span data-i18n="fin_round">Fin du round :</span>
+                <span class="round-timer" id="roundTimer">14j 12h 20m</span>
+            </div>
+
+            <div class="info-item cadeaux">
+                <span class="cadeau-icon">🎁</span>
+                <span class="cadeau-valeur">10 000 <span style="color: var(--cyan-brume);">💎</span></span>
+                <span class="cadeau-icon">🎁</span>
+            </div>
+
+            <div class="info-item bonus">
+                <i class="fas fa-gem" style="color: var(--cyan-brume);"></i>
+                <span data-i18n="bonus_diamonds">Bonus diamonds :</span>
+                <span class="bonus-timer" id="bonusTimer">59:59</span>
+            </div>
+        </div>
+
+        <!-- GRILLE PRINCIPALE -->
+        <div class="dashboard-grid">
+            <!-- FICHE JOUEUR GAUCHE EXACTE COMME DEMANDÉ -->
+            <div class="player-card">
+                <div class="player-header">
+                    <div class="player-avatar">VL</div>
+                    <div class="player-info">
+                        <h3>VitoLuciano</h3>
+                        <div class="famille" data-i18n="famille_nom">Famiglia Noctera</div>
+                        <div class="role-palier"><span data-i18n="grade_capo">Capo</span> • P2</div>
+                    </div>
+                </div>
+
+                <div class="stat-row">
+                    <span>💰 <span data-i18n="argent">Argent</span></span>
+                    <span class="stat-value">1 245 000 $</span>
+                </div>
+                <div class="stat-row">
+                    <span><span style="color: var(--cyan-brume);">💎</span> <span data-i18n="diamonds">Diamonds</span></span>
+                    <span class="stat-value">3 500</span>
+                </div>
+                <div class="stat-row">
+                    <span>💎 VIP</span>
+                    <span class="stat-value">1 200</span>
+                </div>
+
+                <div class="section-title" data-i18n="armes_armures">ARMES & ARMURES</div>
+                <div class="ressource-item"><span class="label">9mm</span> <span class="value">1 000</span></div>
+                <div class="ressource-item"><span class="label">AK47</span> <span class="value">540</span></div>
+                <div class="ressource-item"><span class="label">Thompson T1</span> <span class="value">820</span></div>
+                <div class="ressource-item"><span class="label" data-i18n="gilet_simple">Gilets pare-balles</span> <span class="value">980</span></div>
+                <div class="ressource-item"><span class="label" data-i18n="gilet_renforce">Gilets renforcés</span> <span class="value">420</span></div>
+
+                <div class="section-title" data-i18n="hommes">HOMMES</div>
+                <div class="ressource-item"><span class="label" data-i18n="garde_corps">Garde du corps</span> <span class="value">2 500</span></div>
+                <div class="ressource-item"><span class="label" data-i18n="gangsters">Gangsters</span> <span class="value">3 200</span></div>
+                <div class="ressource-item"><span class="label" data-i18n="tueurs">Tueurs</span> <span class="value">1 800</span></div>
+
+                <div class="section-title" data-i18n="travailleurs">TRAVAILLEURS</div>
+                <div class="ressource-item"><span class="label" data-i18n="braqueurs">Braqueurs</span> <span class="value">890</span></div>
+                <div class="ressource-item"><span class="label" data-i18n="tricheurs">Tricheurs</span> <span class="value">450</span></div>
+                <div class="ressource-item"><span class="label" data-i18n="faussaires">Faussaires</span> <span class="value">380</span></div>
+
+                <div class="section-title" data-i18n="ressources">RESSOURCES</div>
+                <div class="ressource-item"><span class="label" data-i18n="vans">Vans</span> <span class="value">24</span></div>
+                <div class="ressource-item"><span class="label" data-i18n="tabac">Tabac</span> <span class="value">1 200</span></div>
+                <div class="ressource-item"><span class="label" data-i18n="alcool">Alcool</span> <span class="value">950</span></div>
+                
+                <div class="stat-row" style="margin-top: 1rem;">
+                    <span data-i18n="revenu_horaire">Revenu horaire</span>
+                    <span class="stat-value">+ 172 000 $</span>
+                </div>
+            </div>
+
+            <!-- CONTENU PRINCIPAL DROIT -->
+            <div class="main-content">
+                <h1 class="page-title" data-i18n="titre_profil">PROFIL JOUEUR</h1>
+
+                <!-- BARRE DE PROGRESSION 60% -->
+                <div class="progression-section">
+                    <span class="progression-text" data-i18n="niveau">NIVEAU 32</span>
+                    <div class="progression-bar-container">
+                        <div class="progression-fill" style="width: 60%;">60%</div>
+                    </div>
+                    <span class="progression-xp">6,500 / 10,000 XP</span>
+                </div>
+
+                <!-- SUCCÈS (30/30) -->
+                <div class="success-grid">
+                    <!-- SUCCÈS 1: Premier million -->
+                    <div class="success-card completed">
+                        <div class="success-name" data-i18n="succes_1">Premier million</div>
+                        <div class="success-desc" data-i18n="succes_1_desc">Gagner 1,000,000 $</div>
+                        <div class="success-reward">
+                            <span>+500 XP</span>
+                            <span>+100 <span style="color: var(--cyan-brume);">💎</span></span>
+                        </div>
+                        <div class="success-check">✓</div>
+                    </div>
+
+                    <!-- SUCCÈS 2: Collectionneur d'armes (adapté: 3 types d'armes) -->
+                    <div class="success-card completed">
+                        <div class="success-name" data-i18n="succes_2">Collectionneur d'armes</div>
+                        <div class="success-desc" data-i18n="succes_2_desc">Posséder les 3 types d'armes</div>
+                        <div class="success-reward">
+                            <span>+300 XP</span>
+                            <span>+50 <span style="color: var(--cyan-brume);">💎</span></span>
+                        </div>
+                        <div class="success-check">✓</div>
+                    </div>
+
+                    <!-- SUCCÈS 3: Chef de gang -->
+                    <div class="success-card completed">
+                        <div class="success-name" data-i18n="succes_3">Chef de gang</div>
+                        <div class="success-desc" data-i18n="succes_3_desc">Recruter 100 hommes</div>
+                        <div class="success-reward">
+                            <span>+400 XP</span>
+                            <span>+75 <span style="color: var(--cyan-brume);">💎</span></span>
+                        </div>
+                        <div class="success-check">✓</div>
+                    </div>
+
+                    <!-- SUCCÈS 4: Conquérant (adapté: 3 villes) -->
+                    <div class="success-card completed">
+                        <div class="success-name" data-i18n="succes_4">Conquérant</div>
+                        <div class="success-desc" data-i18n="succes_4_desc">Prendre le contrôle de 3 villes</div>
+                        <div class="success-reward">
+                            <span>+600 XP</span>
+                            <span>+150 <span style="color: var(--cyan-brume);">💎</span></span>
+                        </div>
+                        <div class="success-check">✓</div>
+                    </div>
+
+                    <!-- SUCCÈS 5: Guerrier légendaire -->
+                    <div class="success-card completed">
+                        <div class="success-name" data-i18n="succes_5">Guerrier légendaire</div>
+                        <div class="success-desc" data-i18n="succes_5_desc">Gagner 50 batailles</div>
+                        <div class="success-reward">
+                            <span>+700 XP</span>
+                            <span>+200 <span style="color: var(--cyan-brume);">💎</span></span>
+                        </div>
+                        <div class="success-check">✓</div>
+                    </div>
+
+                    <!-- SUCCÈS 6: Parrain suprême -->
+                    <div class="success-card completed">
+                        <div class="success-name" data-i18n="succes_6">Parrain suprême</div>
+                        <div class="success-desc" data-i18n="succes_6_desc">Atteindre le niveau 30</div>
+                        <div class="success-reward">
+                            <span>+1000 XP</span>
+                            <span>+300 <span style="color: var(--cyan-brume);">💎</span></span>
+                        </div>
+                        <div class="success-check">✓</div>
+                    </div>
+
+                    <!-- SUCCÈS 7: Baron de la contrebande -->
+                    <div class="success-card completed">
+                        <div class="success-name" data-i18n="succes_7">Baron de la contrebande</div>
+                        <div class="success-desc" data-i18n="succes_7_desc">Vendre 10,000 unités (tabac/alcool)</div>
+                        <div class="success-reward">
+                            <span>+550 XP</span>
+                            <span>+125 <span style="color: var(--cyan-brume);">💎</span></span>
+                        </div>
+                        <div class="success-check">✓</div>
+                    </div>
+
+                    <!-- SUCCÈS 8: Riche comme Crésus -->
+                    <div class="success-card completed">
+                        <div class="success-name" data-i18n="succes_8">Riche comme Crésus</div>
+                        <div class="success-desc" data-i18n="succes_8_desc">Accumuler 5,000 diamants</div>
+                        <div class="success-reward">
+                            <span>+800 XP</span>
+                            <span>+250 <span style="color: var(--cyan-brume);">💎</span></span>
+                        </div>
+                        <div class="success-check">✓</div>
+                    </div>
+
+                    <!-- SUCCÈS 9: Tueur d'élite -->
+                    <div class="success-card completed">
+                        <div class="success-name" data-i18n="succes_9">Tueur d'élite</div>
+                        <div class="success-desc" data-i18n="succes_9_desc">Éliminer 100 ennemis</div>
+                        <div class="success-reward">
+                            <span>+450 XP</span>
+                            <span>+90 <span style="color: var(--cyan-brume);">💎</span></span>
+                        </div>
+                        <div class="success-check">✓</div>
+                    </div>
+
+                    <!-- SUCCÈS 10: Roi de la finance -->
+                    <div class="success-card completed">
+                        <div class="success-name" data-i18n="succes_10">Roi de la finance</div>
+                        <div class="success-desc" data-i18n="succes_10_desc">Déposer 5,000,000 $ à la banque</div>
+                        <div class="success-reward">
+                            <span>+900 XP</span>
+                            <span>+275 <span style="color: var(--cyan-brume);">💎</span></span>
+                        </div>
+                        <div class="success-check">✓</div>
+                    </div>
+
+                    <!-- SUCCÈS 11 à 30 (résumé) -->
+                    <div class="success-card completed" style="grid-column: span 2;">
+                        <div class="success-name" data-i18n="succes_complet">Collection complète</div>
+                        <div class="success-desc" data-i18n="succes_complet_desc">30/30 succès débloqués</div>
+                        <div class="success-reward">
+                            <span>+5000 XP</span>
+                            <span data-i18n="titre_immortel">Titre "L'Immortel"</span>
+                        </div>
+                        <div class="success-check">✓</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BARRE SOCIALE -->
+        <div class="social-bar">
+            <div class="social-links">
+                <a href="#" class="social-link" onclick="alert('Rejoignez notre Discord !')">
+                    Discord
+                </a>
+                <a href="#" class="social-link" onclick="alert('Suivez-nous sur Facebook !')">
+                    Facebook
+                </a>
+            </div>
+            <div class="parrainage-box">
+                <span>🎁 <span data-i18n="parrainage">Parrainage</span></span>
+                <span data-i18n="parrainage_texte">Invite un ami → 500 <span style="color: var(--cyan-brume);">💎</span></span>
+                <button class="parrainage-btn" onclick="alert('Lien copié !')" data-i18n="inviter">INVITER</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/state.js"></script><script>
+        // Audio
+        const audio = document.getElementById('bgMusic');
+        const playBtn = document.getElementById('playMusicBtn');
+        let isPlaying = false;
+        
+        audio.volume = 0.2;
+        
+        playBtn.addEventListener('click', function() {
+            if (isPlaying) {
+                audio.pause();
+                playBtn.innerHTML = '<i class="fas fa-play"></i>';
+            } else {
+                audio.play();
+                playBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+            }
+            isPlaying = !isPlaying;
+        });
+
+        // Timers
+        function updateTimers() {
+            const now = new Date();
+            const roundEnd = new Date(now);
+            roundEnd.setDate(roundEnd.getDate() + 14);
+            roundEnd.setHours(12, 20, 0);
+            
+            const diffRound = roundEnd - now;
+            if (diffRound > 0) {
+                const d = Math.floor(diffRound / (1000 * 60 * 60 * 24));
+                const h = Math.floor((diffRound % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const m = Math.floor((diffRound % (1000 * 60 * 60)) / (1000 * 60));
+                document.getElementById('roundTimer').textContent = `${d}j ${h}h ${m}m`;
+            }
+            
+            const bonusTimer = document.getElementById('bonusTimer');
+            let time = bonusTimer.textContent.split(':');
+            let minutes = parseInt(time[0]);
+            let seconds = parseInt(time[1]);
+            
+            seconds--;
+            if (seconds < 0) {
+                seconds = 59;
+                minutes--;
+                if (minutes < 0) minutes = 59;
+            }
+            
+            bonusTimer.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+        setInterval(updateTimers, 1000);
+
+        // Traductions
+        const translations = {
+            fr: {
+                ville: "New York",
+                mafia: "MAFIA",
+                famiglia: "FAMIGLIA",
+                regles: "RÈGLES",
+                recrutement: "RECRUTEMENT",
+                production: "PRODUCTION",
+                villes: "VILLES",
+                famille: "FAMILLE",
+                podium: "PODIUM",
+                profil: "PROFIL",
+                banque: "BANQUE",
+                fin_round: "Fin du round :",
+                bonus_diamonds: "Bonus diamonds :",
+                famille_nom: "Famiglia Noctera",
+                grade_parrain: "Parrain",
+                grade_sous_chef: "Sous-chef",
+                grade_capo: "Capo",
+                grade_soldat: "Soldat",
+                argent: "Argent",
+                diamonds: "Diamonds",
+                armes_armures: "ARMES & ARMURES",
+                gilet_simple: "Gilets pare-balles",
+                gilet_renforce: "Gilets renforcés",
+                hommes: "HOMMES",
+                garde_corps: "Garde du corps",
+                gangsters: "Gangsters",
+                tueurs: "Tueurs",
+                travailleurs: "TRAVAILLEURS",
+                braqueurs: "Braqueurs",
+                tricheurs: "Tricheurs",
+                faussaires: "Faussaires",
+                ressources: "RESSOURCES",
+                vans: "Vans",
+                tabac: "Tabac",
+                alcool: "Alcool",
+                revenu_horaire: "Revenu horaire",
+                titre_profil: "PROFIL JOUEUR",
+                niveau: "NIVEAU 32",
+                succes_1: "Premier million",
+                succes_1_desc: "Gagner 1,000,000 $",
+                succes_2: "Collectionneur d'armes",
+                succes_2_desc: "Posséder les 3 types d'armes",
+                succes_3: "Chef de gang",
+                succes_3_desc: "Recruter 100 hommes",
+                succes_4: "Conquérant",
+                succes_4_desc: "Prendre le contrôle de 3 villes",
+                succes_5: "Guerrier légendaire",
+                succes_5_desc: "Gagner 50 batailles",
+                succes_6: "Parrain suprême",
+                succes_6_desc: "Atteindre le niveau 30",
+                succes_7: "Baron de la contrebande",
+                succes_7_desc: "Vendre 10,000 unités (tabac/alcool)",
+                succes_8: "Riche comme Crésus",
+                succes_8_desc: "Accumuler 5,000 diamants",
+                succes_9: "Tueur d'élite",
+                succes_9_desc: "Éliminer 100 ennemis",
+                succes_10: "Roi de la finance",
+                succes_10_desc: "Déposer 5,000,000 $ à la banque",
+                succes_complet: "Collection complète",
+                succes_complet_desc: "30/30 succès débloqués",
+                titre_immortel: "Titre \"L'Immortel\"",
+                parrainage: "Parrainage",
+                parrainage_texte: "Invite un ami → 500 💎",
+                inviter: "INVITER"
+            },
+            en: {
+                ville: "New York",
+                mafia: "MAFIA",
+                famiglia: "FAMILY",
+                regles: "RULES",
+                recrutement: "RECRUITMENT",
+                production: "PRODUCTION",
+                villes: "CITIES",
+                famille: "FAMILY",
+                podium: "PODIUM",
+                profil: "PROFILE",
+                banque: "BANK",
+                fin_round: "Round end:",
+                bonus_diamonds: "Bonus diamonds:",
+                famille_nom: "Noctera Family",
+                grade_parrain: "Godfather",
+                grade_sous_chef: "Underboss",
+                grade_capo: "Capo",
+                grade_soldat: "Soldier",
+                argent: "Money",
+                diamonds: "Diamonds",
+                armes_armures: "WEAPONS & ARMOR",
+                gilet_simple: "Bulletproof vests",
+                gilet_renforce: "Reinforced vests",
+                hommes: "MEN",
+                garde_corps: "Bodyguards",
+                gangsters: "Gangsters",
+                tueurs: "Killers",
+                travailleurs: "WORKERS",
+                braqueurs: "Robbers",
+                tricheurs: "Cheaters",
+                faussaires: "Forgers",
+                ressources: "RESOURCES",
+                vans: "Vans",
+                tabac: "Tobacco",
+                alcool: "Alcohol",
+                revenu_horaire: "Hourly income",
+                titre_profil: "PLAYER PROFILE",
+                niveau: "LEVEL 32",
+                succes_1: "First million",
+                succes_1_desc: "Earn $1,000,000",
+                succes_2: "Weapon collector",
+                succes_2_desc: "Own all 3 weapon types",
+                succes_3: "Gang leader",
+                succes_3_desc: "Recruit 100 men",
+                succes_4: "Conqueror",
+                succes_4_desc: "Take control of 3 cities",
+                succes_5: "Legendary warrior",
+                succes_5_desc: "Win 50 battles",
+                succes_6: "Supreme Godfather",
+                succes_6_desc: "Reach level 30",
+                succes_7: "Smuggling baron",
+                succes_7_desc: "Sell 10,000 units (tobacco/alcohol)",
+                succes_8: "Rich as Croesus",
+                succes_8_desc: "Accumulate 5,000 diamonds",
+                succes_9: "Elite killer",
+                succes_9_desc: "Eliminate 100 enemies",
+                succes_10: "Finance king",
+                succes_10_desc: "Deposit $5,000,000 in bank",
+                succes_complet: "Complete collection",
+                succes_complet_desc: "30/30 achievements unlocked",
+                titre_immortel: "Title \"The Immortal\"",
+                parrainage: "Sponsorship",
+                parrainage_texte: "Invite a friend → 500 💎",
+                inviter: "INVITE"
+            },
+            de: {
+                ville: "New York",
+                mafia: "MAFIA",
+                famiglia: "FAMILIE",
+                regles: "REGELN",
+                recrutement: "REKRUTIERUNG",
+                production: "PRODUKTION",
+                villes: "STÄDTE",
+                famille: "FAMILIE",
+                podium: "PODIUM",
+                profil: "PROFIL",
+                banque: "BANK",
+                fin_round: "Rundenende:",
+                bonus_diamonds: "Bonus-Diamanten:",
+                famille_nom: "Noctera Familie",
+                grade_parrain: "Pate",
+                grade_sous_chef: "Unterboss",
+                grade_capo: "Capo",
+                grade_soldat: "Soldat",
+                argent: "Geld",
+                diamonds: "Diamanten",
+                armes_armures: "WAFFEN & RÜSTUNG",
+                gilet_simple: "Kugelsichere Westen",
+                gilet_renforce: "Verstärkte Westen",
+                hommes: "MÄNNER",
+                garde_corps: "Leibwächter",
+                gangsters: "Gangster",
+                tueurs: "Killer",
+                travailleurs: "ARBEITER",
+                braqueurs: "Räuber",
+                tricheurs: "Betrüger",
+                faussaires: "Fälscher",
+                ressources: "RESSOURCEN",
+                vans: "Lieferwagen",
+                tabac: "Tabak",
+                alcool: "Alkohol",
+                revenu_horaire: "Stundeneinkommen",
+                titre_profil: "SPIELERPROFIL",
+                niveau: "LEVEL 32",
+                succes_1: "Erste Million",
+                succes_1_desc: "Verdiene 1.000.000 $",
+                succes_2: "Waffensammler",
+                succes_2_desc: "Besitze alle 3 Waffentypen",
+                succes_3: "Bandenchef",
+                succes_3_desc: "Rekrutiere 100 Männer",
+                succes_4: "Eroberer",
+                succes_4_desc: "Übernimm Kontrolle über 3 Städte",
+                succes_5: "Legendärer Krieger",
+                succes_5_desc: "Gewinne 50 Schlachten",
+                succes_6: "Oberster Pate",
+                succes_6_desc: "Erreiche Level 30",
+                succes_7: "Schmuggelbaron",
+                succes_7_desc: "Verkaufe 10.000 Einheiten (Tabak/Alkohol)",
+                succes_8: "Reich wie Krösus",
+                succes_8_desc: "Sammle 5.000 Diamanten",
+                succes_9: "Elitekiller",
+                succes_9_desc: "Eliminiere 100 Feinde",
+                succes_10: "Finanzkönig",
+                succes_10_desc: "Zahle 5.000.000 $ auf die Bank ein",
+                succes_complet: "Komplette Sammlung",
+                succes_complet_desc: "30/30 Erfolge freigeschaltet",
+                titre_immortel: "Titel \"Der Unsterbliche\"",
+                parrainage: "Patenschaft",
+                parrainage_texte: "Lade einen Freund ein → 500 💎",
+                inviter: "EINLADEN"
+            }
+        };
+
+        let currentLang = 'fr';
+
+        function setLang(lang) {
+            currentLang = lang;
+            
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.includes(lang.toUpperCase()) || 
+                    (lang === 'de' && btn.textContent.includes('GER'))) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+        }
+
+        // Initialiser avec le français
+        setLang('fr');
+    </script>
+</body>
+</html>

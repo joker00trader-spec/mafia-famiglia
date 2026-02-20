@@ -1,0 +1,2813 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAFIA FAMIGLIA – Production</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Playfair+Display:ital@0;1&family=Oswald:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- CSS Global -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bleu-nuit: #152226;
+            --gris-anthracite: #1A1D1E;
+            --or-vieilli: #C39A5B;
+            --jaune-pale: #F9D689;
+            --cyan-brume: #4A6B70;
+            --rouge-sang: #B22222;
+            --blanc-pur: #FFFFFF;
+            --erreur-rouge: #FF4444;
+            --succes-vert: #2E7D32;
+            --couleur-armes: #C39A5B;
+            --couleur-ressources: #4A6B70;
+            --cadeau-or: #FFD700;
+            --bleu-fonce-interieur: #4A6B70;
+        }
+
+        body {
+            font-family: 'Playfair Display', serif;
+            background-color: var(--bleu-nuit);
+            color: var(--blanc-pur);
+            min-height: 100vh;
+            padding: 1.5rem;
+            background: linear-gradient(rgba(21, 34, 38, 0.85), rgba(21, 34, 38, 0.95)), 
+                        url('https://i.postimg.cc/141VQQph/Ultra-realistic-cinematic-poster-of-1920s-mafia-city-street-at-night-vintage-gangster-atmosphere-d.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        /* ===== AUDIO ===== */
+        audio {
+            display: none;
+        }
+
+        /* ===== TOP BAR ===== */
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            padding: 0.8rem 1.5rem;
+            background: rgba(26, 29, 30, 0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 50px;
+            border: 2px solid var(--or-vieilli);
+            position: relative;
+        }
+
+        .left-section {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex: 1;
+        }
+
+        .ville-actuelle {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--jaune-pale);
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            padding: 0.3rem 0.8rem;
+            border-radius: 40px;
+            transition: all 0.3s ease;
+        }
+
+        .ville-actuelle:hover {
+            background: rgba(195, 154, 91, 0.2);
+            transform: scale(1.05);
+        }
+
+        .ville-actuelle i {
+            color: var(--or-vieilli);
+            font-size: 1.2rem;
+        }
+
+        .logo-section {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            z-index: 10;
+        }
+
+        .logo-small-img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 2px solid var(--or-vieilli);
+            overflow: hidden;
+        }
+
+        .logo-small-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .logo-small-text {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--blanc-pur);
+            letter-spacing: 2px;
+        }
+
+        .logo-small-text .family {
+            color: var(--jaune-pale);
+        }
+
+        .right-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-left: auto;
+            flex: 1;
+            justify-content: flex-end;
+        }
+
+        .music-btn {
+            background: transparent;
+            border: 2px solid var(--or-vieilli);
+            color: var(--jaune-pale);
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+            padding: 0;
+        }
+
+        .music-btn:hover {
+            background: var(--or-vieilli);
+            color: var(--gris-anthracite);
+            transform: scale(1.1);
+            box-shadow: 0 0 10px rgba(195, 154, 91, 0.5);
+        }
+
+        .music-btn.playing {
+            color: var(--or-vieilli);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(195, 154, 91, 0.5); }
+            70% { box-shadow: 0 0 0 8px rgba(195, 154, 91, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(195, 154, 91, 0); }
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 0.3rem;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 2px solid var(--or-vieilli);
+            border-radius: 40px;
+            padding: 0.2rem 0.7rem;
+            color: var(--blanc-pur);
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            gap: 0.2rem;
+        }
+
+        .lang-btn img {
+            width: 16px;
+            height: 11px;
+            border-radius: 2px;
+            object-fit: cover;
+        }
+
+        .lang-btn.active {
+            background: var(--or-vieilli);
+            color: var(--gris-anthracite);
+            border-color: var(--or-vieilli);
+        }
+
+        /* ===== MENU ===== */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .menu-item {
+            background: rgba(26, 29, 30, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--or-vieilli);
+            border-radius: 16px;
+            padding: 0.6rem 0.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--jaune-pale);
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            transition: 0.2s;
+            text-align: center;
+        }
+
+        .menu-item:hover {
+            background: var(--or-vieilli);
+            color: var(--gris-anthracite);
+            border-color: var(--jaune-pale);
+            transform: translateY(-2px);
+        }
+
+        .menu-item.active {
+            background: var(--or-vieilli);
+            color: var(--gris-anthracite);
+            border-color: var(--jaune-pale);
+        }
+
+        /* ===== BANDE INFO ===== */
+        .info-band {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 0.8rem 1.5rem;
+            background: rgba(26, 29, 30, 0.7);
+            backdrop-filter: blur(8px);
+            border: 2px solid var(--or-vieilli);
+            border-radius: 50px;
+            position: relative;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(195, 154, 91, 0.3);
+            z-index: 2;
+        }
+
+        .info-item.round {
+            color: var(--jaune-pale);
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .info-item.round i {
+            color: var(--or-vieilli);
+            font-size: 1.1rem;
+        }
+
+        .round-timer {
+            font-family: monospace;
+            font-size: 1rem;
+            color: var(--jaune-pale);
+            font-weight: 900;
+            letter-spacing: 0.5px;
+        }
+
+        .info-item.cadeaux {
+            background: linear-gradient(145deg, rgba(255, 215, 0, 0.2), rgba(178, 34, 34, 0.2));
+            border: 2px solid var(--cadeau-or);
+            animation: flashCadeauDoux 10s infinite;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+        }
+
+        @keyframes flashCadeauDoux {
+            0% { border-color: var(--cadeau-or); box-shadow: 0 0 10px rgba(255, 215, 0, 0.3); }
+            50% { border-color: var(--or-vieilli); box-shadow: 0 0 20px rgba(195, 154, 91, 0.4); }
+            100% { border-color: var(--cadeau-or); box-shadow: 0 0 10px rgba(255, 215, 0, 0.3); }
+        }
+
+        .cadeau-icon {
+            font-size: 1.3rem;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        .cadeau-text {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .cadeau-titre {
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
+            color: var(--blanc-pur);
+            text-transform: uppercase;
+        }
+
+        .cadeau-valeur {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: var(--cadeau-or);
+            text-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+        }
+
+        .info-item.bonus {
+            color: var(--cyan-brume);
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .bonus-timer {
+            font-family: monospace;
+            font-size: 1.2rem;
+            color: var(--jaune-pale);
+            font-weight: 900;
+        }
+
+        /* ===== GRILLE 2 COLONNES ===== */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 230px 1fr;
+            gap: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* ===== FICHE JOUEUR GAUCHE ===== */
+        .player-card {
+            background: var(--gris-anthracite);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--or-vieilli);
+            border-radius: 20px;
+            padding: 1.2rem;
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+
+        .player-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+            border-bottom: 1px solid var(--or-vieilli);
+            padding-bottom: 0.8rem;
+        }
+
+        .player-avatar {
+            width: 48px;
+            height: 48px;
+            background: var(--or-vieilli);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 900;
+            border: 2px solid var(--blanc-pur);
+        }
+
+        .player-info h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            color: var(--blanc-pur);
+        }
+
+        .player-info .famille {
+            color: var(--jaune-pale);
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-top: 0.15rem;
+        }
+
+        .player-info .role-palier {
+            color: var(--cyan-brume);
+            font-size: 0.65rem;
+            margin-top: 0.1rem;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            background: var(--bleu-nuit);
+            padding: 0.4rem 0.6rem;
+            border-radius: 6px;
+            margin-bottom: 0.25rem;
+            border-left: 2px solid var(--or-vieilli);
+            font-size: 0.75rem;
+        }
+
+        .stat-value {
+            color: var(--jaune-pale);
+            font-weight: 600;
+        }
+
+        .section-title {
+            color: var(--or-vieilli);
+            font-family: 'Cinzel';
+            font-size: 0.85rem;
+            margin: 0.8rem 0 0.4rem;
+            border-bottom: 1px solid var(--or-vieilli);
+            padding-bottom: 0.15rem;
+        }
+
+        .ressource-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.25rem 0;
+            font-size: 0.7rem;
+            border-bottom: 1px solid var(--cyan-brume);
+        }
+
+        .ressource-item .value {
+            color: var(--jaune-pale);
+            font-weight: 600;
+        }
+
+        .ressource-item .label {
+            color: var(--cyan-brume);
+        }
+
+        /* ===== ZONE DE PRODUCTION ===== */
+        .production-card {
+            background: var(--gris-anthracite);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--or-vieilli);
+            border-radius: 20px;
+            padding: 1.2rem;
+        }
+
+        .production-title {
+            font-family: 'Cinzel';
+            font-size: 1.5rem;
+            color: var(--jaune-pale);
+            margin-bottom: 0.8rem;
+            border-bottom: 1px solid var(--or-vieilli);
+            padding-bottom: 0.4rem;
+        }
+
+        /* ===== GRILLE DES TRAVAILLEURS EN HAUT ===== */
+        .workers-section {
+            background: rgba(26, 29, 30, 0.5);
+            backdrop-filter: blur(8px);
+            border: 2px solid var(--or-vieilli);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .workers-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .worker-card {
+            background: var(--gris-anthracite);
+            border: 2px solid var(--or-vieilli);
+            border-radius: 16px;
+            padding: 1rem;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .worker-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(184,167,107,0.3);
+        }
+
+        .worker-card.braqueurs::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://i.postimg.cc/fR8kvY1Q/braqueures.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.4;
+            z-index: 0;
+        }
+
+        .worker-card.tricheurs::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://i.postimg.cc/rsg22CQP/tricheurs.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.4;
+            z-index: 0;
+        }
+
+        .worker-card.faussaires::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://i.postimg.cc/NM731kPw/faussaires.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.4;
+            z-index: 0;
+        }
+
+        .worker-card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .worker-name {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--blanc-pur);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 3px;
+            font-family: 'Cinzel';
+            text-align: center;
+        }
+
+        .worker-desc {
+            color: var(--or-vieilli);
+            font-style: italic;
+            margin-bottom: 10px;
+            font-size: 0.7rem;
+            border-bottom: 1px dashed var(--or-vieilli);
+            padding-bottom: 5px;
+            text-align: center;
+        }
+
+        .worker-stats-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 5px 0;
+            font-size: 0.8rem;
+            padding: 0 3px;
+        }
+
+        .worker-stats-row .value {
+            color: var(--jaune-pale);
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .worker-cost-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 5px 0;
+            font-size: 0.8rem;
+            background: rgba(0,0,0,0.3);
+            border-radius: 6px;
+            padding: 5px 8px;
+        }
+
+        .worker-cost-row .cost-value {
+            color: var(--jaune-pale);
+            font-weight: bold;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .worker-qty-row {
+            margin: 8px 0;
+        }
+
+        .worker-qty {
+            width: 100%;
+            background: var(--bleu-nuit);
+            border: 2px solid var(--or-vieilli);
+            border-radius: 40px;
+            padding: 6px;
+            color: var(--blanc-pur);
+            font-size: 0.8rem;
+            text-align: center;
+        }
+
+        .worker-qty:focus {
+            outline: none;
+            box-shadow: 0 0 10px var(--or-vieilli);
+        }
+
+        .worker-btn {
+            width: 100%;
+            background: var(--bleu-fonce-interieur);
+            border: 2px solid var(--jaune-pale);
+            border-radius: 40px;
+            color: var(--blanc-pur);
+            font-weight: bold;
+            font-size: 0.9rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.2s;
+            padding: 8px;
+            margin: 5px 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        .worker-btn:hover {
+            background: var(--jaune-pale);
+            color: var(--gris-anthracite);
+            transform: scale(1.02);
+        }
+
+        .worker-gain {
+            text-align: center;
+            color: var(--or-vieilli);
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            border-top: 1px dashed var(--or-vieilli);
+            padding-top: 5px;
+        }
+
+        .bonus-badge {
+            font-size: 0.7rem;
+            color: var(--cyan-brume);
+            text-align: center;
+            margin: 2px 0;
+            background: rgba(0,0,0,0.2);
+            border-radius: 4px;
+            padding: 2px;
+        }
+
+        .loss-percentage {
+            font-size: 0.65rem;
+            color: var(--cyan-brume);
+            text-align: center;
+            margin-top: 2px;
+        }
+
+        /* ===== GRILLE ÉQUIPEMENT 2x2 ===== */
+        .equipment-section {
+            background: rgba(26, 29, 30, 0.5);
+            backdrop-filter: blur(8px);
+            border: 2px solid var(--or-vieilli);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .equipment-card {
+            background: var(--gris-anthracite);
+            border: 2px solid var(--or-vieilli);
+            border-radius: 16px;
+            padding: 1rem;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s;
+        }
+
+        .equipment-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(184,167,107,0.3);
+        }
+
+        /* Images de fond pour chaque équipement */
+        .equipment-card[data-item="9mm"]::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://i.postimg.cc/WzKDZbYF/unnamed-(2).jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.4;
+            z-index: 0;
+        }
+
+        .equipment-card[data-item="ak47"]::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://i.postimg.cc/9MHzCnRm/unnamed-(3).jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.4;
+            z-index: 0;
+        }
+
+        .equipment-card[data-item="thompson"]::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://i.postimg.cc/761h6n01/Gemini_Generated_Image_1gacbe1gacbe1gac.png');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.4;
+            z-index: 0;
+        }
+
+        .equipment-card[data-item="gilet-simple"]::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://i.postimg.cc/G3Q9nzcR/unnamed-(5).jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.4;
+            z-index: 0;
+        }
+
+        .equipment-card[data-item="gilet-renforce"]::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://i.postimg.cc/CxWxsQ4s/unnamed-(6).jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.4;
+            z-index: 0;
+        }
+
+        .equipment-card[data-item="vans"]::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://i.postimg.cc/0NXv0kQq/Gemini_Generated_Image_c6t9eyc6t9eyc6t9.png');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.4;
+            z-index: 0;
+        }
+
+        .equipment-card[data-item="tabac"]::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://i.postimg.cc/wxmzDdd9/unnamed_tabacs.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.4;
+            z-index: 0;
+        }
+
+        .equipment-card[data-item="alcool"]::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://i.postimg.cc/NMXn2B2n/Gemini_Generated_Image_r8z4jr8z4jr8z4jr.png');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.4;
+            z-index: 0;
+        }
+
+        .equipment-card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .equipment-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            border-bottom: 1px solid rgba(195, 154, 91, 0.3);
+            padding-bottom: 8px;
+        }
+
+        .equipment-name {
+            font-family: 'Cinzel';
+            font-size: 1rem;
+            color: var(--blanc-pur);
+        }
+
+        .equipment-stock {
+            font-size: 0.9rem;
+            margin: 8px 0;
+            color: var(--cyan-brume);
+        }
+
+        .equipment-stock span {
+            color: var(--jaune-pale);
+            font-weight: bold;
+        }
+
+        .equipment-prices {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 8px 0;
+            font-size: 0.8rem;
+            width: 100%;
+        }
+
+        .buy-price {
+            color: var(--or-vieilli);
+            font-weight: 600;
+            text-align: left;
+        }
+
+        .sell-price {
+            color: var(--blanc-pur);
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .equipment-control {
+            display: flex;
+            gap: 5px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .equipment-qty {
+            width: 60px;
+            background: var(--bleu-nuit);
+            border: 1px solid var(--or-vieilli);
+            border-radius: 40px;
+            padding: 6px;
+            color: white;
+            text-align: center;
+            font-size: 0.8rem;
+        }
+
+        .equipment-btn {
+            flex: 1;
+            background: var(--or-vieilli);
+            border: 2px solid var(--jaune-pale);
+            border-radius: 40px;
+            color: var(--gris-anthracite);
+            font-weight: bold;
+            font-size: 0.7rem;
+            cursor: pointer;
+            padding: 6px 8px;
+            text-transform: uppercase;
+            min-width: 70px;
+        }
+
+        .equipment-btn.sell {
+            background: var(--cyan-brume);
+            border-color: var(--jaune-pale);
+            color: white;
+        }
+
+        .equipment-btn.sell:hover {
+            background: var(--jaune-pale);
+            color: var(--gris-anthracite);
+        }
+
+        .equipment-btn:hover {
+            background: var(--jaune-pale);
+        }
+
+        .equipment-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* ===== FILTRES CATÉGORIES ===== */
+        .filters {
+            display: flex;
+            gap: 0.5rem;
+            margin: 1.2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 2px solid var(--or-vieilli);
+            border-radius: 40px;
+            padding: 0.3rem 1rem;
+            color: var(--blanc-pur);
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.7rem;
+        }
+
+        .filter-btn:hover {
+            background: var(--or-vieilli);
+            color: var(--gris-anthracite);
+        }
+
+        .filter-btn.active {
+            background: var(--or-vieilli);
+            color: var(--gris-anthracite);
+            border-color: var(--jaune-pale);
+        }
+
+        .error-message {
+            color: var(--erreur-rouge);
+            font-size: 0.65rem;
+            margin-top: 0.4rem;
+            display: none;
+        }
+
+        /* ===== BARRE SOCIALE ===== */
+        .social-bar {
+            margin-top: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            background: var(--gris-anthracite);
+            backdrop-filter: blur(8px);
+            border-radius: 40px;
+            padding: 0.6rem 1.2rem;
+            border: 1px solid var(--or-vieilli);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            background: transparent;
+            border: 2px solid var(--or-vieilli);
+            border-radius: 40px;
+            padding: 0.3rem 0.8rem;
+            color: var(--blanc-pur);
+            text-decoration: none;
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            transition: 0.2s;
+        }
+
+        .social-link:hover {
+            background: var(--or-vieilli);
+            color: var(--gris-anthracite);
+        }
+
+        .parrainage-box {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: var(--bleu-nuit);
+            border-radius: 40px;
+            padding: 0.25rem 0.8rem;
+        }
+
+        .parrainage-box span {
+            color: var(--jaune-pale);
+            font-weight: 600;
+            font-size: 0.7rem;
+        }
+
+        .parrainage-btn {
+            background: var(--rouge-sang);
+            border: none;
+            color: white;
+            padding: 0.25rem 0.8rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid var(--or-vieilli);
+        }
+
+        .parrainage-btn:hover {
+            background: #8b1a1a;
+        }
+
+        /* ===== POPUP MODERNE ET STYLÉ ===== */
+        .action-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            font-family: 'Cinzel', serif;
+        }
+
+        .action-popup.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .popup-content {
+            background: linear-gradient(145deg, #1a1a1a, #0a0a0a);
+            border: 3px solid var(--or-vieilli);
+            border-radius: 25px;
+            padding: 2rem;
+            max-width: 450px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 0 50px rgba(195, 154, 91, 0.5);
+            transform: scale(0.7);
+            transition: transform 0.4s ease;
+            overflow: hidden;
+        }
+
+        .popup-content::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://i.postimg.cc/yxv1VzvG/Ultra-realistic-cinematic-poster-of-1920s-mafia-city-street-at-night-vintage-gangster-atmosphere-d.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.3;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .action-popup.show .popup-content {
+            transform: scale(1);
+        }
+
+        .popup-content > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .popup-close-x {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.8rem;
+            color: var(--or-vieilli);
+            cursor: pointer;
+            transition: 0.3s;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.5);
+            border: 2px solid var(--or-vieilli);
+            z-index: 10;
+        }
+
+        .popup-close-x:hover {
+            color: var(--jaune-pale);
+            transform: scale(1.1);
+            border-color: var(--jaune-pale);
+            background: rgba(0,0,0,0.7);
+        }
+
+        .popup-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--or-vieilli);
+            padding-bottom: 0.8rem;
+        }
+
+        .popup-header h3 {
+            font-size: 2rem;
+            color: var(--jaune-pale);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 0 15px rgba(195, 154, 91, 0.7);
+            font-weight: 900;
+        }
+
+        .popup-header .subtitle {
+            color: var(--blanc-pur);
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        .popup-divider {
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--or-vieilli), var(--rouge-sang), var(--or-vieilli), transparent);
+            margin: 1rem 0;
+        }
+
+        .popup-message {
+            text-align: center;
+            font-size: 1.2rem;
+            margin: 1rem 0;
+            color: var(--blanc-pur);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(255,255,255,0.3);
+        }
+
+        .popup-details {
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid var(--or-vieilli);
+            border-radius: 15px;
+            padding: 1.2rem;
+            margin: 1rem 0;
+            backdrop-filter: blur(4px);
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(195, 154, 91, 0.3);
+            font-size: 0.9rem;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            color: var(--cyan-brume);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        .detail-value {
+            color: var(--blanc-pur);
+            font-weight: 700;
+            font-size: 1rem;
+            text-shadow: 0 0 5px rgba(255,255,255,0.3);
+        }
+
+        .detail-value.diamonds {
+            color: var(--cadeau-or);
+        }
+
+        .detail-value.gain {
+            color: var(--succes-vert);
+        }
+
+        .detail-value.loss {
+            color: var(--erreur-rouge);
+        }
+
+        .popup-footer {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+
+        .popup-confirm, .popup-cancel {
+            background: transparent;
+            border: 2px solid var(--or-vieilli);
+            color: var(--jaune-pale);
+            font-family: 'Cinzel';
+            font-size: 1rem;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            flex: 1;
+            backdrop-filter: blur(4px);
+        }
+
+        .popup-confirm {
+            background: linear-gradient(145deg, rgba(74, 107, 112, 0.8), rgba(74, 107, 112, 0.4));
+            border-color: var(--jaune-pale);
+            color: var(--blanc-pur);
+        }
+
+        .popup-confirm:hover {
+            background: var(--jaune-pale);
+            color: var(--gris-anthracite);
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(249, 214, 137, 0.5);
+        }
+
+        .popup-cancel {
+            border-color: var(--rouge-sang);
+            color: var(--rouge-sang);
+            background: rgba(0,0,0,0.3);
+        }
+
+        .popup-cancel:hover {
+            background: var(--rouge-sang);
+            color: var(--blanc-pur);
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(178, 34, 34, 0.5);
+        }
+
+        .popup-decoration {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 2px solid rgba(195, 154, 91, 0.2);
+            border-radius: 18px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .popup-decoration::before {
+            content: "";
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            font-size: 2.5rem;
+            opacity: 0.4;
+            filter: drop-shadow(0 0 5px var(--or-vieilli));
+        }
+
+        .popup-decoration::after {
+            content: "";
+            position: absolute;
+            bottom: -15px;
+            right: -15px;
+            font-size: 2.5rem;
+            opacity: 0.4;
+            filter: drop-shadow(0 0 5px var(--or-vieilli));
+        }
+
+        /* Style pour les messages d'erreur */
+        .popup-error {
+            background: rgba(178, 34, 34, 0.2);
+            border: 2px solid var(--rouge-sang);
+            border-radius: 15px;
+            padding: 1.2rem;
+            margin: 1rem 0;
+            text-align: center;
+        }
+
+        .popup-error .error-icon {
+            font-size: 3rem;
+            color: var(--rouge-sang);
+            margin-bottom: 0.5rem;
+        }
+
+        .popup-error .error-title {
+            color: var(--rouge-sang);
+            font-size: 1.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .popup-error .error-message {
+            color: var(--blanc-pur);
+            font-size: 1rem;
+        }
+
+        @media (max-width: 1024px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            .workers-grid {
+                grid-template-columns: 1fr;
+            }
+            .equipment-grid {
+                grid-template-columns: 1fr;
+            }
+            .player-card {
+                position: static;
+            }
+            .info-band {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+            .top-bar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .left-section {
+                width: 100%;
+                justify-content: center;
+            }
+            .logo-section {
+                position: static;
+                transform: none;
+                margin: 0.5rem 0;
+            }
+            .right-controls {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .equipment-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- AUDIO -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="audio/ta-musique.mp3" type="audio/mpeg">
+        Votre navigateur ne supporte pas la balise audio.
+    </audio>
+
+    <!-- POPUP PRINCIPAL -->
+    <div class="action-popup" id="resultPopup">
+        <div class="popup-content">
+            <div class="popup-decoration"></div>
+            <div class="popup-close-x" onclick="cancelAndClose()">✕</div>
+            <div class="popup-header">
+                <h3 id="popupTitle">PRODUCTION</h3>
+                <div class="subtitle" id="popupSubtitle">Nouvelle production</div>
+            </div>
+            <div class="popup-divider"></div>
+            <div class="popup-message" id="popupMessage">Opération réussie !</div>
+            <div class="popup-details" id="popupDetails"></div>
+            <div class="popup-footer">
+                <button class="popup-confirm" onclick="confirmAndClose()">CONFIRMER</button>
+                <button class="popup-cancel" onclick="cancelAndClose()">ANNULER</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- POPUP D'ERREUR -->
+    <div class="action-popup" id="errorPopup">
+        <div class="popup-content">
+            <div class="popup-decoration"></div>
+            <div class="popup-close-x" onclick="closeErrorPopup()">✕</div>
+            <div class="popup-header">
+                <h3>ERREUR</h3>
+                <div class="subtitle">Transaction impossible</div>
+            </div>
+            <div class="popup-divider"></div>
+            <div class="popup-error">
+                <div class="error-icon">❌</div>
+                <div class="error-title" id="errorTitle">INSUFFISANT</div>
+                <div class="error-message" id="errorMessage">Pas assez de diamonds ! Besoin de 3000 💎</div>
+            </div>
+            <div class="popup-footer">
+                <button class="popup-cancel" onclick="closeErrorPopup()">FERMER</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- TOP BAR AVEC LIEN VERS VILLES -->
+        <div class="top-bar">
+            <div class="left-section">
+                <a href="villes.html" class="ville-actuelle" id="villeActuelle">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span data-i18n="ville_paris">Paris</span>
+                    <i class="fas fa-chevron-right" style="font-size: 0.7rem; margin-left: 0.3rem; color: var(--or-vieilli);"></i>
+                </a>
+            </div>
+            
+            <div class="logo-section">
+                <div class="logo-small-img">
+                    <img src="https://i.postimg.cc/VkPh6787/Gemini-Generated-Image-gkkohwgkkohwgkko.png" alt="Mafia Famiglia Logo">
+                </div>
+                <div class="logo-small-text">
+                    <span data-i18n="titre_mafia">MAFIA</span> <span class="family" data-i18n="titre_famiglia">FAMIGLIA</span>
+                </div>
+            </div>
+
+            <div class="right-controls">
+                <button class="music-btn" id="playMusicBtn" title="Activer/Désactiver la musique">
+                    <i class="fas fa-play"></i>
+                </button>
+                <div class="lang-switch">
+                    <button class="lang-btn active" onclick="setLang('fr')">
+                        <img src="https://flagcdn.com/w20/fr.png" alt="FR"> FR
+                    </button>
+                    <button class="lang-btn" onclick="setLang('en')">
+                        <img src="https://flagcdn.com/w20/gb.png" alt="EN"> EN
+                    </button>
+                    <button class="lang-btn" onclick="setLang('de')">
+                        <img src="https://flagcdn.com/w20/de.png" alt="DE"> DE
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MENU -->
+        <div class="menu-grid">
+            <a href="regles.html" class="menu-item" data-i18n="menu_regles">RÈGLES</a>
+            <a href="recrutement.html" class="menu-item" data-i18n="menu_recrutement">RECRUTEMENT</a>
+            <a href="production.html" class="menu-item active" data-i18n="menu_production">PRODUCTION</a>
+            <a href="villes.html" class="menu-item" data-i18n="menu_villes">VILLES</a>
+            <a href="famille.html" class="menu-item" data-i18n="menu_famille">FAMILLE</a>
+            <a href="classement.html" class="menu-item" data-i18n="menu_podium">PODIUM</a>
+            <a href="profil.html" class="menu-item" data-i18n="menu_profil">PROFIL</a>
+            <a href="banque.html" class="menu-item" data-i18n="menu_banque">BANQUE</a>
+        </div>
+
+        <!-- BANDE INFO -->
+        <div class="info-band">
+            <div class="info-item round">
+                <i class="fas fa-hourglass-half"></i>
+                <span data-i18n="fin_round">Fin du round :</span>
+                <span class="round-timer" id="roundTimer">14j 12h 20m</span>
+            </div>
+
+            <div class="info-item cadeaux">
+                <span class="cadeau-icon">🎁</span>
+                <div class="cadeau-text">
+                    <span class="cadeau-titre" data-i18n="cadeaux_round">Cadeaux du round</span>
+                    <span class="cadeau-valeur">10 000 💎</span>
+                </div>
+                <span class="cadeau-icon">🎁</span>
+            </div>
+
+            <div class="info-item bonus">
+                <i class="fas fa-gem"></i>
+                <span data-i18n="bonus_diamonds">Bonus diamonds dans :</span>
+                <span class="bonus-timer" id="bonusTimer">59:59</span>
+            </div>
+        </div>
+
+        <!-- GRILLE PRINCIPALE -->
+        <div class="dashboard-grid">
+            <!-- FICHE JOUEUR GAUCHE -->
+            <div class="player-card">
+                <div class="player-header">
+                    <div class="player-avatar">VL</div>
+                    <div class="player-info">
+                        <h3 data-i18n="joueur_nom">VitoLuciano</h3>
+                        <div class="famille" id="familleNom" data-famille="noctera">Famiglia Noctera</div>
+                        <div class="role-palier" data-i18n="joueur_role">Capo • P2</div>
+                    </div>
+                </div>
+
+                <div class="stat-row">
+                    <span>💰 <span data-i18n="argent">Argent</span></span>
+                    <span class="stat-value" id="playerMoney">1 245 000 $</span>
+                </div>
+                <div class="stat-row">
+                    <span>💎 <span data-i18n="diamonds">Diamonds</span></span>
+                    <span class="stat-value" id="playerDiamonds">3 500</span>
+                </div>
+                <div class="stat-row">
+                    <span>💎 VIP</span>
+                    <span class="stat-value" id="playerVip">1 200</span>
+                </div>
+
+                <div class="section-title" data-i18n="titre_armes">ARMES & ARMURES</div>
+                <div class="ressource-item"><span class="label">9mm</span> <span class="value" id="stock9mm">1 000</span></div>
+                <div class="ressource-item"><span class="label">AK47</span> <span class="value" id="stockAK47">540</span></div>
+                <div class="ressource-item"><span class="label">Thompson T1</span> <span class="value" id="stockThompson">820</span></div>
+                <div class="ressource-item"><span class="label" data-i18n="gilet_simple">Gilets pare-balles</span> <span class="value" id="stockGiletsSimples">980</span></div>
+                <div class="ressource-item"><span class="label" data-i18n="gilet_renforce">Gilets renforcés</span> <span class="value" id="stockGiletsRenforces">420</span></div>
+
+                <div class="section-title" data-i18n="titre_hommes">HOMMES</div>
+                <div class="ressource-item"><span class="label" data-i18n="garde_corps">Garde du corps</span> <span class="value" id="stockGardes">2 500</span></div>
+                <div class="ressource-item"><span class="label" data-i18n="gangsters">Gangsters</span> <span class="value" id="stockGangsters">3 200</span></div>
+                <div class="ressource-item"><span class="label" data-i18n="tueurs">Tueurs</span> <span class="value" id="stockTueurs">1 800</span></div>
+
+                <div class="section-title" data-i18n="titre_travailleurs">TRAVAILLEURS</div>
+                <div class="ressource-item"><span class="label" data-i18n="braqueurs">Braqueurs</span> <span class="value" id="stockBraqueurs">890</span></div>
+                <div class="ressource-item"><span class="label" data-i18n="tricheurs">Tricheurs</span> <span class="value" id="stockTricheurs">450</span></div>
+                <div class="ressource-item"><span class="label" data-i18n="faussaires">Faussaires</span> <span class="value" id="stockFaussaires">380</span></div>
+
+                <div class="section-title" data-i18n="titre_ressources">RESSOURCES</div>
+                <div class="ressource-item"><span class="label" data-i18n="vans">Vans</span> <span class="value" id="stockVans">24</span></div>
+                <div class="ressource-item"><span class="label" data-i18n="tabac">Tabac</span> <span class="value" id="stockTabac">1 200</span></div>
+                <div class="ressource-item"><span class="label" data-i18n="alcool">Alcool</span> <span class="value" id="stockAlcool">950</span></div>
+                
+                <div class="stat-row" style="margin-top: 1rem;">
+                    <span data-i18n="revenu_horaire">Revenu horaire</span>
+                    <span class="stat-value" id="revenuHoraire">+ 172 000 $</span>
+                </div>
+            </div>
+
+            <!-- ZONE DE PRODUCTION DROITE -->
+            <div class="production-card">
+                <h2 class="production-title" data-i18n="titre_production">PRODUCTION</h2>
+
+                <!-- SECTION TRAVAILLEURS EN HAUT -->
+                <div class="workers-section">
+                    <div class="workers-grid">
+                        <!-- Braqueurs -->
+                        <div class="worker-card braqueurs">
+                            <div class="worker-name" data-i18n="braqueurs">Braqueurs</div>
+                            <div class="worker-desc" data-i18n="desc_braqueurs">Spécialistes des gros coups</div>
+                            <div class="bonus-badge" id="bonusBraqueurs">Bonus: +15%</div>
+                            <div class="loss-percentage" id="lossBraqueurs">Perte: 1.3%</div>
+                            <div class="worker-stats-row">
+                                <span data-i18n="stock">Stock:</span> <span class="value" id="fortuneStockBraqueurs">890</span>
+                            </div>
+                            <div class="worker-cost-row">
+                                <span data-i18n="cout">Coût:</span>
+                                <span class="cost-value">100 💎</span>
+                            </div>
+                            <div class="worker-qty-row">
+                                <input type="number" class="worker-qty" id="fortuneQtyBraqueurs" value="1" min="1" oninput="updateWorkerPreview('braqueurs')">
+                            </div>
+                            <button class="worker-btn" onclick="prepareWorkerProduction('braqueurs')" data-i18n="produire">PRODUIRE</button>
+                            <div class="worker-gain" id="braqueursGain">
+                                <span data-i18n="gain">Gain:</span> +154,000 $
+                            </div>
+                        </div>
+
+                        <!-- Tricheurs -->
+                        <div class="worker-card tricheurs">
+                            <div class="worker-name" data-i18n="tricheurs">Tricheurs</div>
+                            <div class="worker-desc" data-i18n="desc_tricheurs">Rois de la manipulation</div>
+                            <div class="bonus-badge" id="bonusTricheurs">Bonus: +15%</div>
+                            <div class="loss-percentage" id="lossTricheurs">Perte: 1.3%</div>
+                            <div class="worker-stats-row">
+                                <span data-i18n="stock">Stock:</span> <span class="value" id="fortuneStockTricheurs">450</span>
+                            </div>
+                            <div class="worker-cost-row">
+                                <span data-i18n="cout">Coût:</span>
+                                <span class="cost-value">100 💎</span>
+                            </div>
+                            <div class="worker-qty-row">
+                                <input type="number" class="worker-qty" id="fortuneQtyTricheurs" value="1" min="1" oninput="updateWorkerPreview('tricheurs')">
+                            </div>
+                            <button class="worker-btn" onclick="prepareWorkerProduction('tricheurs')" data-i18n="produire">PRODUIRE</button>
+                            <div class="worker-gain" id="tricheursGain">
+                                <span data-i18n="gain">Gain:</span> +123,200 $
+                            </div>
+                        </div>
+
+                        <!-- Faussaires -->
+                        <div class="worker-card faussaires">
+                            <div class="worker-name" data-i18n="faussaires">Faussaires</div>
+                            <div class="worker-desc" data-i18n="desc_faussaires">Maîtres de la contrefaçon</div>
+                            <div class="bonus-badge" id="bonusFaussaires">Bonus: +15%</div>
+                            <div class="loss-percentage" id="lossFaussaires">Perte: 1.3%</div>
+                            <div class="worker-stats-row">
+                                <span data-i18n="stock">Stock:</span> <span class="value" id="fortuneStockFaussaires">380</span>
+                            </div>
+                            <div class="worker-cost-row">
+                                <span data-i18n="cout">Coût:</span>
+                                <span class="cost-value">100 💎</span>
+                            </div>
+                            <div class="worker-qty-row">
+                                <input type="number" class="worker-qty" id="fortuneQtyFaussaires" value="1" min="1" oninput="updateWorkerPreview('faussaires')">
+                            </div>
+                            <button class="worker-btn" onclick="prepareWorkerProduction('faussaires')" data-i18n="produire">PRODUIRE</button>
+                            <div class="worker-gain" id="faussairesGain">
+                                <span data-i18n="gain">Gain:</span> +222,180 $
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FILTRES POUR ÉQUIPEMENT -->
+                <div class="filters">
+                    <button class="filter-btn active" onclick="filterEquipment('all')" data-i18n="filtre_tous">TOUS</button>
+                    <button class="filter-btn" onclick="filterEquipment('armes')" data-i18n="filtre_armes">ARMES</button>
+                    <button class="filter-btn" onclick="filterEquipment('armures')" data-i18n="filtre_armures">ARMURES</button>
+                    <button class="filter-btn" onclick="filterEquipment('vehicules')" data-i18n="filtre_vehicules">VÉHICULES</button>
+                    <button class="filter-btn" onclick="filterEquipment('ressources')" data-i18n="filtre_ressources">RESSOURCES</button>
+                </div>
+
+                <!-- SECTION ÉQUIPEMENT 2x2 -->
+                <div class="equipment-section">
+                    <div class="equipment-grid" id="equipmentGrid">
+                        <!-- 9mm -->
+                        <div class="equipment-card" data-category="armes" data-item="9mm">
+                            <div class="equipment-header">
+                                <span class="equipment-name">9mm</span>
+                            </div>
+                            <div class="equipment-stock"><span data-i18n="stock">Stock</span>: <span id="stock-9mm">1 000</span></div>
+                            <div class="equipment-prices">
+                                <span class="buy-price"><span data-i18n="achat">Achat</span>: 500$</span>
+                                <span class="sell-price"><span data-i18n="vente">Vente</span>: 400$</span>
+                            </div>
+                            <div class="equipment-control">
+                                <input type="number" class="equipment-qty" id="qty-9mm" value="1" min="1">
+                                <button class="equipment-btn" onclick="prepareEquipmentProduction('9mm', '9mm', 500, 'buy')" data-i18n="acheter">ACHETER</button>
+                                <button class="equipment-btn sell" onclick="prepareEquipmentProduction('9mm', '9mm', 400, 'sell')" data-i18n="vendre">VENDRE</button>
+                            </div>
+                        </div>
+
+                        <!-- AK47 -->
+                        <div class="equipment-card" data-category="armes" data-item="ak47">
+                            <div class="equipment-header">
+                                <span class="equipment-name">AK47</span>
+                            </div>
+                            <div class="equipment-stock"><span data-i18n="stock">Stock</span>: <span id="stock-ak47">540</span></div>
+                            <div class="equipment-prices">
+                                <span class="buy-price"><span data-i18n="achat">Achat</span>: 1 200$</span>
+                                <span class="sell-price"><span data-i18n="vente">Vente</span>: 1 000$</span>
+                            </div>
+                            <div class="equipment-control">
+                                <input type="number" class="equipment-qty" id="qty-ak47" value="1" min="1">
+                                <button class="equipment-btn" onclick="prepareEquipmentProduction('ak47', 'AK47', 1200, 'buy')" data-i18n="acheter">ACHETER</button>
+                                <button class="equipment-btn sell" onclick="prepareEquipmentProduction('ak47', 'AK47', 1000, 'sell')" data-i18n="vendre">VENDRE</button>
+                            </div>
+                        </div>
+
+                        <!-- Thompson T1 -->
+                        <div class="equipment-card" data-category="armes" data-item="thompson">
+                            <div class="equipment-header">
+                                <span class="equipment-name">Thompson T1</span>
+                            </div>
+                            <div class="equipment-stock"><span data-i18n="stock">Stock</span>: <span id="stock-thompson">820</span></div>
+                            <div class="equipment-prices">
+                                <span class="buy-price"><span data-i18n="achat">Achat</span>: 2 500$</span>
+                                <span class="sell-price"><span data-i18n="vente">Vente</span>: 2 000$</span>
+                            </div>
+                            <div class="equipment-control">
+                                <input type="number" class="equipment-qty" id="qty-thompson" value="1" min="1">
+                                <button class="equipment-btn" onclick="prepareEquipmentProduction('thompson', 'Thompson T1', 2500, 'buy')" data-i18n="acheter">ACHETER</button>
+                                <button class="equipment-btn sell" onclick="prepareEquipmentProduction('thompson', 'Thompson T1', 2000, 'sell')" data-i18n="vendre">VENDRE</button>
+                            </div>
+                        </div>
+
+                        <!-- Gilet pare-balles -->
+                        <div class="equipment-card" data-category="armures" data-item="gilet-simple">
+                            <div class="equipment-header">
+                                <span class="equipment-name" data-i18n="gilet_simple">Gilet pare-balles</span>
+                            </div>
+                            <div class="equipment-stock"><span data-i18n="stock">Stock</span>: <span id="stock-gilet-simple">980</span></div>
+                            <div class="equipment-prices">
+                                <span class="buy-price"><span data-i18n="achat">Achat</span>: 500$</span>
+                                <span class="sell-price"><span data-i18n="vente">Vente</span>: 400$</span>
+                            </div>
+                            <div class="equipment-control">
+                                <input type="number" class="equipment-qty" id="qty-gilet-simple" value="1" min="1">
+                                <button class="equipment-btn" onclick="prepareEquipmentProduction('gilet-simple', 'Gilet pare-balles', 500, 'buy')" data-i18n="acheter">ACHETER</button>
+                                <button class="equipment-btn sell" onclick="prepareEquipmentProduction('gilet-simple', 'Gilet pare-balles', 400, 'sell')" data-i18n="vendre">VENDRE</button>
+                            </div>
+                        </div>
+
+                        <!-- Gilets renforcés -->
+                        <div class="equipment-card" data-category="armures" data-item="gilet-renforce">
+                            <div class="equipment-header">
+                                <span class="equipment-name" data-i18n="gilet_renforce">Gilets renforcés</span>
+                            </div>
+                            <div class="equipment-stock"><span data-i18n="stock">Stock</span>: <span id="stock-gilet-renforce">420</span></div>
+                            <div class="equipment-prices">
+                                <span class="buy-price"><span data-i18n="achat">Achat</span>: 800$</span>
+                                <span class="sell-price"><span data-i18n="vente">Vente</span>: 600$</span>
+                            </div>
+                            <div class="equipment-control">
+                                <input type="number" class="equipment-qty" id="qty-gilet-renforce" value="1" min="1">
+                                <button class="equipment-btn" onclick="prepareEquipmentProduction('gilet-renforce', 'Gilets renforcés', 800, 'buy')" data-i18n="acheter">ACHETER</button>
+                                <button class="equipment-btn sell" onclick="prepareEquipmentProduction('gilet-renforce', 'Gilets renforcés', 600, 'sell')" data-i18n="vendre">VENDRE</button>
+                            </div>
+                        </div>
+
+                        <!-- Vans -->
+                        <div class="equipment-card" data-category="vehicules" data-item="vans">
+                            <div class="equipment-header">
+                                <span class="equipment-name" data-i18n="vans">Vans</span>
+                            </div>
+                            <div class="equipment-stock"><span data-i18n="stock">Stock</span>: <span id="stock-vans">24</span></div>
+                            <div class="equipment-prices">
+                                <span class="buy-price"><span data-i18n="achat">Achat</span>: 300 000$</span>
+                                <span class="sell-price"><span data-i18n="vente">Vente</span>: 200 000$</span>
+                            </div>
+                            <div class="equipment-control">
+                                <input type="number" class="equipment-qty" id="qty-vans" value="1" min="1">
+                                <button class="equipment-btn" onclick="prepareEquipmentProduction('vans', 'Vans', 300000, 'buy')" data-i18n="acheter">ACHETER</button>
+                                <button class="equipment-btn sell" onclick="prepareEquipmentProduction('vans', 'Vans', 200000, 'sell')" data-i18n="vendre">VENDRE</button>
+                            </div>
+                        </div>
+
+                        <!-- Tabac -->
+                        <div class="equipment-card" data-category="ressources" data-item="tabac">
+                            <div class="equipment-header">
+                                <span class="equipment-name" data-i18n="tabac">Tabac</span>
+                            </div>
+                            <div class="equipment-stock"><span data-i18n="stock">Stock</span>: <span id="stock-tabac">1 200</span></div>
+                            <div class="equipment-prices">
+                                <span class="buy-price"><span data-i18n="achat">Achat</span>: 5$</span>
+                                <span class="sell-price"><span data-i18n="vente">Vente</span>: 3$</span>
+                            </div>
+                            <div class="equipment-control">
+                                <input type="number" class="equipment-qty" id="qty-tabac" value="10" min="1">
+                                <button class="equipment-btn" onclick="prepareEquipmentProduction('tabac', 'Tabac', 5, 'buy')" data-i18n="acheter">ACHETER</button>
+                                <button class="equipment-btn sell" onclick="prepareEquipmentProduction('tabac', 'Tabac', 3, 'sell')" data-i18n="vendre">VENDRE</button>
+                            </div>
+                        </div>
+
+                        <!-- Alcool -->
+                        <div class="equipment-card" data-category="ressources" data-item="alcool">
+                            <div class="equipment-header">
+                                <span class="equipment-name" data-i18n="alcool">Alcool</span>
+                            </div>
+                            <div class="equipment-stock"><span data-i18n="stock">Stock</span>: <span id="stock-alcool">950</span></div>
+                            <div class="equipment-prices">
+                                <span class="buy-price"><span data-i18n="achat">Achat</span>: 10$</span>
+                                <span class="sell-price"><span data-i18n="vente">Vente</span>: 8$</span>
+                            </div>
+                            <div class="equipment-control">
+                                <input type="number" class="equipment-qty" id="qty-alcool" value="10" min="1">
+                                <button class="equipment-btn" onclick="prepareEquipmentProduction('alcool', 'Alcool', 10, 'buy')" data-i18n="acheter">ACHETER</button>
+                                <button class="equipment-btn sell" onclick="prepareEquipmentProduction('alcool', 'Alcool', 8, 'sell')" data-i18n="vendre">VENDRE</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BARRE SOCIALE -->
+        <div class="social-bar">
+            <div class="social-links">
+                <a href="#" class="social-link" onclick="alert('Rejoignez notre Discord !')">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/discord.svg" alt="Discord" width="20" height="20" style="filter: invert(1);"> Discord
+                </a>
+                <a href="#" class="social-link" onclick="alert('Suivez-nous sur Facebook !')">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/facebook.svg" alt="Facebook" width="20" height="20" style="filter: invert(1);"> Facebook
+                </a>
+                <a href="#" class="social-link" onclick="alert('Rejoignez notre Instagram !')">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/instagram.svg" alt="Instagram" width="20" height="20" style="filter: invert(1);"> Instagram
+                </a>
+            </div>
+            <div class="parrainage-box">
+                <span>🎁 <span data-i18n="parrainage">Parrainage</span></span>
+                <span data-i18n="parrainage_texte">Invite un ami → 500 💎 + 1M$</span>
+                <button class="parrainage-btn" onclick="alert('Lien de parrainage copié !')" data-i18n="inviter">INVITER</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Global -->
+    <script src="js/main.js"></script>
+
+    <script>
+        // ===== GESTIONNAIRE AUDIO =====
+        const audio = document.getElementById('bgMusic');
+        const playBtn = document.getElementById('playMusicBtn');
+        let isPlaying = false;
+        
+        audio.volume = 0.2;
+        
+        window.addEventListener('load', function() {
+            audio.play().then(() => {
+                isPlaying = true;
+                playBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+                playBtn.classList.add('playing');
+            }).catch(error => {
+                playBtn.innerHTML = '<i class="fas fa-play"></i>';
+            });
+        });
+        
+        playBtn.addEventListener('click', function() {
+            if (isPlaying) {
+                audio.pause();
+                playBtn.innerHTML = '<i class="fas fa-play"></i>';
+                playBtn.classList.remove('playing');
+                isPlaying = false;
+            } else {
+                audio.play();
+                playBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+                playBtn.classList.add('playing');
+                isPlaying = true;
+            }
+        });
+
+        // ===== TIMERS =====
+        function updateTimers() {
+            const now = new Date();
+            const roundEnd = new Date(now);
+            roundEnd.setDate(roundEnd.getDate() + 14);
+            roundEnd.setHours(12, 20, 0);
+            
+            const diffRound = roundEnd - now;
+            if (diffRound > 0) {
+                const d = Math.floor(diffRound / (1000 * 60 * 60 * 24));
+                const h = Math.floor((diffRound % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const m = Math.floor((diffRound % (1000 * 60 * 60)) / (1000 * 60));
+                document.getElementById('roundTimer').textContent = `${d}j ${h}h ${m}m`;
+            }
+            
+            // Timer bonus diamonds de 59:59 à 00:00 qui se relance
+            const bonusTimer = document.getElementById('bonusTimer');
+            let time = bonusTimer.textContent.split(':');
+            let minutes = parseInt(time[0]);
+            let seconds = parseInt(time[1]);
+            
+            seconds--;
+            if (seconds < 0) {
+                seconds = 59;
+                minutes--;
+                if (minutes < 0) {
+                    minutes = 59;
+                    seconds = 59;
+                }
+            }
+            
+            bonusTimer.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+        setInterval(updateTimers, 1000);
+
+        // ===== CHARGER LES DONNÉES SAUVEGARDÉES =====
+        function loadSavedData() {
+            const savedVille = localStorage.getItem('currentVille');
+            const savedDiamonds = localStorage.getItem('diamonds');
+            const savedMoney = localStorage.getItem('money');
+            const savedEquipmentStocks = localStorage.getItem('equipmentStocks');
+            const savedWorkerStocks = localStorage.getItem('workerStocks');
+            
+            if (savedVille) {
+                currentVille = savedVille;
+                document.getElementById('villeActuelle').querySelector('span').textContent = currentVille;
+            }
+            if (savedDiamonds) {
+                diamonds = parseInt(savedDiamonds);
+                document.getElementById('playerDiamonds').textContent = diamonds.toLocaleString();
+            }
+            if (savedMoney) {
+                money = parseInt(savedMoney);
+                document.getElementById('playerMoney').textContent = money.toLocaleString() + ' $';
+            }
+            if (savedEquipmentStocks) {
+                const loadedStocks = JSON.parse(savedEquipmentStocks);
+                Object.assign(stocks, loadedStocks);
+                updateEquipmentStocks();
+            }
+            if (savedWorkerStocks) {
+                const loadedWorkerStocks = JSON.parse(savedWorkerStocks);
+                Object.assign(workerStocks, loadedWorkerStocks);
+                updateWorkerStocks();
+            }
+            
+            // Mettre à jour les bonus après chargement
+            updateAllBonus();
+            updateAllWorkerPreviews();
+        }
+
+        // ===== SAUVEGARDER LES DONNÉES =====
+        function saveData() {
+            localStorage.setItem('currentVille', currentVille);
+            localStorage.setItem('diamonds', diamonds);
+            localStorage.setItem('money', money);
+            
+            // Sauvegarder aussi les stocks d'hommes pour les autres pages
+            const hommeStocks = {
+                gardes: parseInt(document.getElementById('stockGardes').textContent.replace(/\s/g, '')),
+                gangsters: parseInt(document.getElementById('stockGangsters').textContent.replace(/\s/g, '')),
+                tueurs: parseInt(document.getElementById('stockTueurs').textContent.replace(/\s/g, ''))
+            };
+            localStorage.setItem('hommeStocks', JSON.stringify(hommeStocks));
+            
+            // Sauvegarder les stocks de travailleurs
+            localStorage.setItem('workerStocks', JSON.stringify(workerStocks));
+            
+            // Sauvegarder les stocks d'équipement
+            localStorage.setItem('equipmentStocks', JSON.stringify(stocks));
+        }
+
+        // ===== METTRE À JOUR LES STOCKS D'ÉQUIPEMENT =====
+        function updateEquipmentStocks() {
+            for (let item in stocks) {
+                const el = document.getElementById(`stock-${item}`);
+                if (el) el.textContent = stocks[item].toLocaleString();
+            }
+            
+            // Mettre à jour aussi les stocks dans la fiche joueur
+            document.getElementById('stock9mm').textContent = stocks['9mm'].toLocaleString();
+            document.getElementById('stockAK47').textContent = stocks['ak47'].toLocaleString();
+            document.getElementById('stockThompson').textContent = stocks['thompson'].toLocaleString();
+            document.getElementById('stockGiletsSimples').textContent = stocks['gilet-simple'].toLocaleString();
+            document.getElementById('stockGiletsRenforces').textContent = stocks['gilet-renforce'].toLocaleString();
+            document.getElementById('stockVans').textContent = stocks['vans'].toLocaleString();
+            document.getElementById('stockTabac').textContent = stocks['tabac'].toLocaleString();
+            document.getElementById('stockAlcool').textContent = stocks['alcool'].toLocaleString();
+        }
+
+        // ===== METTRE À JOUR LES STOCKS DE TRAVAILLEURS =====
+        function updateWorkerStocks() {
+            document.getElementById('fortuneStockBraqueurs').textContent = workerStocks.braqueurs.toLocaleString();
+            document.getElementById('fortuneStockTricheurs').textContent = workerStocks.tricheurs.toLocaleString();
+            document.getElementById('fortuneStockFaussaires').textContent = workerStocks.faussaires.toLocaleString();
+            
+            document.getElementById('stockBraqueurs').textContent = workerStocks.braqueurs.toLocaleString();
+            document.getElementById('stockTricheurs').textContent = workerStocks.tricheurs.toLocaleString();
+            document.getElementById('stockFaussaires').textContent = workerStocks.faussaires.toLocaleString();
+        }
+
+        // ===== GESTION DES VILLES =====
+        const villes = {
+            fr: ['Paris', 'New York', 'Las Vegas', 'Sicile'],
+            en: ['Paris', 'New York', 'Las Vegas', 'Sicily'],
+            de: ['Paris', 'New York', 'Las Vegas', 'Sizilien']
+        };
+
+        // Bonus par ville
+        const villeBonus = {
+            'Paris': { braqueurs: 0.15, tricheurs: 0.05, faussaires: 0.10 },
+            'New York': { braqueurs: 0.05, tricheurs: 0.10, faussaires: 0.15 },
+            'Las Vegas': { braqueurs: 0.00, tricheurs: 0.20, faussaires: 0.00 },
+            'Sicile': { braqueurs: 0.10, tricheurs: 0.05, faussaires: 0.15 }
+        };
+
+        // Bonus par famille
+        const familleBonus = {
+            'noctera': { 
+                nom: "Famiglia Noctera",
+                desc: "La force tranquille",
+                combat: { tueurs: 0.10 },
+                production: { faussaires: 0.10 }
+            }
+        };
+
+        let indexVille = 0;
+        let currentVille = 'Paris';
+        let currentFamille = 'noctera';
+        let currentLang = 'fr';
+
+        // ===== FONCTIONS DE CALCUL =====
+        function getWorkerBonus(workerType) {
+            let bonus = 1.0;
+            
+            const ville = currentVille;
+            if (villeBonus[ville] && villeBonus[ville][workerType] !== undefined) {
+                bonus += villeBonus[ville][workerType];
+            }
+            
+            const famille = familleBonus[currentFamille];
+            if (famille && famille.production) {
+                if (famille.production[workerType]) {
+                    bonus += famille.production[workerType];
+                }
+                if (famille.production.tous) {
+                    bonus += famille.production.tous;
+                }
+            }
+            
+            return bonus;
+        }
+
+        function getLossPercentage(workerType) {
+            let lossPercent = 2.0;
+            
+            const ville = currentVille;
+            if (villeBonus[ville] && villeBonus[ville][workerType] !== undefined) {
+                lossPercent -= villeBonus[ville][workerType] * 5;
+            }
+            
+            const famille = familleBonus[currentFamille];
+            if (famille && famille.production) {
+                if (famille.production[workerType]) {
+                    lossPercent -= famille.production[workerType] * 5;
+                }
+                if (famille.production.tous) {
+                    lossPercent -= famille.production.tous * 5;
+                }
+            }
+            
+            return Math.max(0.5, Math.min(5, lossPercent));
+        }
+
+        function updateAllBonus() {
+            const braqueursBonus = getWorkerBonus('braqueurs');
+            const tricheursBonus = getWorkerBonus('tricheurs');
+            const faussairesBonus = getWorkerBonus('faussaires');
+            
+            const braqueursLoss = getLossPercentage('braqueurs');
+            const tricheursLoss = getLossPercentage('tricheurs');
+            const faussairesLoss = getLossPercentage('faussaires');
+            
+            document.getElementById('bonusBraqueurs').textContent = `Bonus: +${Math.round((braqueursBonus - 1) * 100)}%`;
+            document.getElementById('bonusTricheurs').textContent = `Bonus: +${Math.round((tricheursBonus - 1) * 100)}%`;
+            document.getElementById('bonusFaussaires').textContent = `Bonus: +${Math.round((faussairesBonus - 1) * 100)}%`;
+            
+            document.getElementById('lossBraqueurs').textContent = `Perte: ${braqueursLoss.toFixed(1)}%`;
+            document.getElementById('lossTricheurs').textContent = `Perte: ${tricheursLoss.toFixed(1)}%`;
+            document.getElementById('lossFaussaires').textContent = `Perte: ${faussairesLoss.toFixed(1)}%`;
+        }
+
+        function updateWorkerPreview(workerType) {
+            const qtyInput = document.getElementById(`fortuneQty${workerType.charAt(0).toUpperCase() + workerType.slice(1)}`);
+            const qty = parseInt(qtyInput.value) || 1;
+            
+            const baseGains = {
+                'braqueurs': 154000,
+                'tricheurs': 123200,
+                'faussaires': 222180
+            };
+            
+            const bonus = getWorkerBonus(workerType);
+            const gainTotal = Math.floor(baseGains[workerType] * qty * bonus);
+            const lossPercent = getLossPercentage(workerType);
+            const loss = Math.floor(workerStocks[workerType] * (lossPercent / 100) * qty);
+            
+            document.getElementById(`${workerType}Gain`).innerHTML = `
+                <span data-i18n="gain">Gain:</span> +${gainTotal.toLocaleString()} $<br>
+                <span style="color: #FF4444; font-size: 0.7rem;">Perte: -${loss}</span>
+            `;
+        }
+
+        function updateAllWorkerPreviews() {
+            updateWorkerPreview('braqueurs');
+            updateWorkerPreview('tricheurs');
+            updateWorkerPreview('faussaires');
+        }
+
+        // ===== DONNÉES DU JOUEUR =====
+        let money = 1245000;
+        let diamonds = 3500;
+        
+        const stocks = {
+            '9mm': 1000,
+            'ak47': 540,
+            'thompson': 820,
+            'gilet-simple': 980,
+            'gilet-renforce': 420,
+            'vans': 24,
+            'tabac': 1200,
+            'alcool': 950
+        };
+
+        const workerStocks = {
+            'braqueurs': 890,
+            'tricheurs': 450,
+            'faussaires': 380
+        };
+
+        let currentFilter = 'all';
+        let pendingTransaction = null;
+
+        // ===== FONCTIONS POPUP =====
+        function showPopup(title, subtitle, message, details) {
+            const popup = document.getElementById('resultPopup');
+            document.getElementById('popupTitle').textContent = title;
+            document.getElementById('popupSubtitle').textContent = subtitle;
+            document.getElementById('popupMessage').textContent = message;
+            
+            let detailsHtml = '';
+            for (let [key, value] of Object.entries(details)) {
+                let valueClass = 'detail-value';
+                if (key.includes('Diamants') || key.includes('💎')) valueClass += ' diamonds';
+                if (key.includes('Gain') || key.includes('$')) valueClass += ' gain';
+                if (key.includes('Perte') || key.includes('perdu')) valueClass += ' loss';
+                
+                detailsHtml += `<div class="detail-row"><span class="detail-label">${key}</span><span class="${valueClass}">${value}</span></div>`;
+            }
+            document.getElementById('popupDetails').innerHTML = detailsHtml;
+            
+            popup.classList.add('show');
+        }
+
+        function showErrorPopup(title, message) {
+            const popup = document.getElementById('errorPopup');
+            document.getElementById('errorTitle').textContent = title;
+            document.getElementById('errorMessage').textContent = message;
+            popup.classList.add('show');
+        }
+
+        function closeErrorPopup() {
+            document.getElementById('errorPopup').classList.remove('show');
+        }
+
+        function confirmAndClose() {
+            if (pendingTransaction) {
+                if (pendingTransaction.type === 'equipment') {
+                    if (pendingTransaction.action === 'buy') {
+                        money -= pendingTransaction.totalAmount;
+                        stocks[pendingTransaction.itemId] += pendingTransaction.qty;
+                    } else {
+                        money += pendingTransaction.totalAmount;
+                        stocks[pendingTransaction.itemId] -= pendingTransaction.qty;
+                    }
+                    
+                    document.getElementById('playerMoney').textContent = money.toLocaleString() + ' $';
+                    document.getElementById(`stock-${pendingTransaction.itemId}`).textContent = stocks[pendingTransaction.itemId].toLocaleString();
+                    
+                    const stockMap = {
+                        '9mm': 'stock9mm',
+                        'ak47': 'stockAK47',
+                        'thompson': 'stockThompson',
+                        'gilet-simple': 'stockGiletsSimples',
+                        'gilet-renforce': 'stockGiletsRenforces',
+                        'vans': 'stockVans',
+                        'tabac': 'stockTabac',
+                        'alcool': 'stockAlcool'
+                    };
+                    if (stockMap[pendingTransaction.itemId]) {
+                        document.getElementById(stockMap[pendingTransaction.itemId]).textContent = stocks[pendingTransaction.itemId].toLocaleString();
+                    }
+                    
+                } else if (pendingTransaction.type === 'worker') {
+                    diamonds -= pendingTransaction.cost;
+                    money += pendingTransaction.gain;
+                    
+                    if (pendingTransaction.loss) {
+                        workerStocks[pendingTransaction.workerType] -= pendingTransaction.loss;
+                        document.getElementById(`fortuneStock${pendingTransaction.workerType.charAt(0).toUpperCase() + pendingTransaction.workerType.slice(1)}`).textContent = 
+                            workerStocks[pendingTransaction.workerType].toLocaleString();
+                    }
+                    
+                    document.getElementById('playerDiamonds').textContent = diamonds.toLocaleString();
+                    document.getElementById('playerMoney').textContent = money.toLocaleString() + ' $';
+                    
+                    updateWorkerPreview(pendingTransaction.workerType);
+                }
+                
+                // Sauvegarder après chaque transaction
+                saveData();
+                
+                pendingTransaction = null;
+            }
+            document.getElementById('resultPopup').classList.remove('show');
+        }
+
+        function cancelAndClose() {
+            pendingTransaction = null;
+            document.getElementById('resultPopup').classList.remove('show');
+        }
+
+        // ===== PRODUCTION TRAVAILLEURS =====
+        function prepareWorkerProduction(type) {
+            let name, baseGain;
+            switch(type) {
+                case 'braqueurs':
+                    name = 'Braqueurs';
+                    baseGain = 154000;
+                    break;
+                case 'tricheurs':
+                    name = 'Tricheurs';
+                    baseGain = 123200;
+                    break;
+                case 'faussaires':
+                    name = 'Faussaires';
+                    baseGain = 222180;
+                    break;
+            }
+            
+            const qtyInput = document.getElementById(`fortuneQty${type.charAt(0).toUpperCase() + type.slice(1)}`);
+            const qty = parseInt(qtyInput.value) || 1;
+            const cost = 100 * qty;
+            
+            const bonus = getWorkerBonus(type);
+            const totalGain = Math.floor(baseGain * qty * bonus);
+            const lossPercent = getLossPercentage(type);
+            const loss = Math.floor(workerStocks[type] * (lossPercent / 100) * qty);
+            
+            if (diamonds < cost) {
+                showErrorPopup('INSUFFISANT', `Pas assez de diamonds ! Besoin de ${cost} 💎`);
+                return;
+            }
+            
+            if (workerStocks[type] < loss) {
+                showErrorPopup('STOCK INSUFFISANT', `Pas assez de ${name} ! Perte de ${loss}, stock actuel: ${workerStocks[type]}`);
+                return;
+            }
+            
+            pendingTransaction = {
+                type: 'worker',
+                workerType: type,
+                qty: qty,
+                cost: cost,
+                gain: totalGain,
+                loss: loss,
+                newStock: workerStocks[type] - loss
+            };
+            
+            showPopup(
+                'PRODUCTION',
+                'Nouvelle production',
+                `${qty} ${name}`,
+                {
+                    'Diamants': `${cost} 💎`,
+                    'Travailleurs perdus': `-${loss} (${lossPercent.toFixed(1)}%)`,
+                    'Gain': `${totalGain.toLocaleString()} $`,
+                    'Bonus': `+${Math.round((bonus - 1) * 100)}%`,
+                    'Stock restant': `${workerStocks[type] - loss}`
+                }
+            );
+        }
+
+        // ===== PRODUCTION ÉQUIPEMENT =====
+        function prepareEquipmentProduction(itemId, itemName, price, action) {
+            const qtyInput = document.getElementById(`qty-${itemId}`);
+            const qty = parseInt(qtyInput.value) || 1;
+            const totalAmount = price * qty;
+            
+            if (action === 'buy') {
+                if (money < totalAmount) {
+                    showErrorPopup('FONDS INSUFFISANTS', `Pas assez d'argent ! Besoin de ${totalAmount.toLocaleString()} $`);
+                    return;
+                }
+            } else {
+                if (stocks[itemId] < qty) {
+                    showErrorPopup('STOCK INSUFFISANT', `Pas assez de stock ! Vous avez ${stocks[itemId]} ${itemName}`);
+                    return;
+                }
+            }
+            
+            pendingTransaction = {
+                type: 'equipment',
+                action: action,
+                itemId: itemId,
+                itemName: itemName,
+                qty: qty,
+                price: price,
+                totalAmount: totalAmount
+            };
+            
+            showPopup(
+                'MARCHÉ NOIR',
+                action === 'buy' ? 'Achat' : 'Vente',
+                `${action === 'buy' ? 'Achat' : 'Vente'} de ${qty} ${itemName}`,
+                {
+                    'Action': action === 'buy' ? 'Achat' : 'Vente',
+                    'Quantité': `${qty} unités`,
+                    'Prix unitaire': `${price.toLocaleString()} $`,
+                    'Total': `${totalAmount.toLocaleString()} $`,
+                    'Stock après': action === 'buy' 
+                        ? (stocks[itemId] + qty).toLocaleString()
+                        : (stocks[itemId] - qty).toLocaleString()
+                }
+            );
+        }
+
+        // ===== FILTRAGE ÉQUIPEMENT =====
+        function filterEquipment(category) {
+            currentFilter = category;
+            
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            const cards = document.querySelectorAll('.equipment-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // ===== ÉCOUTEUR POUR LES CHANGEMENTS DE VILLE =====
+        window.addEventListener('storage', function(e) {
+            if (e.key === 'currentVille') {
+                currentVille = e.newValue;
+                document.getElementById('villeActuelle').querySelector('span').textContent = currentVille;
+                updateAllBonus();
+                updateAllWorkerPreviews();
+            }
+            if (e.key === 'diamonds') {
+                diamonds = parseInt(e.newValue);
+                document.getElementById('playerDiamonds').textContent = diamonds.toLocaleString();
+            }
+            if (e.key === 'money') {
+                money = parseInt(e.newValue);
+                document.getElementById('playerMoney').textContent = money.toLocaleString() + ' $';
+            }
+            if (e.key === 'equipmentStocks') {
+                const loadedStocks = JSON.parse(e.newValue);
+                Object.assign(stocks, loadedStocks);
+                updateEquipmentStocks();
+            }
+            if (e.key === 'workerStocks') {
+                const loadedWorkerStocks = JSON.parse(e.newValue);
+                Object.assign(workerStocks, loadedWorkerStocks);
+                updateWorkerStocks();
+            }
+        });
+
+        // ===== TRADUCTIONS =====
+        const translations = {
+            fr: {
+                menu_regles: "RÈGLES",
+                menu_recrutement: "RECRUTEMENT",
+                menu_production: "PRODUCTION",
+                menu_villes: "VILLES",
+                menu_famille: "FAMILLE",
+                menu_podium: "PODIUM",
+                menu_profil: "PROFIL",
+                menu_banque: "BANQUE",
+                titre_mafia: "MAFIA",
+                titre_famiglia: "FAMIGLIA",
+                titre_production: "PRODUCTION",
+                titre_armes: "ARMES & ARMURES",
+                titre_hommes: "HOMMES",
+                titre_travailleurs: "TRAVAILLEURS",
+                titre_ressources: "RESSOURCES",
+                fin_round: "Fin du round :",
+                cadeaux_round: "Cadeaux du round",
+                bonus_diamonds: "Bonus diamonds dans :",
+                joueur_nom: "VitoLuciano",
+                joueur_role: "Capo • P2",
+                argent: "Argent",
+                diamonds: "Diamonds",
+                revenu_horaire: "Revenu horaire",
+                gilet_simple: "Gilet pare-balles",
+                gilet_renforce: "Gilets renforcés",
+                garde_corps: "Garde du corps",
+                gangsters: "Gangsters",
+                tueurs: "Tueurs",
+                vans: "Vans",
+                tabac: "Tabac",
+                alcool: "Alcool",
+                braqueurs: "Braqueurs",
+                tricheurs: "Tricheurs",
+                faussaires: "Faussaires",
+                desc_braqueurs: "Spécialistes des gros coups",
+                desc_tricheurs: "Rois de la manipulation",
+                desc_faussaires: "Maîtres de la contrefaçon",
+                stock: "Stock:",
+                cout: "Coût:",
+                gain: "Gain:",
+                produire: "PRODUIRE",
+                filtre_tous: "TOUS",
+                filtre_armes: "ARMES",
+                filtre_armures: "ARMURES",
+                filtre_vehicules: "VÉHICULES",
+                filtre_ressources: "RESSOURCES",
+                acheter: "ACHETER",
+                vendre: "VENDRE",
+                achat: "Achat",
+                vente: "Vente",
+                parrainage: "Parrainage",
+                parrainage_texte: "Invite un ami → 500 💎 + 1M$",
+                inviter: "INVITER",
+                ville_paris: "Paris",
+                ville_newyork: "New York",
+                ville_lasvegas: "Las Vegas",
+                ville_sicile: "Sicile"
+            },
+            en: {
+                menu_regles: "RULES",
+                menu_recrutement: "RECRUITMENT",
+                menu_production: "PRODUCTION",
+                menu_villes: "CITIES",
+                menu_famille: "FAMILY",
+                menu_podium: "PODIUM",
+                menu_profil: "PROFILE",
+                menu_banque: "BANK",
+                titre_mafia: "MAFIA",
+                titre_famiglia: "FAMILY",
+                titre_production: "PRODUCTION",
+                titre_armes: "WEAPONS & ARMOR",
+                titre_hommes: "MEN",
+                titre_travailleurs: "WORKERS",
+                titre_ressources: "RESOURCES",
+                fin_round: "Round end:",
+                cadeaux_round: "Round gifts",
+                bonus_diamonds: "Bonus diamonds in:",
+                joueur_nom: "VitoLuciano",
+                joueur_role: "Capo • P2",
+                argent: "Money",
+                diamonds: "Diamonds",
+                revenu_horaire: "Hourly income",
+                gilet_simple: "Bulletproof vest",
+                gilet_renforce: "Reinforced vests",
+                garde_corps: "Bodyguard",
+                gangsters: "Gangsters",
+                tueurs: "Killers",
+                vans: "Vans",
+                tabac: "Tobacco",
+                alcool: "Alcohol",
+                braqueurs: "Robbers",
+                tricheurs: "Cheaters",
+                faussaires: "Forgers",
+                desc_braqueurs: "Big heists specialists",
+                desc_tricheurs: "Kings of manipulation",
+                desc_faussaires: "Masters of counterfeiting",
+                stock: "Stock:",
+                cout: "Cost:",
+                gain: "Gain:",
+                produire: "PRODUCE",
+                filtre_tous: "ALL",
+                filtre_armes: "WEAPONS",
+                filtre_armures: "ARMOR",
+                filtre_vehicules: "VEHICLES",
+                filtre_ressources: "RESOURCES",
+                acheter: "BUY",
+                vendre: "SELL",
+                achat: "Buy",
+                vente: "Sell",
+                parrainage: "Sponsorship",
+                parrainage_texte: "Invite a friend → 500 💎 + $1M",
+                inviter: "INVITE",
+                ville_paris: "Paris",
+                ville_newyork: "New York",
+                ville_lasvegas: "Las Vegas",
+                ville_sicile: "Sicily"
+            },
+            de: {
+                menu_regles: "REGELN",
+                menu_recrutement: "REKRUTIERUNG",
+                menu_production: "PRODUKTION",
+                menu_villes: "STÄDTE",
+                menu_famille: "FAMILIE",
+                menu_podium: "PODIUM",
+                menu_profil: "PROFIL",
+                menu_banque: "BANK",
+                titre_mafia: "MAFIA",
+                titre_famiglia: "FAMILIE",
+                titre_production: "PRODUKTION",
+                titre_armes: "WAFFEN & RÜSTUNG",
+                titre_hommes: "MÄNNER",
+                titre_travailleurs: "ARBEITER",
+                titre_ressources: "RESSOURCEN",
+                fin_round: "Rundenende:",
+                cadeaux_round: "Rundengeschenke",
+                bonus_diamonds: "Bonus-Diamanten in:",
+                joueur_nom: "VitoLuciano",
+                joueur_role: "Capo • P2",
+                argent: "Geld",
+                diamonds: "Diamanten",
+                revenu_horaire: "Stundeneinkommen",
+                gilet_simple: "Kugelsichere Weste",
+                gilet_renforce: "Verstärkte Westen",
+                garde_corps: "Leibwächter",
+                gangsters: "Gangster",
+                tueurs: "Killer",
+                vans: "Lieferwagen",
+                tabac: "Tabak",
+                alcool: "Alkohol",
+                braqueurs: "Räuber",
+                tricheurs: "Betrüger",
+                faussaires: "Fälscher",
+                desc_braqueurs: "Spezialisten für große Coups",
+                desc_tricheurs: "Könige der Manipulation",
+                desc_faussaires: "Meister der Fälschung",
+                stock: "Lager:",
+                cout: "Kosten:",
+                gain: "Gewinn:",
+                produire: "PRODUZIEREN",
+                filtre_tous: "ALLE",
+                filtre_armes: "WAFFEN",
+                filtre_armures: "RÜSTUNG",
+                filtre_vehicules: "FAHRZEUGE",
+                filtre_ressources: "RESSOURCEN",
+                acheter: "KAUFEN",
+                vendre: "VERKAUFEN",
+                achat: "Kauf",
+                vente: "Verkauf",
+                parrainage: "Patenschaft",
+                parrainage_texte: "Lade einen Freund ein → 500 💎 + 1M$",
+                inviter: "EINLADEN",
+                ville_paris: "Paris",
+                ville_newyork: "New York",
+                ville_lasvegas: "Las Vegas",
+                ville_sicile: "Sizilien"
+            }
+        };
+
+        function setLang(lang) {
+            currentLang = lang;
+            
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.includes(lang.toUpperCase()) || 
+                    (lang === 'de' && btn.textContent.includes('DE'))) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+            
+            const familleElement = document.getElementById('familleNom');
+            if (familleElement && familleBonus[currentFamille]) {
+                familleElement.textContent = familleBonus[currentFamille].nom;
+            }
+        }
+
+        // Initialisation
+        loadSavedData();
+        setLang('fr');
+        updateAllBonus();
+        updateAllWorkerPreviews();
+    </script>// <script src="js/state.js"></script>
+
+// 1. GESTIONNAIRE D'ÉVÉNEMENTS POUR SYNCHRO
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialiser avec AppState si disponible
+    if (window.AppState) {
+        money = AppState.money;
+        diamonds = AppState.diamonds;
+        currentVille = AppState.ville;
+        currentFamille = AppState.family;
+        Object.assign(stocks, AppState.stocks);
+        Object.assign(workerStocks, AppState.workerStocks);
+        
+        // Mettre à jour l'UI
+        document.getElementById('playerMoney').textContent = money.toLocaleString() + ' $';
+        document.getElementById('playerDiamonds').textContent = diamonds.toLocaleString();
+        document.getElementById('villeActuelle').querySelector('span').textContent = currentVille;
+        updateEquipmentStocks();
+        updateWorkerStocks();
+        updateAllBonus();
+        updateAllWorkerPreviews();
+    }
+    
+    // Écouter les changements d'état
+    window.addEventListener('appStateChanged', function(e) {
+        if (e.detail.money !== undefined) money = e.detail.money;
+        if (e.detail.diamonds !== undefined) diamonds = e.detail.diamonds;
+        if (e.detail.ville !== undefined) currentVille = e.detail.ville;
+        
+        document.getElementById('playerMoney').textContent = money.toLocaleString() + ' $';
+        document.getElementById('playerDiamonds').textContent = diamonds.toLocaleString();
+        document.getElementById('villeActuelle').querySelector('span').textContent = currentVille;
+        
+        updateAllBonus();
+        updateAllWorkerPreviews();
+    });
+});
+
+// 2. AMÉLIORATION DE LA FONCTION SAVEDATA (remplacez votre fonction existante)
+function saveData() {
+    if (window.AppState) {
+        AppState.update('ville', currentVille);
+        AppState.update('diamonds', diamonds);
+        AppState.update('money', money);
+        
+        // Sauvegarder les stocks
+        for (let item in stocks) {
+            AppState.update(`stock_${item}`, stocks[item]);
+        }
+        
+        for (let worker in workerStocks) {
+            AppState.update(`worker_${worker}`, workerStocks[worker]);
+        }
+        
+        AppState.update('family', currentFamille);
+    } else {
+        // Fallback à l'ancienne méthode
+        localStorage.setItem('currentVille', currentVille);
+        localStorage.setItem('diamonds', diamonds);
+        localStorage.setItem('money', money);
+        localStorage.setItem('equipmentStocks', JSON.stringify(stocks));
+        localStorage.setItem('workerStocks', JSON.stringify(workerStocks));
+        
+        const hommeStocks = {
+            gardes: parseInt(document.getElementById('stockGardes').textContent.replace(/\s/g, '')),
+            gangsters: parseInt(document.getElementById('stockGangsters').textContent.replace(/\s/g, '')),
+            tueurs: parseInt(document.getElementById('stockTueurs').textContent.replace(/\s/g, ''))
+        };
+        localStorage.setItem('hommeStocks', JSON.stringify(hommeStocks));
+    }
+}
+
+// 3. SYSTÈME DE NOTIFICATION
+function showNotification(message, type = 'success') {
+    const notification = document.createElement('div');
+    notification.className = `notification ${type}`;
+    notification.innerHTML = `
+        <div class="notification-content">
+            <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i>
+            <span>${message}</span>
+        </div>
+    `;
+    
+    notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: ${type === 'success' ? 'var(--succes-vert)' : 'var(--erreur-rouge)'};
+        color: white;
+        padding: 15px 25px;
+        border-radius: 10px;
+        border: 2px solid var(--or-vieilli);
+        box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        z-index: 10000;
+        animation: slideIn 0.3s ease;
+        font-family: 'Cinzel', serif;
+    `;
+    
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.style.animation = 'slideOut 0.3s ease';
+        setTimeout(() => notification.remove(), 300);
+    }, 3000);
+}
+
+// 4. AJOUTER LES ANIMATIONS CSS
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes slideIn {
+        from { transform: translateX(100%); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+    }
+    
+    @keyframes slideOut {
+        from { transform: translateX(0); opacity: 1; }
+        to { transform: translateX(100%); opacity: 0; }
+    }
+`;
+document.head.appendChild(style);
+
+// 5. AMÉLIORATION DE LA FONCTION showPopup (remplacez votre fonction existante)
+function showPopup(title, subtitle, message, details) {
+    const popup = document.getElementById('resultPopup');
+    document.getElementById('popupTitle').textContent = title;
+    document.getElementById('popupSubtitle').textContent = subtitle;
+    document.getElementById('popupMessage').textContent = message;
+    
+    let detailsHtml = '';
+    for (let [key, value] of Object.entries(details)) {
+        let valueClass = 'detail-value';
+        if (key.includes('Diamant') || key.includes('💎')) valueClass += ' diamonds';
+        if (key.includes('Gain') || key.includes('$')) valueClass += ' gain';
+        if (key.includes('Perte') || key.includes('perdu')) valueClass += ' loss';
+        
+        detailsHtml += `<div class="detail-row"><span class="detail-label">${key}</span><span class="${valueClass}">${value}</span></div>`;
+    }
+    document.getElementById('popupDetails').innerHTML = detailsHtml;
+    
+    popup.classList.add('show');
+    
+    // Notification en plus du popup
+    showNotification(message, 'success');
+}
+
+// 6. AMÉLIORATION DE LA FONCTION showErrorPopup (remplacez votre fonction existante)
+function showErrorPopup(title, message) {
+    const popup = document.getElementById('errorPopup');
+    document.getElementById('errorTitle').textContent = title;
+    document.getElementById('errorMessage').textContent = message;
+    popup.classList.add('show');
+    
+    // Notification d'erreur
+    showNotification(message, 'error');
+}
+
+// 7. SYSTÈME DE CALCUL AUTOMATIQUE
+function calculateHourlyIncome() {
+    let total = 0;
+    
+    // Revenus des travailleurs
+    for (let worker in workerStocks) {
+        const baseGain = worker === 'braqueurs' ? 154000 : 
+                        worker === 'tricheurs' ? 123200 : 222180;
+        const bonus = getWorkerBonus(worker);
+        total += baseGain * workerStocks[worker] * bonus;
+    }
+    
+    // Revenus des équipements (simulé)
+    total += stocks['9mm'] * 10;
+    total += stocks['ak47'] * 25;
+    total += stocks['thompson'] * 50;
+    total += stocks['tabac'] * 2;
+    total += stocks['alcool'] * 5;
+    
+    document.getElementById('revenuHoraire').textContent = `+ ${Math.floor(total).toLocaleString()} $`;
+    
+    return total;
+}
+
+// Lancer le calcul automatique
+setInterval(calculateHourlyIncome, 30000);
+calculateHourlyIncome();
+
+// 8. AMÉLIORATION DE prepareWorkerProduction (ajoutez le calcul du gain net)
+// Remplacez votre fonction prepareWorkerProduction existante par celle-ci
+function prepareWorkerProduction(type) {
+    let name, baseGain;
+    switch(type) {
+        case 'braqueurs':
+            name = 'Braqueurs';
+            baseGain = 154000;
+            break;
+        case 'tricheurs':
+            name = 'Tricheurs';
+            baseGain = 123200;
+            break;
+        case 'faussaires':
+            name = 'Faussaires';
+            baseGain = 222180;
+            break;
+    }
+    
+    const qtyInput = document.getElementById(`fortuneQty${type.charAt(0).toUpperCase() + type.slice(1)}`);
+    const qty = parseInt(qtyInput.value) || 1;
+    const cost = 100 * qty;
+    
+    const bonus = getWorkerBonus(type);
+    const totalGain = Math.floor(baseGain * qty * bonus);
+    const lossPercent = getLossPercentage(type);
+    const loss = Math.floor(workerStocks[type] * (lossPercent / 100) * qty);
+    
+    // Calcul du gain net (estimation: chaque travailleur perdu vaut 1000$)
+    const gainNet = totalGain - (loss * 1000);
+    
+    if (diamonds < cost) {
+        showErrorPopup('INSUFFISANT', `Pas assez de diamonds ! Besoin de ${cost} 💎`);
+        return;
+    }
+    
+    if (workerStocks[type] < loss) {
+        showErrorPopup('STOCK INSUFFISANT', `Pas assez de ${name} ! Perte de ${loss}, stock actuel: ${workerStocks[type]}`);
+        return;
+    }
+    
+    pendingTransaction = {
+        type: 'worker',
+        workerType: type,
+        qty: qty,
+        cost: cost,
+        gain: totalGain,
+        loss: loss,
+        gainNet: gainNet,
+        newStock: workerStocks[type] - loss
+    };
+    
+    showPopup(
+        'PRODUCTION',
+        'Nouvelle production',
+        `${qty} ${name}`,
+        {
+            'Diamants': `${cost} 💎`,
+            'Travailleurs perdus': `-${loss} (${lossPercent.toFixed(1)}%)`,
+            'Gain brut': `${totalGain.toLocaleString()} $`,
+            'Gain net': `${gainNet.toLocaleString()} $`,
+            'Bonus': `+${Math.round((bonus - 1) * 100)}%`,
+            'Stock restant': `${workerStocks[type] - loss}`
+        }
+    );
+}
+
+// 9. AJOUTER UNE SAUVEGARDE AUTOMATIQUE TOUTES LES 30 SECONDES
+setInterval(saveData, 30000);
+
+// 10. AJOUTER UN BOUTON RAFRAÎCHIR CACHÉ (pour debug)
+console.log('✅ Script amélioré chargé avec succès !');
+</body>
+</html>

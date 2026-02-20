@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAFIA FAMIGLIA – Connexion</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Playfair+Display:ital@0;1&family=Oswald:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bleu-nuit: #152226;
+            --gris-anthracite: #1A1D1E;
+            --or-vieilli: #C39A5B;
+            --jaune-pale: #F9D689;
+            --cyan-brume: #4A6B70;
+            --rouge-sang: #B22222;
+            --blanc-pur: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Playfair Display', serif;
+            background-color: var(--bleu-nuit);
+            color: var(--blanc-pur);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            background: linear-gradient(rgba(21, 34, 38, 0.85), rgba(21, 34, 38, 0.95)), 
+                        url('https://i.postimg.cc/141VQQph/Ultra-realistic-cinematic-poster-of-1920s-mafia-city-street-at-night-vintage-gangster-atmosphere-d.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .auth-container {
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            padding: 0.5rem 1rem;
+            background: rgba(26, 29, 30, 0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 50px;
+            border: 1px solid var(--or-vieilli);
+        }
+
+        .round-timer {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--jaune-pale);
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+        }
+
+        .timer {
+            font-family: monospace;
+            color: var(--jaune-pale);
+        }
+
+        .right-controls {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 2px solid var(--or-vieilli);
+            border-radius: 40px;
+            padding: 0.2rem 0.6rem;
+            color: var(--blanc-pur);
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            gap: 0.2rem;
+        }
+
+        .lang-btn img {
+            width: 16px;
+            height: 11px;
+            border-radius: 2px;
+        }
+
+        .lang-btn.active {
+            background: var(--or-vieilli);
+            color: var(--gris-anthracite);
+        }
+
+        .logo-container {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .game-logo-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid var(--or-vieilli);
+            margin: 0 auto 1rem;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(195, 154, 91, 0.5);
+        }
+
+        .game-logo-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .game-logo {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--blanc-pur);
+            letter-spacing: 4px;
+        }
+
+        .game-logo .family {
+            color: var(--jaune-pale);
+        }
+
+        .login-card {
+            background: var(--gris-anthracite);
+            border: 2px solid var(--or-vieilli);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 0 30px rgba(195, 154, 91, 0.2);
+        }
+
+        h2 {
+            font-family: 'Cinzel', serif;
+            color: var(--jaune-pale);
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
+            color: var(--cyan-brume);
+            margin-bottom: 0.3rem;
+            text-transform: uppercase;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--or-vieilli);
+        }
+
+        input {
+            width: 100%;
+            background: var(--bleu-nuit);
+            border: 2px solid var(--or-vieilli);
+            border-radius: 40px;
+            padding: 0.8rem 1rem 0.8rem 2.5rem;
+            color: var(--blanc-pur);
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--jaune-pale);
+            box-shadow: 0 0 10px rgba(249, 214, 137, 0.3);
+        }
+
+        button {
+            width: 100%;
+            background: linear-gradient(145deg, var(--or-vieilli), #8B6B3C);
+            border: 2px solid var(--jaune-pale);
+            color: var(--gris-anthracite);
+            font-family: 'Cinzel', serif;
+            font-weight: 900;
+            font-size: 1rem;
+            padding: 0.8rem;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(195, 154, 91, 0.4);
+            background: var(--jaune-pale);
+        }
+
+        .demo-users {
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+
+        .demo-users p {
+            color: var(--cyan-brume);
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .demo-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .demo-badge {
+            background: var(--bleu-nuit);
+            border: 1px solid var(--or-vieilli);
+            border-radius: 40px;
+            padding: 0.3rem 0.8rem;
+            font-size: 0.7rem;
+            color: var(--jaune-pale);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .demo-badge:hover {
+            background: var(--or-vieilli);
+            color: var(--gris-anthracite);
+        }
+
+        .message {
+            background: rgba(178, 34, 34, 0.2);
+            border: 2px solid var(--rouge-sang);
+            border-radius: 10px;
+            padding: 0.8rem;
+            margin-top: 1rem;
+            color: var(--rouge-sang);
+            text-align: center;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .message.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="top-bar">
+            <div class="round-timer">
+                <i class="fas fa-hourglass-half"></i>
+                <span class="timer" id="roundTimer">14j 12h 20m</span>
+            </div>
+            <div class="right-controls">
+                <button class="lang-btn active" onclick="setLang('fr')">
+                    <img src="https://flagcdn.com/w20/fr.png" alt="FR"> FR
+                </button>
+                <button class="lang-btn" onclick="setLang('en')">
+                    <img src="https://flagcdn.com/w20/gb.png" alt="EN"> EN
+                </button>
+                <button class="lang-btn" onclick="setLang('de')">
+                    <img src="https://flagcdn.com/w20/de.png" alt="DE"> DE
+                </button>
+            </div>
+        </div>
+
+        <div class="logo-container">
+            <div class="game-logo-img">
+                <img src="https://i.postimg.cc/VkPh6787/Gemini-Generated-Image-gkkohwgkkohwgkko.png" alt="Mafia Famiglia">
+            </div>
+            <div class="game-logo">
+                MAFIA <span class="family">FAMIGLIA</span>
+            </div>
+        </div>
+
+        <div class="login-card">
+            <h2 data-i18n="title">ENTRER DANS LA FAMILLE</h2>
+            
+            <form onsubmit="handleLogin(event)">
+                <div class="input-group">
+                    <label data-i18n="username">Nom d'utilisateur</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon"><i class="fas fa-user"></i></span>
+                        <input type="text" id="username" placeholder="VitoLuciano" required>
+                    </div>
+                </div>
+                
+                <button type="submit" data-i18n="enter">ENTRER</button>
+            </form>
+
+            <div class="demo-users">
+                <p data-i18n="demo">Joueurs de démonstration :</p>
+                <div class="demo-badges">
+                    <span class="demo-badge" onclick="setDemoUser('VitoLuciano')">VitoLuciano</span>
+                    <span class="demo-badge" onclick="setDemoUser('DonCorleone')">DonCorleone</span>
+                    <span class="demo-badge" onclick="setDemoUser('Scarface')">Scarface</span>
+                    <span class="demo-badge" onclick="setDemoUser('TonyMontana')">TonyMontana</span>
+                    <span class="demo-badge" onclick="setDemoUser('Michael')">Michael</span>
+                </div>
+            </div>
+
+            <div class="message" id="message"></div>
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="audio/mafia-theme.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="state.js"></script>
+    <script>
+        // Traductions
+        const translations = {
+            fr: {
+                title: "ENTRER DANS LA FAMILLE",
+                username: "Nom d'utilisateur",
+                enter: "ENTRER",
+                demo: "Joueurs de démonstration :"
+            },
+            en: {
+                title: "ENTER THE FAMILY",
+                username: "Username",
+                enter: "ENTER",
+                demo: "Demo players:"
+            },
+            de: {
+                title: "IN DIE FAMILIE EINTRETEN",
+                username: "Benutzername",
+                enter: "EINTRETEN",
+                demo: "Demo-Spieler:"
+            }
+        };
+
+        let currentLang = 'fr';
+
+        function setLang(lang) {
+            currentLang = lang;
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.includes(lang.toUpperCase())) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('username').value.trim();
+            if (!username) {
+                showMessage('Veuillez entrer un nom d\'utilisateur');
+                return;
+            }
+            
+            // Charger ou créer le joueur
+            const player = GameState.loadPlayer(username);
+            
+            if (player) {
+                // Rediriger vers la page d'accueil
+                window.location.href = 'profil.html';
+            } else {
+                showMessage('Erreur lors de la connexion');
+            }
+        }
+
+        function setDemoUser(username) {
+            document.getElementById('username').value = username;
+        }
+
+        function showMessage(text) {
+            const msg = document.getElementById('message');
+            msg.textContent = text;
+            msg.classList.add('show');
+            setTimeout(() => {
+                msg.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

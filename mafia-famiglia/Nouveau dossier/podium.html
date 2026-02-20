@@ -1,0 +1,1883 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAFIA FAMIGLIA – Classement</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Playfair+Display:ital@0;1&family=Oswald:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- CSS Global -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bleu-nuit: #152226;
+            --gris-anthracite: #1A1D1E;
+            --or-vieilli: #C39A5B;
+            --jaune-pale: #F9D689;
+            --cyan-brume: #4A6B70;
+            --rouge-sang: #B22222;
+            --blanc-pur: #FFFFFF;
+            --noir-text: #1A1D1E;
+            --gris-text: #4A4A4A;
+            --erreur-rouge: #FF4444;
+            --succes-vert: #2E7D32;
+            --couleur-hommes: #C39A5B;
+            --couleur-travailleurs: #4A6B70;
+            --cadeau-or: #FFD700;
+            --bronze: #CD7F32;
+            --argent: #C0C0C0;
+            
+            /* Couleurs des familles */
+            --famille-noctera: #4A6B70;
+            --famille-dravello: #B22222;
+            --famille-bellarco: #C39A5B;
+            --famille-valtorio: #2E7D32;
+            --famille-montelaro: #8B4513;
+        }
+
+        body {
+            font-family: 'Playfair Display', serif;
+            background-color: var(--bleu-nuit);
+            color: var(--blanc-pur);
+            min-height: 100vh;
+            padding: 1.5rem;
+            background: linear-gradient(rgba(21, 34, 38, 0.85), rgba(21, 34, 38, 0.95)), 
+                        url('https://i.postimg.cc/141VQQph/Ultra-realistic-cinematic-poster-of-1920s-mafia-city-street-at-night-vintage-gangster-atmosphere-d.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        /* ===== AUDIO ===== */
+        audio {
+            display: none;
+        }
+
+        /* ===== TOP BAR ===== */
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            padding: 0.8rem 1.5rem;
+            background: rgba(26, 29, 30, 0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 50px;
+            border: 2px solid var(--or-vieilli);
+            box-shadow: 0 0 15px rgba(195, 154, 91, 0.3);
+            position: relative;
+        }
+
+        .left-section {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex: 1;
+        }
+
+        .ville-actuelle {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--jaune-pale);
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .ville-actuelle i {
+            color: var(--or-vieilli);
+            font-size: 1.2rem;
+        }
+
+        .logo-section {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            z-index: 10;
+        }
+
+        .logo-small-img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 2px solid var(--or-vieilli);
+            overflow: hidden;
+        }
+
+        .logo-small-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .logo-small-text {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--blanc-pur);
+            letter-spacing: 2px;
+        }
+
+        .logo-small-text .family {
+            color: var(--jaune-pale);
+        }
+
+        .right-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-left: auto;
+            flex: 1;
+            justify-content: flex-end;
+        }
+
+        .music-btn {
+            background: transparent;
+            border: 2px solid var(--or-vieilli);
+            color: var(--jaune-pale);
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+            padding: 0;
+        }
+
+        .music-btn:hover {
+            background: var(--or-vieilli);
+            color: var(--gris-anthracite);
+            transform: scale(1.1);
+            box-shadow: 0 0 10px rgba(195, 154, 91, 0.5);
+        }
+
+        .music-btn.playing {
+            color: var(--or-vieilli);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(195, 154, 91, 0.5); }
+            70% { box-shadow: 0 0 0 8px rgba(195, 154, 91, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(195, 154, 91, 0); }
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 0.3rem;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 2px solid var(--or-vieilli);
+            border-radius: 40px;
+            padding: 0.2rem 0.7rem;
+            color: var(--blanc-pur);
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            gap: 0.2rem;
+        }
+
+        .lang-btn img {
+            width: 16px;
+            height: 11px;
+            border-radius: 2px;
+            object-fit: cover;
+        }
+
+        .lang-btn.active {
+            background: var(--or-vieilli);
+            color: var(--gris-anthracite);
+            border-color: var(--or-vieilli);
+        }
+
+        /* ===== MENU ===== */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .menu-item {
+            background: rgba(26, 29, 30, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--or-vieilli);
+            border-radius: 16px;
+            padding: 0.6rem 0.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--jaune-pale);
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            transition: 0.2s;
+            text-align: center;
+        }
+
+        .menu-item:hover {
+            background: var(--or-vieilli);
+            color: var(--gris-anthracite);
+            border-color: var(--jaune-pale);
+            transform: translateY(-2px);
+        }
+
+        .menu-item.active {
+            background: var(--or-vieilli);
+            color: var(--gris-anthracite);
+            border-color: var(--jaune-pale);
+        }
+
+        /* ===== BANDE INFO ===== */
+        .info-band {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 0.8rem 1.5rem;
+            background: rgba(26, 29, 30, 0.7);
+            backdrop-filter: blur(8px);
+            border: 2px solid var(--or-vieilli);
+            border-radius: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(195, 154, 91, 0.3);
+            z-index: 2;
+        }
+
+        .info-item.round {
+            color: var(--jaune-pale);
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .info-item.round i {
+            color: var(--or-vieilli);
+            font-size: 1.1rem;
+        }
+
+        .round-timer {
+            font-family: monospace;
+            font-size: 1rem;
+            color: var(--jaune-pale);
+            font-weight: 900;
+            letter-spacing: 0.5px;
+        }
+
+        .info-item.cadeaux {
+            background: linear-gradient(145deg, rgba(255, 215, 0, 0.2), rgba(178, 34, 34, 0.2));
+            border: 2px solid var(--cadeau-or);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .cadeau-icon {
+            font-size: 1.3rem;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        .cadeau-text {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .cadeau-titre {
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
+            color: var(--blanc-pur);
+            text-transform: uppercase;
+        }
+
+        .cadeau-valeur {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: var(--cadeau-or);
+            text-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+        }
+
+        .info-item.bonus {
+            color: var(--cyan-brume);
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .bonus-timer {
+            font-family: monospace;
+            font-size: 1.2rem;
+            color: var(--jaune-pale);
+            font-weight: 900;
+        }
+
+        /* ===== GRILLE 2 COLONNES ===== */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 230px 1fr;
+            gap: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* ===== FICHE JOUEUR GAUCHE ===== */
+        .player-card {
+            background: var(--gris-anthracite);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--or-vieilli);
+            border-radius: 20px;
+            padding: 1.2rem;
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+
+        .player-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+            border-bottom: 1px solid var(--or-vieilli);
+            padding-bottom: 0.8rem;
+        }
+
+        .player-avatar {
+            width: 48px;
+            height: 48px;
+            background: var(--or-vieilli);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 900;
+            border: 2px solid var(--blanc-pur);
+        }
+
+        .player-info h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            color: var(--blanc-pur);
+        }
+
+        .player-info .famille {
+            color: var(--jaune-pale);
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-top: 0.15rem;
+        }
+
+        .player-info .role-palier {
+            color: var(--cyan-brume);
+            font-size: 0.65rem;
+            margin-top: 0.1rem;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            background: var(--bleu-nuit);
+            padding: 0.4rem 0.6rem;
+            border-radius: 6px;
+            margin-bottom: 0.25rem;
+            border-left: 2px solid var(--or-vieilli);
+            font-size: 0.75rem;
+        }
+
+        .stat-value {
+            color: var(--jaune-pale);
+            font-weight: 600;
+        }
+
+        .section-title {
+            color: var(--or-vieilli);
+            font-family: 'Cinzel';
+            font-size: 0.85rem;
+            margin: 0.8rem 0 0.4rem;
+            border-bottom: 1px solid var(--or-vieilli);
+            padding-bottom: 0.15rem;
+        }
+
+        .ressource-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.25rem 0;
+            font-size: 0.7rem;
+            border-bottom: 1px solid var(--cyan-brume);
+        }
+
+        .ressource-item .value {
+            color: var(--jaune-pale);
+            font-weight: 600;
+        }
+
+        .ressource-item .label {
+            color: var(--cyan-brume);
+        }
+
+        /* ===== ZONE CLASSEMENT ===== */
+        .classement-card {
+            background: var(--gris-anthracite);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--or-vieilli);
+            border-radius: 20px;
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            height: fit-content;
+        }
+
+        .classement-title {
+            font-family: 'Cinzel';
+            font-size: 1.5rem;
+            color: var(--jaune-pale);
+            margin-bottom: 0.8rem;
+            border-bottom: 1px solid var(--or-vieilli);
+            padding-bottom: 0.4rem;
+            text-align: center;
+        }
+
+        /* ===== ONGLETS ===== */
+        .classement-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--or-vieilli);
+            padding-bottom: 0.5rem;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: 2px solid var(--or-vieilli);
+            border-radius: 40px;
+            padding: 0.5rem 1.5rem;
+            color: var(--blanc-pur);
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .tab-btn:hover {
+            background: var(--or-vieilli);
+            color: var(--gris-anthracite);
+        }
+
+        .tab-btn.active {
+            background: var(--or-vieilli);
+            color: var(--gris-anthracite);
+            border-color: var(--jaune-pale);
+        }
+
+        /* ===== TABLEAU CLASSEMENT (AGRANDI VERTICALEMENT) ===== */
+        .ranking-table-container {
+            overflow-x: auto;
+            margin-bottom: 0;
+            max-height: 600px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .ranking-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: 'Cinzel', serif;
+        }
+
+        .ranking-table th {
+            background: var(--bleu-nuit);
+            color: var(--jaune-pale);
+            padding: 0.8rem;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 1px solid var(--or-vieilli);
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .ranking-table td {
+            padding: 0.6rem;
+            font-size: 0.75rem;
+            border: 1px solid var(--or-vieilli);
+            text-align: center;
+            background: rgba(26, 29, 30, 0.8);
+        }
+
+        .ranking-table tr:hover td {
+            background: rgba(195, 154, 91, 0.2);
+        }
+
+        .rank-1 {
+            background: linear-gradient(145deg, rgba(255, 215, 0, 0.2), rgba(195, 154, 91, 0.2));
+        }
+
+        .rank-1 .rank-number {
+            color: var(--cadeau-or);
+            font-weight: 900;
+            font-size: 1rem;
+        }
+
+        .rank-2 {
+            background: linear-gradient(145deg, rgba(192, 192, 192, 0.2), rgba(128, 128, 128, 0.2));
+        }
+
+        .rank-2 .rank-number {
+            color: var(--argent);
+            font-weight: 900;
+            font-size: 0.95rem;
+        }
+
+        .rank-3 {
+            background: linear-gradient(145deg, rgba(205, 127, 50, 0.2), rgba(139, 69, 19, 0.2));
+        }
+
+        .rank-3 .rank-number {
+            color: var(--bronze);
+            font-weight: 900;
+            font-size: 0.9rem;
+        }
+
+        .player-rank {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .player-avatar-small {
+            width: 24px;
+            height: 24px;
+            background: var(--or-vieilli);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 900;
+            color: var(--gris-anthracite);
+        }
+
+        .player-name-clickable {
+            color: var(--jaune-pale);
+            cursor: pointer;
+            text-decoration: underline;
+            text-decoration-color: var(--or-vieilli);
+            text-underline-offset: 3px;
+            transition: all 0.2s;
+        }
+
+        .player-name-clickable:hover {
+            color: var(--cadeau-or);
+            text-decoration-color: var(--cadeau-or);
+        }
+
+        /* Couleurs des familles */
+        .famille-noctera {
+            background: var(--famille-noctera);
+            color: white;
+            padding: 0.2rem 0.4rem;
+            border-radius: 12px;
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            display: inline-block;
+        }
+
+        .famille-dravello {
+            background: var(--famille-dravello);
+            color: white;
+            padding: 0.2rem 0.4rem;
+            border-radius: 12px;
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            display: inline-block;
+        }
+
+        .famille-bellarco {
+            background: var(--famille-bellarco);
+            color: var(--gris-anthracite);
+            padding: 0.2rem 0.4rem;
+            border-radius: 12px;
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            display: inline-block;
+        }
+
+        .famille-valtorio {
+            background: var(--famille-valtorio);
+            color: white;
+            padding: 0.2rem 0.4rem;
+            border-radius: 12px;
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            display: inline-block;
+        }
+
+        .famille-montelaro {
+            background: var(--famille-montelaro);
+            color: white;
+            padding: 0.2rem 0.4rem;
+            border-radius: 12px;
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            display: inline-block;
+        }
+
+        .ville-badge {
+            background: var(--or-vieilli);
+            color: var(--gris-anthracite);
+            padding: 0.2rem 0.4rem;
+            border-radius: 12px;
+            font-size: 0.6rem;
+            font-weight: 600;
+        }
+
+        .recompense {
+            color: var(--cadeau-or);
+            font-weight: 900;
+            font-size: 0.8rem;
+        }
+
+        /* ===== CLASSEMENT DES CLANS ===== */
+        .clan-ranking {
+            display: none;
+            flex: 1;
+            overflow-y: auto;
+            max-height: 600px;
+        }
+
+        .clan-ranking.active {
+            display: block;
+        }
+
+        .clan-card {
+            background: var(--bleu-nuit);
+            border: 2px solid var(--or-vieilli);
+            border-radius: 16px;
+            padding: 1rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: transform 0.2s;
+        }
+
+        .clan-card:hover {
+            transform: translateX(5px);
+            border-color: var(--jaune-pale);
+        }
+
+        .clan-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .clan-rank {
+            width: 30px;
+            height: 30px;
+            background: var(--cadeau-or);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            color: var(--gris-anthracite);
+        }
+
+        .clan-name {
+            font-family: 'Cinzel';
+            font-size: 1rem;
+            color: var(--jaune-pale);
+        }
+
+        .clan-members {
+            color: var(--cyan-brume);
+            font-size: 0.7rem;
+        }
+
+        .clan-score {
+            font-size: 1.1rem;
+            color: var(--blanc-pur);
+            font-weight: 900;
+            text-align: right;
+        }
+
+        .clan-reward {
+            color: var(--cadeau-or);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-align: right;
+        }
+
+        /* ===== POPUP AVEC FOND D'IMAGE ===== */
+        .action-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(21, 34, 38, 0.95);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            font-family: 'Cinzel', serif;
+        }
+
+        .action-popup.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .popup-content {
+            background: linear-gradient(145deg, #1a1a1a, #0a0a0a);
+            border: 3px solid var(--or-vieilli);
+            border-radius: 25px;
+            padding: 1.5rem;
+            max-width: 900px;
+            width: 95%;
+            position: relative;
+            box-shadow: 0 0 40px rgba(195, 154, 91, 0.5);
+            transform: scale(0.7);
+            transition: transform 0.4s ease;
+            overflow: hidden;
+        }
+
+        .popup-content::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://i.postimg.cc/yxv1VzvG/Ultra-realistic-cinematic-poster-of-1920s-mafia-city-street-at-night-vintage-gangster-atmosphere-d.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.3;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .action-popup.show .popup-content {
+            transform: scale(1);
+        }
+
+        .popup-content > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .popup-close-x {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 1.5rem;
+            color: var(--or-vieilli);
+            cursor: pointer;
+            transition: 0.3s;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.5);
+            border: 2px solid var(--or-vieilli);
+            z-index: 10;
+        }
+
+        .popup-close-x:hover {
+            color: var(--jaune-pale);
+            transform: scale(1.1);
+            border-color: var(--jaune-pale);
+        }
+
+        .popup-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--or-vieilli);
+        }
+
+        .popup-avatar-large {
+            width: 60px;
+            height: 60px;
+            background: var(--or-vieilli);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 900;
+            border: 3px solid var(--cadeau-or);
+            flex-shrink: 0;
+            color: var(--noir-text);
+        }
+
+        .popup-header-info {
+            flex: 1;
+        }
+
+        .popup-header-info h3 {
+            font-size: 1.5rem;
+            color: var(--jaune-pale);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.3rem;
+        }
+
+        .popup-header-info .popup-family-name {
+            font-size: 1rem;
+            color: var(--cyan-brume);
+            margin-bottom: 0.2rem;
+        }
+
+        .popup-header-details {
+            display: flex;
+            gap: 1.5rem;
+            color: var(--cyan-brume);
+            font-size: 0.85rem;
+        }
+
+        .popup-header-details span {
+            color: var(--blanc-pur);
+            font-weight: 600;
+        }
+
+        .popup-header-money {
+            text-align: right;
+            background: rgba(0,0,0,0.5);
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+            border: 1px solid var(--or-vieilli);
+            width: 40%;
+        }
+
+        .popup-header-money .label {
+            color: var(--cyan-brume);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+        }
+
+        .popup-header-money .value {
+            color: var(--jaune-pale);
+            font-size: 1.2rem;
+            font-weight: 900;
+        }
+
+        .popup-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.8rem;
+            margin: 1rem 0;
+        }
+
+        .popup-stat-section {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--or-vieilli);
+            border-radius: 12px;
+            padding: 0.8rem;
+        }
+
+        .popup-stat-title {
+            font-family: 'Cinzel';
+            font-size: 0.8rem;
+            color: var(--jaune-pale);
+            margin-bottom: 0.5rem;
+            border-bottom: 1px solid var(--or-vieilli);
+            padding-bottom: 0.2rem;
+            text-align: center;
+        }
+
+        .popup-stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.2rem 0;
+            font-size: 0.7rem;
+            border-bottom: 1px solid rgba(195, 154, 91, 0.2);
+        }
+
+        .popup-stat-row:last-child {
+            border-bottom: none;
+        }
+
+        .popup-stat-label {
+            color: var(--cyan-brume);
+        }
+
+        .popup-stat-value {
+            color: var(--blanc-pur);
+            font-weight: 600;
+        }
+
+        .popup-footer {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .popup-confirm {
+            background: transparent;
+            border: 2px solid var(--or-vieilli);
+            color: var(--jaune-pale);
+            font-family: 'Cinzel';
+            font-size: 0.9rem;
+            padding: 0.5rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            background: rgba(0,0,0,0.3);
+        }
+
+        .popup-confirm:hover {
+            background: var(--jaune-pale);
+            color: var(--gris-anthracite);
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(249, 214, 137, 0.5);
+        }
+
+        /* ===== BARRE SOCIALE ===== */
+        .social-bar {
+            margin-top: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            background: var(--gris-anthracite);
+            backdrop-filter: blur(8px);
+            border-radius: 40px;
+            padding: 0.6rem 1.2rem;
+            border: 1px solid var(--or-vieilli);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            background: transparent;
+            border: 2px solid var(--or-vieilli);
+            border-radius: 40px;
+            padding: 0.3rem 0.8rem;
+            color: var(--blanc-pur);
+            text-decoration: none;
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            transition: 0.2s;
+        }
+
+        .social-link:hover {
+            background: var(--or-vieilli);
+            color: var(--gris-anthracite);
+        }
+
+        .parrainage-box {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: var(--bleu-nuit);
+            border-radius: 40px;
+            padding: 0.25rem 0.8rem;
+        }
+
+        .parrainage-box span {
+            color: var(--jaune-pale);
+            font-weight: 600;
+            font-size: 0.7rem;
+        }
+
+        .parrainage-btn {
+            background: var(--rouge-sang);
+            border: none;
+            color: white;
+            padding: 0.25rem 0.8rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid var(--or-vieilli);
+        }
+
+        .parrainage-btn:hover {
+            background: #8b1a1a;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            .player-card {
+                position: static;
+            }
+            .info-band {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+            .top-bar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .left-section {
+                width: 100%;
+                justify-content: center;
+            }
+            .logo-section {
+                position: static;
+                transform: none;
+                margin: 0.5rem 0;
+            }
+            .right-controls {
+                width: 100%;
+                justify-content: center;
+            }
+            .popup-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            .popup-header-money {
+                text-align: center;
+                width: 100%;
+            }
+            .popup-stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .ranking-table th, .ranking-table td {
+                font-size: 0.6rem;
+                padding: 0.3rem;
+            }
+            .classement-tabs {
+                flex-direction: column;
+            }
+            .tab-btn {
+                width: 100%;
+            }
+            .popup-stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- AUDIO -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="audio/ta-musique.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- POPUP AVEC FOND D'IMAGE -->
+    <div class="action-popup" id="playerPopup">
+        <div class="popup-content">
+            <div class="popup-close-x" onclick="closePopup()">✕</div>
+            
+            <div class="popup-header">
+                <div class="popup-avatar-large" id="popupAvatar">VL</div>
+                <div class="popup-header-info">
+                    <h3 id="popupPlayerName">VitoLuciano</h3>
+                    <div class="popup-family-name" id="popupFamilyFull">Famiglia Noctera</div>
+                    <div class="popup-header-details">
+                        <div><span id="popupPlayerGrade">Capo P2</span></div>
+                        <div>📍 <span id="popupPlayerCity">Paris</span></div>
+                    </div>
+                </div>
+                <div class="popup-header-money">
+                    <div class="label" data-i18n="argent">Argent</div>
+                    <div class="value" id="popupPlayerMoney">1 245 000 $</div>
+                </div>
+            </div>
+            
+            <div class="popup-stats-grid" id="popupStats">
+                <!-- Rempli par JavaScript -->
+            </div>
+            
+            <div class="popup-footer">
+                <button class="popup-confirm" onclick="closePopup()" data-i18n="fermer">FERMER</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- TOP BAR -->
+        <div class="top-bar">
+            <div class="left-section">
+                <a href="villes.html" class="ville-actuelle" id="villeActuelle">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Paris</span>
+                    <i class="fas fa-chevron-right" style="font-size: 0.7rem; margin-left: 0.3rem; color: var(--or-vieilli);"></i>
+                </a>
+            </div>
+            
+            <div class="logo-section">
+                <div class="logo-small-img">
+                    <img src="https://i.postimg.cc/VkPh6787/Gemini-Generated-Image-gkkohwgkkohwgkko.png" alt="Mafia Famiglia Logo">
+                </div>
+                <div class="logo-small-text">
+                    MAFIA <span class="family">FAMIGLIA</span>
+                </div>
+            </div>
+
+            <div class="right-controls">
+                <button class="music-btn" id="playMusicBtn" title="Activer/Désactiver la musique">
+                    <i class="fas fa-play"></i>
+                </button>
+                <div class="lang-switch">
+                    <button class="lang-btn active" onclick="setLang('fr')">
+                        <img src="https://flagcdn.com/w20/fr.png" alt="FR"> FR
+                    </button>
+                    <button class="lang-btn" onclick="setLang('en')">
+                        <img src="https://flagcdn.com/w20/gb.png" alt="EN"> EN
+                    </button>
+                    <button class="lang-btn" onclick="setLang('ger')">
+                        <img src="https://flagcdn.com/w20/de.png" alt="GER"> GER
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MENU -->
+        <div class="menu-grid">
+            <a href="regles.html" class="menu-item" data-i18n="menu_regles">RÈGLES</a>
+            <a href="recrutement.html" class="menu-item" data-i18n="menu_recrutement">RECRUTEMENT</a>
+            <a href="production.html" class="menu-item" data-i18n="menu_production">PRODUCTION</a>
+            <a href="villes.html" class="menu-item" data-i18n="menu_villes">VILLES</a>
+            <a href="famille.html" class="menu-item" data-i18n="menu_famille">FAMILLE</a>
+            <a href="classement.html" class="menu-item active" data-i18n="menu_podium">PODIUM</a>
+            <a href="profil.html" class="menu-item" data-i18n="menu_profil">PROFIL</a>
+            <a href="banque.html" class="menu-item" data-i18n="menu_banque">BANQUE</a>
+        </div>
+
+        <!-- BANDE INFO -->
+        <div class="info-band">
+            <div class="info-item round">
+                <i class="fas fa-hourglass-half"></i>
+                <span data-i18n="fin_round">Fin du round :</span>
+                <span class="round-timer" id="roundTimer">14j 12h 20m</span>
+            </div>
+            <div class="info-item cadeaux">
+                <span class="cadeau-icon">🎁</span>
+                <div class="cadeau-text">
+                    <span class="cadeau-titre" data-i18n="cadeaux_round">Cadeaux du round</span>
+                    <span class="cadeau-valeur">10 000 💎</span>
+                </div>
+                <span class="cadeau-icon">🎁</span>
+            </div>
+            <div class="info-item bonus">
+                <i class="fas fa-gem"></i>
+                <span data-i18n="bonus_diamonds">Bonus diamonds dans :</span>
+                <span class="bonus-timer" id="bonusTimer">59:05</span>
+            </div>
+        </div>
+
+        <!-- GRILLE PRINCIPALE -->
+        <div class="dashboard-grid">
+            <!-- FICHE JOUEUR GAUCHE (AVEC 💎) -->
+            <div class="player-card">
+                <div class="player-header">
+                    <div class="player-avatar">VL</div>
+                    <div class="player-info">
+                        <h3>VitoLuciano</h3>
+                        <div class="famille">Famiglia Noctera</div>
+                        <div class="role-palier">Capo • P2</div>
+                    </div>
+                </div>
+
+                <div class="stat-row">
+                    <span data-i18n="argent">💰 Argent</span>
+                    <span class="stat-value" id="playerMoney">1 245 000 $</span>
+                </div>
+                <div class="stat-row">
+                    <span data-i18n="diamonds">💎 Diamonds</span>
+                    <span class="stat-value" id="playerDiamonds">3 500 💎</span>
+                </div>
+                <div class="stat-row">
+                    <span>💎 VIP</span>
+                    <span class="stat-value" id="playerVip">1 200 💎</span>
+                </div>
+
+                <div class="section-title" data-i18n="armes_armures">ARMES & ARMURES</div>
+                <div class="ressource-item"><span class="label">9mm</span> <span class="value" id="stock9mm">1 000</span></div>
+                <div class="ressource-item"><span class="label">AK47</span> <span class="value" id="stockAK47">540</span></div>
+                <div class="ressource-item"><span class="label">Thompson T1</span> <span class="value" id="stockThompson">820</span></div>
+                <div class="ressource-item"><span class="label" data-i18n="gilets_simples">Gilets pare-balles</span> <span class="value" id="stockGiletsSimples">980</span></div>
+                <div class="ressource-item"><span class="label" data-i18n="gilets_renforces">Gilets renforcés</span> <span class="value" id="stockGiletsRenforces">420</span></div>
+
+                <div class="section-title" data-i18n="hommes">HOMMES</div>
+                <div class="ressource-item"><span class="label" data-i18n="gardes">Garde du corps</span> <span class="value" id="stockGardes">2 500</span></div>
+                <div class="ressource-item"><span class="label" data-i18n="gangsters">Gangsters</span> <span class="value" id="stockGangsters">3 200</span></div>
+                <div class="ressource-item"><span class="label" data-i18n="tueurs">Tueurs</span> <span class="value" id="stockTueurs">1 800</span></div>
+
+                <div class="section-title" data-i18n="travailleurs">TRAVAILLEURS</div>
+                <div class="ressource-item"><span class="label" data-i18n="braqueurs">Braqueurs</span> <span class="value" id="stockBraqueurs">890</span></div>
+                <div class="ressource-item"><span class="label" data-i18n="tricheurs">Tricheurs</span> <span class="value" id="stockTricheurs">450</span></div>
+                <div class="ressource-item"><span class="label" data-i18n="faussaires">Faussaires</span> <span class="value" id="stockFaussaires">380</span></div>
+
+                <div class="section-title" data-i18n="ressources">RESSOURCES</div>
+                <div class="ressource-item"><span class="label" data-i18n="vans">Vans</span> <span class="value" id="stockVans">24</span></div>
+                <div class="ressource-item"><span class="label" data-i18n="tabac">Tabac</span> <span class="value" id="stockTabac">1 200</span></div>
+                <div class="ressource-item"><span class="label" data-i18n="alcool">Alcool</span> <span class="value" id="stockAlcool">950</span></div>
+                
+                <div class="stat-row" style="margin-top: 1rem;">
+                    <span data-i18n="revenu_horaire">Revenu horaire</span>
+                    <span class="stat-value" id="revenuHoraire">+ 172 000 $</span>
+                </div>
+            </div>
+
+            <!-- ZONE CLASSEMENT DROITE (SANS SECTION RÉCOMPENSES) -->
+            <div class="classement-card">
+                <h2 class="classement-title" data-i18n="classement">CLASSEMENT</h2>
+
+                <!-- ONGLETS -->
+                <div class="classement-tabs">
+                    <button class="tab-btn active" onclick="switchTab('joueurs')" id="tabJoueurs">JOUEURS</button>
+                    <button class="tab-btn" onclick="switchTab('clans')" id="tabClans">CLANS</button>
+                </div>
+
+                <!-- CLASSEMENT DES JOUEURS (100 PREMIERS) -->
+                <div id="joueursRanking" class="ranking-table-container">
+                    <table class="ranking-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th data-i18n="pseudo">Pseudo</th>
+                                <th data-i18n="famille">Famille</th>
+                                <th data-i18n="ville">Ville</th>
+                                <th data-i18n="score">Score</th>
+                                <th data-i18n="lot">Lot</th>
+                            </tr>
+                        </thead>
+                        <tbody id="joueursTableBody">
+                            <!-- Généré par JavaScript (100 joueurs) -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- CLASSEMENT DES CLANS (NOMS COMPLETS) -->
+                <div id="clansRanking" class="clan-ranking">
+                    <div id="clansList">
+                        <!-- Généré par JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BARRE SOCIALE -->
+        <div class="social-bar">
+            <div class="social-links">
+                <a href="#" class="social-link" onclick="alert('Rejoignez notre Discord !')">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/discord.svg" alt="Discord" width="20" height="20" style="filter: invert(1);"> Discord
+                </a>
+                <a href="#" class="social-link" onclick="alert('Suivez-nous sur Facebook !')">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/facebook.svg" alt="Facebook" width="20" height="20" style="filter: invert(1);"> Facebook
+                </a>
+                <a href="#" class="social-link" onclick="alert('Rejoignez notre Instagram !')">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/instagram.svg" alt="Instagram" width="20" height="20" style="filter: invert(1);"> Instagram
+                </a>
+            </div>
+            <div class="parrainage-box">
+                <span>🎁 <span data-i18n="parrainage">Parrainage</span></span>
+                <span data-i18n="parrainage_texte">Invite un ami → 500 💎 + 1M$</span>
+                <button class="parrainage-btn" onclick="alert('Lien de parrainage copié !')"><span data-i18n="inviter">INVITER</span></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Global -->
+    <script src="js/main.js"></script>
+
+    <script>
+        // ===== GESTIONNAIRE AUDIO =====
+        const audio = document.getElementById('bgMusic');
+        const playBtn = document.getElementById('playMusicBtn');
+        let isPlaying = false;
+        
+        audio.volume = 0.2;
+        
+        window.addEventListener('load', function() {
+            audio.play().then(() => {
+                isPlaying = true;
+                playBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+                playBtn.classList.add('playing');
+            }).catch(error => {
+                playBtn.innerHTML = '<i class="fas fa-play"></i>';
+            });
+        });
+        
+        playBtn.addEventListener('click', function() {
+            if (isPlaying) {
+                audio.pause();
+                playBtn.innerHTML = '<i class="fas fa-play"></i>';
+                playBtn.classList.remove('playing');
+                isPlaying = false;
+            } else {
+                audio.play();
+                playBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+                playBtn.classList.add('playing');
+                isPlaying = true;
+            }
+        });
+
+        // ===== TIMERS QUI BOUGENT =====
+        function updateTimers() {
+            const now = new Date();
+            
+            // Timer fin de round (14 jours)
+            const roundEnd = new Date(now);
+            roundEnd.setDate(roundEnd.getDate() + 14);
+            roundEnd.setHours(12, 20, 0);
+            
+            const diffRound = roundEnd - now;
+            if (diffRound > 0) {
+                const d = Math.floor(diffRound / (1000 * 60 * 60 * 24));
+                const h = Math.floor((diffRound % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const m = Math.floor((diffRound % (1000 * 60 * 60)) / (1000 * 60));
+                document.getElementById('roundTimer').textContent = `${d}j ${h}h ${m}m`;
+            }
+            
+            // Timer bonus diamonds (59:05 qui descend)
+            const bonusTimer = document.getElementById('bonusTimer');
+            let time = bonusTimer.textContent.split(':');
+            let minutes = parseInt(time[0]);
+            let seconds = parseInt(time[1]);
+            
+            seconds--;
+            if (seconds < 0) {
+                seconds = 59;
+                minutes--;
+                if (minutes < 0) {
+                    minutes = 59;
+                    seconds = 59;
+                }
+            }
+            
+            bonusTimer.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+        setInterval(updateTimers, 1000);
+
+        // ===== DONNÉES DU JOUEUR =====
+        let diamonds = 3500;
+        let currentVille = 'Paris';
+        let currentLang = 'fr';
+
+        // ===== GÉNÉRER 100 JOUEURS =====
+        function generate100Joueurs() {
+            const prenoms = ['Vito', 'Don', 'Scarface', 'Al', 'Lucky', 'John', 'Frank', 'Carlo', 'Joe', 'Sam', 'Michael', 'Tony', 'Vincent', 'Salvatore', 'Paulie', 'Peter', 'Robert', 'James', 'Thomas', 'David'];
+            const noms = ['Luciano', 'Corleone', 'Capone', 'Gotti', 'Gambino', 'Bonanno', 'Colombo', 'Genovese', 'Lucchese', 'Buscetta', 'Gravano', 'Massino', 'Viticci', 'Tattaglia', 'Barzini', 'Cuneo', 'Stracci', 'Zaluchi', 'Molinari', 'Carleone'];
+            const familles = ['Noctera', 'Dravello', 'Bellarco', 'Valtorio', 'Montelaro'];
+            const villes = ['Paris', 'New York', 'Las Vegas', 'Sicile'];
+            const grades = ['Soldat', 'Capo', 'Sous-Chef', 'Chef', 'Parrain'];
+            
+            const joueurs = [];
+            
+            for (let i = 0; i < 100; i++) {
+                const prenom = prenoms[Math.floor(Math.random() * prenoms.length)];
+                const nom = noms[Math.floor(Math.random() * noms.length)];
+                const pseudo = prenom + nom;
+                const famille = familles[Math.floor(Math.random() * familles.length)];
+                const ville = villes[Math.floor(Math.random() * villes.length)];
+                const grade = grades[Math.floor(Math.random() * grades.length)] + ' P' + Math.floor(Math.random() * 3);
+                const score = Math.floor(Math.random() * 2000000) + 100000;
+                
+                // Générer des stats aléatoires pour chaque joueur
+                joueurs.push({
+                    pseudo: pseudo,
+                    famille: famille,
+                    familleComplet: 'Famiglia ' + famille,
+                    ville: ville,
+                    grade: grade,
+                    score: score,
+                    argent: Math.floor(Math.random() * 3000000) + 500000,
+                    armes: {
+                        '9mm': Math.floor(Math.random() * 2000) + 500,
+                        'ak47': Math.floor(Math.random() * 1000) + 200,
+                        'thompson': Math.floor(Math.random() * 1500) + 300,
+                        'gilet_simple': Math.floor(Math.random() * 1500) + 400,
+                        'gilet_renforce': Math.floor(Math.random() * 800) + 100
+                    },
+                    ressources: {
+                        'vans': Math.floor(Math.random() * 50) + 10,
+                        'tabac': Math.floor(Math.random() * 2000) + 500,
+                        'alcool': Math.floor(Math.random() * 1500) + 300
+                    },
+                    hommes: {
+                        'gardes': Math.floor(Math.random() * 3000) + 1000,
+                        'gangsters': Math.floor(Math.random() * 4000) + 1500,
+                        'tueurs': Math.floor(Math.random() * 2000) + 500
+                    },
+                    travailleurs: {
+                        'braqueurs': Math.floor(Math.random() * 1200) + 300,
+                        'tricheurs': Math.floor(Math.random() * 800) + 200,
+                        'faussaires': Math.floor(Math.random() * 600) + 100
+                    }
+                });
+            }
+            
+            // Trier par score décroissant
+            return joueurs.sort((a, b) => b.score - a.score);
+        }
+
+        const joueurs = generate100Joueurs();
+
+        // ===== CLANS AVEC NOMS COMPLETS =====
+        const clans = [
+            { nom: 'Noctera', nomComplet: 'Famiglia Noctera', membres: 12, score: 2450000 },
+            { nom: 'Dravello', nomComplet: 'Famiglia Dravello', membres: 8, score: 1890000 },
+            { nom: 'Bellarco', nomComplet: 'Famiglia Bellarco', membres: 10, score: 1520000 },
+            { nom: 'Valtorio', nomComplet: 'Famiglia Valtorio', membres: 6, score: 980000 },
+            { nom: 'Montelaro', nomComplet: 'Famiglia Montelaro', membres: 5, score: 740000 }
+        ];
+
+        // ===== RÉCOMPENSES JOUEURS (20 premiers seulement) =====
+        const rewards = [
+            { rank: 1, diamonds: 10000 },
+            { rank: 2, diamonds: 7500 },
+            { rank: 3, diamonds: 5000 },
+            { rank: 4, diamonds: 3000 },
+            { rank: 5, diamonds: 2000 },
+            { rank: 6, diamonds: 1500 },
+            { rank: 7, diamonds: 1200 },
+            { rank: 8, diamonds: 1000 },
+            { rank: 9, diamonds: 800 },
+            { rank: 10, diamonds: 500 },
+            { rank: 11, diamonds: 400 },
+            { rank: 12, diamonds: 350 },
+            { rank: 13, diamonds: 300 },
+            { rank: 14, diamonds: 280 },
+            { rank: 15, diamonds: 250 },
+            { rank: 16, diamonds: 230 },
+            { rank: 17, diamonds: 210 },
+            { rank: 18, diamonds: 200 },
+            { rank: 19, diamonds: 190 },
+            { rank: 20, diamonds: 180 }
+        ];
+
+        // ===== RÉCOMPENSES CLANS =====
+        const clanRewards = [
+            { rank: 1, diamonds: 10000 },
+            { rank: 2, diamonds: 8000 },
+            { rank: 3, diamonds: 6000 },
+            { rank: 4, diamonds: 5000 },
+            { rank: 5, diamonds: 3000 }
+        ];
+
+        // ===== FONCTION POUR AVOIR LA CLASSE CSS DE LA FAMILLE =====
+        function getFamilleClass(famille) {
+            switch(famille) {
+                case 'Noctera': return 'famille-noctera';
+                case 'Dravello': return 'famille-dravello';
+                case 'Bellarco': return 'famille-bellarco';
+                case 'Valtorio': return 'famille-valtorio';
+                case 'Montelaro': return 'famille-montelaro';
+                default: return 'famille-badge';
+            }
+        }
+
+        // ===== AFFICHER LE CLASSEMENT DES JOUEURS =====
+        function displayJoueursRanking() {
+            const tbody = document.getElementById('joueursTableBody');
+            tbody.innerHTML = '';
+            
+            joueurs.forEach((joueur, index) => {
+                const rank = index + 1;
+                const row = document.createElement('tr');
+                
+                // Ajouter une classe spéciale pour les 3 premiers
+                if (rank === 1) row.classList.add('rank-1');
+                else if (rank === 2) row.classList.add('rank-2');
+                else if (rank === 3) row.classList.add('rank-3');
+                
+                // Générer des initiales pour l'avatar
+                const initiales = joueur.pseudo.substring(0, 2).toUpperCase();
+                const familleClass = getFamilleClass(joueur.famille);
+                
+                // Afficher la récompense seulement pour les 20 premiers
+                const reward = rank <= 20 ? `<span class="recompense">${rewards[rank-1].diamonds.toLocaleString()} 💎</span>` : '-';
+                
+                row.innerHTML = `
+                    <td><span class="rank-number">#${rank}</span></td>
+                    <td>
+                        <div class="player-rank">
+                            <div class="player-avatar-small">${initiales}</div>
+                            <span class="player-name-clickable" onclick='showPlayerPopup(${JSON.stringify(joueur).replace(/'/g, "\\'")}, ${rank})'>${joueur.pseudo}</span>
+                        </div>
+                    </td>
+                    <td><span class="${familleClass}">${joueur.famille}</span></td>
+                    <td><span class="ville-badge">${joueur.ville}</span></td>
+                    <td>${joueur.score.toLocaleString()}</td>
+                    <td>${reward}</td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+        }
+
+        function displayClansRanking() {
+            const clansList = document.getElementById('clansList');
+            clansList.innerHTML = '';
+            
+            clans.sort((a, b) => b.score - a.score).forEach((clan, index) => {
+                const rank = index + 1;
+                const reward = rank <= 5 ? clanRewards[rank-1].diamonds : 0;
+                const familleClass = getFamilleClass(clan.nom);
+                
+                const clanDiv = document.createElement('div');
+                clanDiv.className = 'clan-card';
+                clanDiv.style.background = 'var(--bleu-nuit)';
+                
+                clanDiv.innerHTML = `
+                    <div class="clan-info">
+                        <div class="clan-rank">#${rank}</div>
+                        <div>
+                            <div class="clan-name"><span class="${familleClass}" style="padding: 0.3rem 0.8rem;">${clan.nomComplet}</span></div>
+                            <div class="clan-members">👥 ${clan.membres} membres</div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="clan-score">${clan.score.toLocaleString()}</div>
+                        ${reward > 0 ? `<div class="clan-reward">${reward.toLocaleString()} 💎</div>` : ''}
+                    </div>
+                `;
+                
+                clansList.appendChild(clanDiv);
+            });
+        }
+
+        // ===== POPUP JOUEUR AVEC NOM COMPLET =====
+        function showPlayerPopup(joueur, rank) {
+            document.getElementById('popupAvatar').textContent = joueur.pseudo.substring(0, 2).toUpperCase();
+            document.getElementById('popupPlayerName').textContent = joueur.pseudo;
+            document.getElementById('popupFamilyFull').textContent = joueur.familleComplet;
+            document.getElementById('popupPlayerGrade').textContent = joueur.grade;
+            document.getElementById('popupPlayerCity').textContent = joueur.ville;
+            document.getElementById('popupPlayerMoney').textContent = joueur.argent.toLocaleString() + ' $';
+            
+            const statsDiv = document.getElementById('popupStats');
+            statsDiv.innerHTML = `
+                <!-- ARMES & ARMURES -->
+                <div class="popup-stat-section">
+                    <div class="popup-stat-title">ARMES & ARMURES</div>
+                    <div class="popup-stat-row">
+                        <span class="popup-stat-label">9mm</span>
+                        <span class="popup-stat-value">${joueur.armes['9mm'].toLocaleString()}</span>
+                    </div>
+                    <div class="popup-stat-row">
+                        <span class="popup-stat-label">AK47</span>
+                        <span class="popup-stat-value">${joueur.armes.ak47.toLocaleString()}</span>
+                    </div>
+                    <div class="popup-stat-row">
+                        <span class="popup-stat-label">Thompson</span>
+                        <span class="popup-stat-value">${joueur.armes.thompson.toLocaleString()}</span>
+                    </div>
+                    <div class="popup-stat-row">
+                        <span class="popup-stat-label">Gilets simples</span>
+                        <span class="popup-stat-value">${joueur.armes.gilet_simple.toLocaleString()}</span>
+                    </div>
+                    <div class="popup-stat-row">
+                        <span class="popup-stat-label">Gilets renforcés</span>
+                        <span class="popup-stat-value">${joueur.armes.gilet_renforce.toLocaleString()}</span>
+                    </div>
+                </div>
+                
+                <!-- RESSOURCES -->
+                <div class="popup-stat-section">
+                    <div class="popup-stat-title">RESSOURCES</div>
+                    <div class="popup-stat-row">
+                        <span class="popup-stat-label">Vans</span>
+                        <span class="popup-stat-value">${joueur.ressources.vans.toLocaleString()}</span>
+                    </div>
+                    <div class="popup-stat-row">
+                        <span class="popup-stat-label">Tabac</span>
+                        <span class="popup-stat-value">${joueur.ressources.tabac.toLocaleString()}</span>
+                    </div>
+                    <div class="popup-stat-row">
+                        <span class="popup-stat-label">Alcool</span>
+                        <span class="popup-stat-value">${joueur.ressources.alcool.toLocaleString()}</span>
+                    </div>
+                </div>
+                
+                <!-- HOMMES -->
+                <div class="popup-stat-section">
+                    <div class="popup-stat-title">HOMMES</div>
+                    <div class="popup-stat-row">
+                        <span class="popup-stat-label">Gardes</span>
+                        <span class="popup-stat-value">${joueur.hommes.gardes.toLocaleString()}</span>
+                    </div>
+                    <div class="popup-stat-row">
+                        <span class="popup-stat-label">Gangsters</span>
+                        <span class="popup-stat-value">${joueur.hommes.gangsters.toLocaleString()}</span>
+                    </div>
+                    <div class="popup-stat-row">
+                        <span class="popup-stat-label">Tueurs</span>
+                        <span class="popup-stat-value">${joueur.hommes.tueurs.toLocaleString()}</span>
+                    </div>
+                </div>
+                
+                <!-- TRAVAILLEURS -->
+                <div class="popup-stat-section">
+                    <div class="popup-stat-title">TRAVAILLEURS</div>
+                    <div class="popup-stat-row">
+                        <span class="popup-stat-label">Braqueurs</span>
+                        <span class="popup-stat-value">${joueur.travailleurs.braqueurs.toLocaleString()}</span>
+                    </div>
+                    <div class="popup-stat-row">
+                        <span class="popup-stat-label">Tricheurs</span>
+                        <span class="popup-stat-value">${joueur.travailleurs.tricheurs.toLocaleString()}</span>
+                    </div>
+                    <div class="popup-stat-row">
+                        <span class="popup-stat-label">Faussaires</span>
+                        <span class="popup-stat-value">${joueur.travailleurs.faussaires.toLocaleString()}</span>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('playerPopup').classList.add('show');
+        }
+
+        function closePopup() {
+            document.getElementById('playerPopup').classList.remove('show');
+        }
+
+        // ===== CHANGER D'ONGLET =====
+        function switchTab(tab) {
+            const joueursTab = document.getElementById('joueursRanking');
+            const clansTab = document.getElementById('clansRanking');
+            const tabJoueurs = document.getElementById('tabJoueurs');
+            const tabClans = document.getElementById('tabClans');
+            
+            if (tab === 'joueurs') {
+                joueursTab.style.display = 'block';
+                clansTab.classList.remove('active');
+                tabJoueurs.classList.add('active');
+                tabClans.classList.remove('active');
+            } else {
+                joueursTab.style.display = 'none';
+                clansTab.classList.add('active');
+                tabJoueurs.classList.remove('active');
+                tabClans.classList.add('active');
+            }
+        }
+
+        // ===== TRADUCTIONS 3 LANGUES =====
+        const translations = {
+            fr: {
+                menu_regles: "RÈGLES",
+                menu_recrutement: "RECRUTEMENT",
+                menu_production: "PRODUCTION",
+                menu_villes: "VILLES",
+                menu_famille: "FAMILLE",
+                menu_podium: "PODIUM",
+                menu_profil: "PROFIL",
+                menu_banque: "BANQUE",
+                fin_round: "Fin du round :",
+                cadeaux_round: "Cadeaux du round",
+                bonus_diamonds: "Bonus diamonds dans :",
+                argent: "Argent",
+                diamonds: "Diamonds",
+                armes_armures: "ARMES & ARMURES",
+                gilets_simples: "Gilets pare-balles",
+                gilets_renforces: "Gilets renforcés",
+                hommes: "HOMMES",
+                gardes: "Garde du corps",
+                gangsters: "Gangsters",
+                tueurs: "Tueurs",
+                travailleurs: "TRAVAILLEURS",
+                braqueurs: "Braqueurs",
+                tricheurs: "Tricheurs",
+                faussaires: "Faussaires",
+                ressources: "RESSOURCES",
+                vans: "Vans",
+                tabac: "Tabac",
+                alcool: "Alcool",
+                revenu_horaire: "Revenu horaire",
+                classement: "CLASSEMENT",
+                pseudo: "Pseudo",
+                famille: "Famille",
+                ville: "Ville",
+                score: "Score",
+                lot: "Lot",
+                parrainage: "Parrainage",
+                parrainage_texte: "Invite un ami → 500 💎 + 1M$",
+                inviter: "INVITER",
+                fermer: "FERMER"
+            },
+            en: {
+                menu_regles: "RULES",
+                menu_recrutement: "RECRUITMENT",
+                menu_production: "PRODUCTION",
+                menu_villes: "CITIES",
+                menu_famille: "FAMILY",
+                menu_podium: "PODIUM",
+                menu_profil: "PROFILE",
+                menu_banque: "BANK",
+                fin_round: "Round ends:",
+                cadeaux_round: "Round gifts",
+                bonus_diamonds: "Bonus diamonds in:",
+                argent: "Money",
+                diamonds: "Diamonds",
+                armes_armures: "WEAPONS & ARMOR",
+                gilets_simples: "Bulletproof vests",
+                gilets_renforces: "Reinforced vests",
+                hommes: "MEN",
+                gardes: "Bodyguard",
+                gangsters: "Gangsters",
+                tueurs: "Hitmen",
+                travailleurs: "WORKERS",
+                braqueurs: "Robbers",
+                tricheurs: "Cheaters",
+                faussaires: "Forgers",
+                ressources: "RESOURCES",
+                vans: "Vans",
+                tabac: "Tobacco",
+                alcool: "Alcohol",
+                revenu_horaire: "Hourly income",
+                classement: "RANKING",
+                pseudo: "Nickname",
+                famille: "Family",
+                ville: "City",
+                score: "Score",
+                lot: "Prize",
+                parrainage: "Sponsorship",
+                parrainage_texte: "Invite a friend → 500 💎 + $1M",
+                inviter: "INVITE",
+                fermer: "CLOSE"
+            },
+            ger: {
+                menu_regles: "REGELN",
+                menu_recrutement: "REKRUTIERUNG",
+                menu_production: "PRODUKTION",
+                menu_villes: "STÄDTE",
+                menu_famille: "FAMILIE",
+                menu_podium: "PODIUM",
+                menu_profil: "PROFIL",
+                menu_banque: "BANK",
+                fin_round: "Runde endet:",
+                cadeaux_round: "Rundengeschenke",
+                bonus_diamonds: "Bonus-Diamanten in:",
+                argent: "Geld",
+                diamonds: "Diamanten",
+                armes_armures: "WAFFEN & RÜSTUNG",
+                gilets_simples: "Kugelsichere Westen",
+                gilets_renforces: "Verstärkte Westen",
+                hommes: "MÄNNER",
+                gardes: "Leibwächter",
+                gangsters: "Gangster",
+                tueurs: "Auftragsmörder",
+                travailleurs: "ARBEITER",
+                braqueurs: "Räuber",
+                tricheurs: "Betrüger",
+                faussaires: "Fälscher",
+                ressources: "RESSOURCEN",
+                vans: "Lieferwagen",
+                tabac: "Tabak",
+                alcool: "Alkohol",
+                revenu_horaire: "Stundeneinkommen",
+                classement: "RANGLISTE",
+                pseudo: "Spitzname",
+                famille: "Familie",
+                ville: "Stadt",
+                score: "Punktzahl",
+                lot: "Preis",
+                parrainage: "Patenschaft",
+                parrainage_texte: "Lade einen Freund ein → 500 💎 + 1M$",
+                inviter: "EINLADEN",
+                fermer: "SCHLIESSEN"
+            }
+        };
+
+        function setLang(lang) {
+            currentLang = lang;
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.includes(lang.toUpperCase()) || 
+                    (lang === 'ger' && btn.textContent.includes('GER'))) {
+                    btn.classList.add('active');
+                }
+            });
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+        }
+
+        // Initialisation
+        displayJoueursRanking();
+        displayClansRanking();
+        setLang('fr');
+        updateTimers();
+    </script>
+</body>
+</html>

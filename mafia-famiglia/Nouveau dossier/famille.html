@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAFIA FAMIGLIA – Famille</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Playfair+Display:ital@0;1&family=Oswald:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- CSS Global -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bleu-nuit: #152226;
+            --gris-anthracite: #1A1D1E;
+            --or-vieilli: #C39A5B;
+            --jaune-pale: #F9D689;
+            --cyan-brume: #4A6B70;
+            --rouge-sang: #B22222;
+            --blanc-pur: #FFFFFF;
+            --erreur-rouge: #FF4444;
+            --succes-vert: #2E7D32;
+            --couleur-armes: #C39A5B;
+            --couleur-ressources: #4A6B70;
+            --cadeau-or: #FFD700;
+            --bleu-fonce-interieur: #4A6B70;
+            
+            /* Couleurs des familles */
+            --noctera: #4A6B70;
+            --dravello: #8B4513;
+            --bellarco: #2C3E50;
+            --valtorio: #800020;
+            --montelaro: #556B2F;
+        }
+
+        body {
+            font-family: 'Playfair Display', serif;
+            background-color: var(--bleu-nuit);
+            color: var(--blanc-pur);
+            min-height: 100vh;
+            padding: 1.5rem;
+            background: linear-gradient(rgba(21, 34, 38, 0.85), rgba(21, 34, 38, 0.95)), 
+                        url('https://i.postimg.cc/141VQQph/Ultra-realistic-cinematic-poster-of-1920s-mafia-city-street-at-night-vintage-gangster-atmosphere-d.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        /* ===== AUDIO ===== */
+        audio {
+            display: none;
+        }
+
+        /* ===== TOP BAR ===== */
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            padding: 0.8rem 1.5rem;
+            background: rgba(26, 29, 30, 0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 50px;
+            border: 2px solid var(--or-vieilli);
+            position: relative;
+        }
+
+        .left-section {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex: 1;
+        }
+
+        .ville-actuelle {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--jaune-pale);
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .ville-actuelle i {
+            color: var(--or-vieilli);
+            font-size: 1.2rem;
+        }
+
+        .logo-section {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            z-index: 10;
+        }
+
+        .logo-small-img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 2px solid var(--or-vieilli);
+            overflow: hidden;
+        }
+
+        .logo-small-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .logo-small-text {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--blanc-pur);
+            letter-spacing: 2px;
+        }
+
+        .logo-small-text .family {
+            color: var(--jaune-pale);
+        }
+
+        .right-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-left: auto;
+            flex: 1;
+            justify-content: flex-end;
+        }
+
+        .music-btn {
+            background: transparent;
+            border: 2px solid var(--or-vieilli);
+            color: var(--jaune-pale);
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+            padding: 0;
+        }
+
+        .music-btn:hover {
+            background: var(--or-vieilli);
+            color: var(--gris-anthracite);
+            transform: scale(1.1);
+            box-shadow: 0 0 10px rgba(195, 154, 91, 0.5);
+        }
+
+        .music-btn.playing {
+            color: var(--or-vieilli);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(195, 154, 91, 0.5); }
+            70% { box-shadow: 0 0 0 8px rgba(195, 154, 91, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(195, 154, 91, 0); }
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 0.3rem;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 2px solid var(--or-vieilli);
+            border-radius: 40px;
+            padding: 0.2rem 0.7rem;
+            color: var(--blanc-pur);
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            gap: 0.2rem;
+        }
+
+        .lang-btn img {
+            width: 16px;
+            height: 11px;
+            border-radius: 2px;
+            object-fit: cover;
+        }
+
+        .lang-btn.active {
+            background: var(--or-vieilli);
+            color: var(--gris-anthracite);
+            border-color: var(--or-vieilli);
+        }
+
+        /* ===== MENU ===== */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .menu-item {
+            background: rgba(26, 29, 30, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--or-vieilli);
+            border-radius: 16px;
+            padding: 0.6rem 0.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--jaune-pale);
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            transition: 0.2s;
+            text-align: center;
+        }
+
+        .menu-item:hover {
+            background: var(--or-vieilli);
+            color: var(--gris-anthracite);
+            border-color: var(--jaune-pale);
+            transform: translateY(-2px);
+        }
+
+        .menu-item.active {
+            background: var(--or-vieilli);
+            color: var(--gris-anthracite);
+            border-color: var(--jaune-pale);
+        }
+
+        /* ===== BANDE INFO ===== */
+        .info-band {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 0.8rem 1.5rem;
+            background: rgba(26, 29, 30, 0.7);
+            backdrop-filter: blur(8px);
+            border: 2px solid var(--or-vieilli);
+            border-radius: 50px;
+            position: relative;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(195, 154, 91, 0.3);
+            z-index: 2;
+        }
+
+        .info-item.round {
+            color: var(--jaune-pale);
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .info-item.round i {
+            color: var(--or-vieilli);
+            font-size: 1.1rem;
+        }
+
+        .round-timer {
+            font-family: monospace;
+            font-size: 1rem;
+            color: var(--jaune-pale);
+            font-weight: 900;
+            letter-spacing: 0.5px;
+        }
+
+        .info-item.cadeaux {
+            background: linear-gradient(145deg, rgba(255, 215, 0, 0.2), rgba(178, 34, 34, 0.2));
+            border: 2px solid var(--cadeau-or);
+            animation: flashCadeauDoux 10s infinite;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+        }
+
+        @keyframes flashCadeauDoux {
+            0% { border-color: var(--cadeau-or); box-shadow: 0 0 10px rgba(255, 215, 0, 0.3); }
+            50% { border-color: var(--or-vieilli); box-shadow: 0 0 20px rgba(195, 154, 91, 0.4); }
+            100% { border-color: var(--cadeau-or); box-shadow: 0 0 10px rgba(255, 215, 0, 0.3); }
+        }
+
+        .cadeau-icon {
+            font-size: 1.3rem;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        .cadeau-text {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .cadeau-titre {
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
+            color: var(--blanc-pur);
+            text-transform: uppercase;
+        }
+
+        .cadeau-valeur {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: var(--cadeau-or);
+            text-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+        }
+
+        .info-item.bonus {
+            color: var(--cyan-brume);
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .bonus-timer {
+            font-family: monospace;
+            font-size: 1.2rem;
+            color: var(--jaune-pale);
+            font-weight: 900;
+        }
+
+        /* ===== GRILLE 2 COLONNES ===== */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 230px 1fr;
+            gap: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* ===== FICHE JOUEUR GAUCHE ===== */
+        .player-card {
+            background: var(--gris-anthracite);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--or-vieilli);
+            border-radius: 20px;
+            padding: 1.2rem;
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+
+        .player-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+            border-bottom: 1px solid var(--or-vieilli);
+            padding-bottom: 0.8rem;
+        }
+
+        .player-avatar {
+            width: 48px;
+            height: 48px;
+            background: var(--or-vieilli);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 900;
+            border: 2px solid var(--blanc-pur);
+            cursor: pointer;
+            transition: all 0.2s;
+            overflow: hidden;
+        }
+
+        .player-avatar:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px var(--or-vieilli);
+        }
+
+        .player-info h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            color: var(--blanc-pur);
+        }
+
+        .player-info .famille {
+            color: var(--jaune-pale);
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-top: 0.15rem;
+        }
+
+        .player-info .role-palier {
+            color: var(--cyan-brume);
+            font-size: 0.65rem;
+            margin-top: 0.1rem;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            background: var(--bleu-nuit);
+            padding: 0.4rem 0.6rem;
+            border-radius: 6px;
+            margin-bottom: 0.25rem;
+            border-left: 2px solid var(--or-vieilli);
+            font-size: 0.75rem;
+        }
+
+        .stat-value {
+            color: var(--jaune-pale);
+            font-weight: 600;
+        }
+
+        .stat-value.private {
+            filter: blur(3px);
+            user-select: none;
+        }
+
+        .section-title {
+            color: var(--or-vieilli);
+            font-family: 'Cinzel';
+            font-size: 0.85rem;
+            margin: 0.8rem 0 0.4rem;
+            border-bottom: 1px solid var(--or-vieilli);
+            padding-bottom: 0.15rem;
+        }
+
+        .ressource-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.25rem 0;
+            font-size: 0.7rem;
+            border-bottom: 1px solid var(--cyan-brume);
+        }
+
+        .ressource-item .value {
+            color: var(--jaune-pale);
+            font-weight: 600;
+        }
+
+        .ressource-item .label {
+            color: var(--cyan-brume);
+        }
+
+        /* ===== POPUP JOUEUR ===== */
+        .player-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .player-popup.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .popup-content {
+            background: var(--gris-anthracite);
+            border: 3px solid;
+            border-radius: 25px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            overflow: hidden;
+        }
+
+        /* Logo de fond */
+        .popup-content::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://i.postimg.cc/8cz4CdtT/Gemini-Generated-Image-usnm5jusnm5jusnm.png');
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .popup-content > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .popup-content.noctera { border-color: var(--noctera); }
+        .popup-content.dravello { border-color: var(--dravello); }
+        .popup-content.bellarco { border-color: var(--bellarco); }
+        .popup-content.valtorio { border-color: var(--valtorio); }
+        .popup-content.montelaro { border-color: var(--montelaro); }
+
+        .popup-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 2rem;
+            color: var(--or-vieilli);
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.7);
+            border: 2px solid var(--or-vieilli);
+            transition: all 0.2s;
+            z-index: 10;
+        }
+
+        .popup-close:hover {
+            color: var(--jaune-pale);
+            border-color: var(--jaune-pale);
+            transform: scale(1.1);
+        }
+
+        .popup-header {
+            grid-column: span 2;
+            text-align: center;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid;
+        }
+
+        .popup-header.noctera { border-bottom-color: var(--noctera); }
+        .popup-header.dravello { border-bottom-color: var(--dravello); }
+        .popup-header.bellarco { border-bottom-color: var(--bellarco); }
+        .popup-header.valtorio { border-bottom-color: var(--valtorio); }
+        .popup-header.montelaro { border-bottom-color: var(--montelaro); }
+
+        .popup-nom {
+            font-size: 2rem;
+            color: var(--jaune-pale);
+            font-family: 'Cinzel';
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin-bottom: 0.3rem;
+        }
+
+        .popup-famille {
+            font-size: 1rem;
+            font-style: italic;
+            color: var(--cyan-brume);
+        }
+
+        .popup-status {
+            display: inline-block;
+            padding: 0.2rem 1.5rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .popup-status.allie {
+            background: var(--succes-vert);
+            color: white;
+        }
+
+        .popup-status.ennemi {
+            background: var(--rouge-sang);
+            color: white;
+        }
+
+        .popup-status.moi {
+            background: var(--or-vieilli);
+            color: var(--gris-anthracite);
+        }
+
+        /* Argent en haut - UNIFORME */
+        .popup-argent {
+            grid-column: span 2;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 0.8rem;
+            margin-bottom: 0.5rem;
+            text-align: center;
+            border: 2px solid var(--or-vieilli);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .popup-argent-label {
+            color: var(--blanc-pur); /* Blanc */
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-right: 0.5rem;
+        }
+
+        .popup-argent-value {
+            color: var(--jaune-pale); /* Jaune pâle comme les autres valeurs */
+            font-size: 1.2rem;
+            font-weight: bold;
+            font-family: 'Cinzel';
+        }
+
+        .popup-section {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 1rem;
+            border-left: 3px solid;
+        }
+
+        .popup-section.noctera { border-left-color: var(--noctera); }
+        .popup-section.dravello { border-left-color: var(--dravello); }
+        .popup-section.bellarco { border-left-color: var(--bellarco); }
+        .popup-section.valtorio { border-left-color: var(--valtorio); }
+        .popup-section.montelaro { border-left-color: var(--montelaro); }
+
+        .popup-section-title {
+            color: var(--or-vieilli);
+            font-size: 0.9rem;
+            font-family: 'Cinzel';
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .popup-stats-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .popup-stat-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            padding: 0.2rem 0;
+            border-bottom: 1px dashed rgba(195, 154, 91, 0.2);
+        }
+
+        .popup-stat-label {
+            color: var(--cyan-brume);
+        }
+
+        .popup-stat-value {
+            color: var(--jaune-pale);
+            font-weight: 600;
+        }
+
+        /* ===== CONTENU PRINCIPAL DROIT ===== */
+        .main-content {
+            background: var(--gris-anthracite);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--or-vieilli);
+            border-radius: 20px;
+            padding: 1.2rem;
+        }
+
+        .page-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: var(--jaune-pale);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            border-bottom: 2px solid;
+            padding-bottom: 0.8rem;
+        }
+
+        .page-title.noctera { border-bottom-color: var(--noctera); color: var(--noctera); }
+        .page-title.dravello { border-bottom-color: var(--dravello); color: var(--dravello); }
+        .page-title.bellarco { border-bottom-color: var(--bellarco); color: var(--bellarco); }
+        .page-title.valtorio { border-bottom-color: var(--valtorio); color: var(--valtorio); }
+        .page-title.montelaro { border-bottom-color: var(--montelaro); color: var(--montelaro); }
+
+        /* ===== INFO ROUND ===== */
+        .round-info {
+            background: rgba(26, 29, 30, 0.7);
+            border: 2px solid var(--or-vieilli);
+            border-radius: 20px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .round-info p {
+            color: var(--cyan-brume);
+            font-size: 0.9rem;
+        }
+
+        .round-info .date {
+            color: var(--jaune-pale);
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        /* ===== LISTE DES MEMBRES - STYLE ARBRE ===== */
+        .membres-section {
+            background: rgba(26, 29, 30, 0.7);
+            border: 2px solid var(--or-vieilli);
+            border-radius: 20px;
+            padding: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .membres-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://i.postimg.cc/8cz4CdtT/Gemini-Generated-Image-usnm5jusnm5jusnm.png');
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--or-vieilli);
+            padding-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-header h3 {
+            color: var(--jaune-pale);
+            font-family: 'Cinzel';
+            font-size: 1.1rem;
+            text-transform: uppercase;
+        }
+
+        .membres-count {
+            background: var(--or-vieilli);
+            color: var(--gris-anthracite);
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .arbre-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .arbre-niveau {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .niveau-titre {
+            color: var(--or-vieilli);
+            font-family: 'Cinzel';
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-bottom: 1px solid var(--or-vieilli);
+            padding-bottom: 0.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .niveau-contenu {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            width: 100%;
+        }
+
+        .membre-card {
+            background: var(--bleu-nuit);
+            border: 2px solid;
+            border-radius: 15px;
+            padding: 0.8rem;
+            transition: all 0.2s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            min-width: 120px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        .membre-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://i.postimg.cc/cCp3Nsnf/Ultra-realistic-cinematic-poster-of-1920s-mafia-city-street-at-night-vintage-gangster-atmosphere-d.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .membre-card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .membre-card.noctera { border-color: var(--noctera); }
+        .membre-card.dravello { border-color: var(--dravello); }
+        .membre-card.bellarco { border-color: var(--bellarco); }
+        .membre-card.valtorio { border-color: var(--valtorio); }
+        .membre-card.montelaro { border-color: var(--montelaro); }
+
+        .membre-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+        }
+
+        .membre-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--cyan-brume);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: 900;
+            border: 2px solid var(--or-vieilli);
+            margin: 0 auto 0.5rem;
+        }
+
+        .membre-nom {
+            font-size: 0.9rem;
+            color: var(--blanc-pur);
+            font-family: 'Cinzel';
+            font-weight: 600;
+        }
+
+        .membre-grade {
+            font-size: 0.7rem;
+            color: var(--cyan-brume);
+            margin: 0.2rem 0;
+        }
+
+        .membre-detail {
+            font-size: 0.65rem;
+            color: var(--jaune-pale);
+        }
+
+        .membre-card.parrain {
+            background: linear-gradient(145deg, var(--gris-anthracite), #2a2f2a);
+            border-width: 3px;
+            min-width: 150px;
+        }
+
+        .membre-card.parrain .membre-avatar {
+            background: var(--cadeau-or);
+            color: var(--gris-anthracite);
+        }
+
+        .membre-card.parrain::after {
+            content: "👑";
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            font-size: 1.2rem;
+            opacity: 0.3;
+            z-index: 2;
+        }
+
+        /* ===== CHAT DE GROUPE ===== */
+        .chat-section {
+            background: rgba(26, 29, 30, 0.7);
+            border: 2px solid var(--or-vieilli);
+            border-radius: 20px;
+            padding: 1.2rem;
+        }
+
+        .chat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--or-vieilli);
+            padding-bottom: 0.5rem;
+        }
+
+        .chat-header h3 {
+            color: var(--jaune-pale);
+            font-family: 'Cinzel';
+            font-size: 1rem;
+            text-transform: uppercase;
+        }
+
+        .chat-online {
+            background: var(--succes-vert);
+            color: white;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+        }
+
+        .chat-messages {
+            height: 150px;
+            overflow-y: auto;
+            margin-bottom: 1rem;
+            padding: 0.5rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+        }
+
+        .chat-message {
+            margin-bottom: 0.8rem;
+            padding: 0.5rem;
+            background: rgba(26, 29, 30, 0.8);
+            border-radius: 10px;
+            border-left: 3px solid var(--or-vieilli);
+        }
+
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.3rem;
+            font-size: 0.7rem;
+        }
+
+        .message-author {
+            color: var(--jaune-pale);
+            font-weight: 600;
+        }
+
+        .message-time {
+            color: var(--cyan-brume);
+        }
+
+        .message-content {
+            color: var(--blanc-pur);
+            font-size: 0.8rem;
+            word-break: break-word;
+        }
+
+        .message-content.censored {
+            color: var(--erreur-rouge);
+            font-style: italic;
+        }
+
+        .chat-input {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chat-input input {
+            flex: 1;
+            background: var(--bleu-nuit);
+            border: 2px solid var(--or-vieilli);
+            border-radius: 40px;
+            padding: 0.6rem 1rem;
+            color: var(--blanc-pur);
+            font-size: 0.8rem;
+        }
+
+        .chat-input input:focus {
+            outline: none;
+            border-color: var(--jaune-pale);
+        }
+
+        .chat-input button {
+            background: var(--or-vieilli);
+            border: 2px solid var(--jaune-pale);
+            border-radius: 40px;
+            padding: 0.6rem 1.2rem;
+            color: var(--gris-anthracite);
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+        }
+
+        .chat-input button:hover {
+            background: var(--jaune-pale);
+            transform: scale(1.02);
+        }
+
+        /* ===== BARRE SOCIALE ===== */
+        .social-bar {
+            margin-top: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            background: var(--gris-anthracite);
+            backdrop-filter: blur(8px);
+            border-radius: 40px;
+            padding: 0.6rem 1.2rem;
+            border: 1px solid var(--or-vieilli);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            background: transparent;
+            border: 2px solid var(--or-vieilli);
+            border-radius: 40px;
+            padding: 0.3rem 0.8rem;
+            color: var(--blanc-pur);
+            text-decoration: none;
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            transition: 0.2s;
+        }
+
+        .social-link:hover {
+            background: var(--or-vieilli);
+            color: var(--gris-anthracite);
+        }
+
+        .parrainage-box {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: var(--bleu-nuit);
+            border-radius: 40px;
+            padding: 0.25rem 0.8rem;
+        }
+
+        .parrainage-box span {
+            color: var(--jaune-pale);
+            font-weight: 600;
+            font-size: 0.7rem;
+        }
+
+        .parrainage-btn {
+            background: var(--rouge-sang);
+            border: none;
+            color: white;
+            padding: 0.25rem 0.8rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid var(--or-vieilli);
+        }
+
+        .parrainage-btn:hover {
+            background: #8b1a1a;
+        }
+
+        @media (max-width: 1024px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            .popup-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- AUDIO -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="audio/ta-musique.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- POPUP JOUEUR -->
+    <div class="player-popup" id="playerPopup">
+        <div class="popup-content" id="popupContent">
+            <div class="popup-close" onclick="closePlayerPopup()">✕</div>
+            
+            <!-- Argent en haut - uniforme -->
+            <div class="popup-argent" id="popupArgent">
+                <span class="popup-argent-label">ARGENT</span>
+                <span class="popup-argent-value" id="popupArgentValue">1 245 000 $</span>
+            </div>
+            
+            <div class="popup-header" id="popupHeader">
+                <div class="popup-nom" id="popupNom">Don Corleone</div>
+                <div class="popup-famille" id="popupFamille">Famiglia Noctera</div>
+                <div class="popup-status" id="popupStatus">Allié</div>
+            </div>
+            
+            <!-- Sections -->
+            <div class="popup-section" id="popupArmesSection">
+                <div class="popup-section-title">ARMES</div>
+                <div class="popup-stats-grid" id="popupArmes"></div>
+            </div>
+            <div class="popup-section" id="popupArmuresSection">
+                <div class="popup-section-title">ARMURES</div>
+                <div class="popup-stats-grid" id="popupArmures"></div>
+            </div>
+            <div class="popup-section" id="popupHommesSection">
+                <div class="popup-section-title">HOMMES</div>
+                <div class="popup-stats-grid" id="popupHommes"></div>
+            </div>
+            <div class="popup-section" id="popupTravailleursSection">
+                <div class="popup-section-title">TRAVAILLEURS</div>
+                <div class="popup-stats-grid" id="popupTravailleurs"></div>
+            </div>
+            <div class="popup-section" id="popupRessourcesSection">
+                <div class="popup-section-title">RESSOURCES</div>
+                <div class="popup-stats-grid" id="popupRessources"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- TOP BAR -->
+        <div class="top-bar">
+            <div class="left-section">
+                <div class="ville-actuelle" id="villeActuelle">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span data-i18n="ville_paris">Paris</span>
+                </div>
+            </div>
+            <div class="logo-section">
+                <div class="logo-small-img">
+                    <img src="https://i.postimg.cc/VkPh6787/Gemini-Generated-Image-gkkohwgkkohwgkko.png" alt="Mafia Famiglia Logo">
+                </div>
+                <div class="logo-small-text">
+                    <span data-i18n="titre_mafia">MAFIA</span> <span class="family" data-i18n="titre_famiglia">FAMIGLIA</span>
+                </div>
+            </div>
+            <div class="right-controls">
+                <button class="music-btn" id="playMusicBtn" title="Activer/Désactiver la musique"><i class="fas fa-play"></i></button>
+                <div class="lang-switch">
+                    <button class="lang-btn active" onclick="setLang('fr')"><img src="https://flagcdn.com/w20/fr.png" alt="FR"> FR</button>
+                    <button class="lang-btn" onclick="setLang('en')"><img src="https://flagcdn.com/w20/gb.png" alt="EN"> EN</button>
+                    <button class="lang-btn" onclick="setLang('de')"><img src="https://flagcdn.com/w20/de.png" alt="DE"> DE</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MENU -->
+        <div class="menu-grid">
+            <a href="regles.html" class="menu-item" data-i18n="menu_regles">RÈGLES</a>
+            <a href="recrutement.html" class="menu-item" data-i18n="menu_recrutement">RECRUTEMENT</a>
+            <a href="production.html" class="menu-item" data-i18n="menu_production">PRODUCTION</a>
+            <a href="villes.html" class="menu-item" data-i18n="menu_villes">VILLES</a>
+            <a href="famille.html" class="menu-item active" data-i18n="menu_famille">FAMILLE</a>
+            <a href="classement.html" class="menu-item" data-i18n="menu_podium">PODIUM</a>
+            <a href="profil.html" class="menu-item" data-i18n="menu_profil">PROFIL</a>
+            <a href="banque.html" class="menu-item" data-i18n="menu_banque">BANQUE</a>
+        </div>
+
+        <!-- BANDE INFO -->
+        <div class="info-band">
+            <div class="info-item round">
+                <i class="fas fa-hourglass-half"></i>
+                <span data-i18n="fin_round">Fin du round :</span>
+                <span class="round-timer" id="roundTimer">14j 12h 20m</span>
+            </div>
+            <div class="info-item cadeaux">
+                <span class="cadeau-icon">🎁</span>
+                <div class="cadeau-text">
+                    <span class="cadeau-titre" data-i18n="cadeaux_round">Cadeaux du round</span>
+                    <span class="cadeau-valeur">10 000 💎</span>
+                </div>
+                <span class="cadeau-icon">🎁</span>
+            </div>
+            <div class="info-item bonus">
+                <i class="fas fa-gem"></i>
+                <span data-i18n="bonus_diamonds">Bonus diamonds dans :</span>
+                <span class="bonus-timer" id="bonusTimer">59:59</span>
+            </div>
+        </div>
+
+        <!-- GRILLE PRINCIPALE -->
+        <div class="dashboard-grid">
+            <!-- FICHE JOUEUR GAUCHE -->
+            <div class="player-card">
+                <div class="player-header">
+                    <div class="player-avatar" onclick="showMyProfile()">VL</div>
+                    <div class="player-info">
+                        <h3 data-i18n="joueur_nom">VitoLuciano</h3>
+                        <div class="famille" id="familleNom">Famiglia Noctera</div>
+                        <div class="role-palier" data-i18n="joueur_role">Capo • P2</div>
+                    </div>
+                </div>
+                <div class="stat-row"><span>💰 <span data-i18n="argent">Argent</span></span><span class="stat-value" id="playerMoney">1 245 000 $</span></div>
+                <div class="stat-row"><span>💎 <span data-i18n="diamonds">Diamonds</span></span><span class="stat-value" id="playerDiamonds">3 500</span></div>
+                <div class="stat-row"><span>💎 VIP</span><span class="stat-value" id="playerVip">1 200</span></div>
+                <div class="section-title" data-i18n="titre_armes">ARMES & ARMURES</div>
+                <div class="ressource-item"><span class="label">9mm</span> <span class="value" id="stock9mm">1 000</span></div>
+                <div class="ressource-item"><span class="label">AK47</span> <span class="value" id="stockAK47">540</span></div>
+                <div class="ressource-item"><span class="label">Thompson T1</span> <span class="value" id="stockThompson">820</span></div>
+                <div class="ressource-item"><span class="label" data-i18n="gilet_simple">Gilets pare-balles</span> <span class="value" id="stockGiletsSimples">980</span></div>
+                <div class="ressource-item"><span class="label" data-i18n="gilet_renforce">Gilets renforcés</span> <span class="value" id="stockGiletsRenforces">420</span></div>
+                <div class="section-title" data-i18n="titre_hommes">HOMMES</div>
+                <div class="ressource-item"><span class="label" data-i18n="garde_corps">Garde du corps</span> <span class="value" id="stockGardes">2 500</span></div>
+                <div class="ressource-item"><span class="label" data-i18n="gangsters">Gangsters</span> <span class="value" id="stockGangsters">3 200</span></div>
+                <div class="ressource-item"><span class="label" data-i18n="tueurs">Tueurs</span> <span class="value" id="stockTueurs">1 800</span></div>
+                <div class="section-title" data-i18n="titre_travailleurs">TRAVAILLEURS</div>
+                <div class="ressource-item"><span class="label" data-i18n="braqueurs">Braqueurs</span> <span class="value" id="stockBraqueurs">890</span></div>
+                <div class="ressource-item"><span class="label" data-i18n="tricheurs">Tricheurs</span> <span class="value" id="stockTricheurs">450</span></div>
+                <div class="ressource-item"><span class="label" data-i18n="faussaires">Faussaires</span> <span class="value" id="stockFaussaires">380</span></div>
+                <div class="section-title" data-i18n="titre_ressources">RESSOURCES</div>
+                <div class="ressource-item"><span class="label" data-i18n="vans">Vans</span> <span class="value" id="stockVans">24</span></div>
+                <div class="ressource-item"><span class="label" data-i18n="tabac">Tabac</span> <span class="value" id="stockTabac">1 200</span></div>
+                <div class="ressource-item"><span class="label" data-i18n="alcool">Alcool</span> <span class="value" id="stockAlcool">950</span></div>
+                <div class="stat-row" style="margin-top: 1rem;"><span data-i18n="revenu_horaire">Revenu horaire</span><span class="stat-value" id="revenuHoraire">+ 172 000 $</span></div>
+            </div>
+
+            <!-- CONTENU PRINCIPAL DROIT -->
+            <div class="main-content">
+                <h1 class="page-title" id="familleTitle">⚜️ NOTRE FAMILLE ⚜️</h1>
+
+                <!-- INFO ROUND -->
+                <div class="round-info">
+                    <p data-i18n="famille_fixed">⚜️ La famille est fixée pour ce round ⚜️</p>
+                    <p class="date" id="roundDate">Prochain changement: 14j 12h</p>
+                </div>
+
+                <!-- LISTE DES MEMBRES -->
+                <div class="membres-section">
+                    <div class="section-header">
+                        <h3 data-i18n="membres_clan">Membres du Clan</h3>
+                        <span class="membres-count" id="membresCount">16 membres</span>
+                    </div>
+
+                    <div class="arbre-container" id="arbreFamille">
+                        <!-- Généré par JavaScript -->
+                    </div>
+                </div>
+
+                <!-- CHAT DE GROUPE -->
+                <div class="chat-section">
+                    <div class="chat-header">
+                        <h3 data-i18n="chat_groupe">💬 Chat du Clan</h3>
+                        <span class="chat-online" id="onlineCount">12 en ligne</span>
+                    </div>
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="chat-message"><div class="message-header"><span class="message-author">Don Corleone</span><span class="message-time">14:32</span></div><div class="message-content">Préparez-vous pour l'attaque de ce soir ⚔️</div></div>
+                        <div class="chat-message"><div class="message-header"><span class="message-author">Sonny</span><span class="message-time">14:33</span></div><div class="message-content">Les hommes sont prêts Don 💪</div></div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" id="chatInput" placeholder="Votre message..." data-i18n="chat_placeholder" onkeypress="checkEnter(event)">
+                        <button onclick="sendMessage()" data-i18n="envoyer">ENVOYER</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BARRE SOCIALE -->
+        <div class="social-bar">
+            <div class="social-links">
+                <a href="#" class="social-link" onclick="alert('Rejoignez notre Discord !')"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/discord.svg" alt="Discord" width="20" height="20" style="filter: invert(1);"> Discord</a>
+                <a href="#" class="social-link" onclick="alert('Suivez-nous sur Facebook !')"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/facebook.svg" alt="Facebook" width="20" height="20" style="filter: invert(1);"> Facebook</a>
+                <a href="#" class="social-link" onclick="alert('Rejoignez notre Instagram !')"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/instagram.svg" alt="Instagram" width="20" height="20" style="filter: invert(1);"> Instagram</a>
+            </div>
+            <div class="parrainage-box">
+                <span>🎁 <span data-i18n="parrainage">Parrainage</span></span>
+                <span data-i18n="parrainage_texte">Invite un ami → 500 💎 + 1M$</span>
+                <button class="parrainage-btn" onclick="alert('Lien de parrainage copié !')" data-i18n="inviter">INVITER</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Global -->
+    <script src="js/main.js"></script>
+    
+    <script>
+        // ===== GESTIONNAIRE AUDIO =====
+        const audio = document.getElementById('bgMusic');
+        const playBtn = document.getElementById('playMusicBtn');
+        let isPlaying = false;
+        audio.volume = 0.2;
+        window.addEventListener('load', function() {
+            audio.play().then(() => { isPlaying = true; playBtn.innerHTML = '<i class="fas fa-volume-up"></i>'; playBtn.classList.add('playing'); })
+            .catch(error => { playBtn.innerHTML = '<i class="fas fa-play"></i>'; });
+        });
+        playBtn.addEventListener('click', function() {
+            if (isPlaying) { audio.pause(); playBtn.innerHTML = '<i class="fas fa-play"></i>'; playBtn.classList.remove('playing'); isPlaying = false; }
+            else { audio.play(); playBtn.innerHTML = '<i class="fas fa-volume-up"></i>'; playBtn.classList.add('playing'); isPlaying = true; }
+        });
+
+        // ===== TIMERS =====
+        function updateTimers() {
+            const now = new Date();
+            const roundEnd = new Date(now); roundEnd.setDate(roundEnd.getDate() + 14); roundEnd.setHours(12, 20, 0);
+            const diffRound = roundEnd - now;
+            if (diffRound > 0) {
+                const d = Math.floor(diffRound / (1000 * 60 * 60 * 24));
+                const h = Math.floor((diffRound % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const m = Math.floor((diffRound % (1000 * 60 * 60)) / (1000 * 60));
+                document.getElementById('roundTimer').textContent = `${d}j ${h}h ${m}m`;
+                document.getElementById('roundDate').textContent = `Prochain changement: ${d}j ${h}h`;
+            }
+            const bonusTimer = document.getElementById('bonusTimer');
+            let time = bonusTimer.textContent.split(':'); let minutes = parseInt(time[0]); let seconds = parseInt(time[1]);
+            seconds--; if (seconds < 0) { seconds = 59; minutes--; if (minutes < 0) { minutes = 59; seconds = 59; } }
+            bonusTimer.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+        setInterval(updateTimers, 1000);
+
+        // ===== DONNÉES JOUEUR =====
+        let money = 1245000;
+        let diamonds = 3500;
+        let currentFamille = 'noctera';
+        
+        // ===== COULEURS DES FAMILLES =====
+        const familleColors = { 'noctera': '#4A6B70', 'dravello': '#8B4513', 'bellarco': '#2C3E50', 'valtorio': '#800020', 'montelaro': '#556B2F' };
+        const familleNoms = { 'noctera': 'Famiglia Noctera', 'dravello': 'Famiglia Dravello', 'bellarco': 'Famiglia Bellarco', 'valtorio': 'Famiglia Valtorio', 'montelaro': 'Famiglia Montelaro' };
+
+        // ===== DONNÉES DES MEMBRES =====
+        const membres = {
+            parrain: { nom: 'Don Corleone', famille: 'noctera', grade: 'Parrain', niveau: 50, argent: 8200000, armes: { '9mm': 2500, 'AK47': 1200, 'Thompson': 800 }, armures: { 'Gilets simples': 1500, 'Gilets renforcés': 600 }, hommes: { 'Gardes': 5000, 'Gangsters': 8000, 'Tueurs': 3000 }, travailleurs: { 'Braqueurs': 1200, 'Tricheurs': 800, 'Faussaires': 600 }, ressources: { 'Vans': 45, 'Tabac': 3000, 'Alcool': 2500 }, avatar: 'D' },
+            souschefs: [
+                { nom: 'Sonny', famille: 'noctera', grade: 'Sous-Chef', niveau: 45, argent: 4200000, armes: { '9mm': 1800, 'AK47': 900, 'Thompson': 600 }, armures: { 'Gilets simples': 1000, 'Gilets renforcés': 400 }, hommes: { 'Gardes': 3500, 'Gangsters': 5500, 'Tueurs': 2000 }, travailleurs: { 'Braqueurs': 900, 'Tricheurs': 600, 'Faussaires': 450 }, ressources: { 'Vans': 32, 'Tabac': 2200, 'Alcool': 1800 }, avatar: 'S' },
+                { nom: 'Michael', famille: 'noctera', grade: 'Sous-Chef', niveau: 48, argent: 5100000, armes: { '9mm': 1600, 'AK47': 800, 'Thompson': 550 }, armures: { 'Gilets simples': 900, 'Gilets renforcés': 350 }, hommes: { 'Gardes': 3200, 'Gangsters': 4800, 'Tueurs': 1800 }, travailleurs: { 'Braqueurs': 850, 'Tricheurs': 550, 'Faussaires': 420 }, ressources: { 'Vans': 28, 'Tabac': 2000, 'Alcool': 1600 }, avatar: 'M' },
+                { nom: 'Tom', famille: 'noctera', grade: 'Sous-Chef', niveau: 42, argent: 3800000, armes: { '9mm': 1200, 'AK47': 600, 'Thompson': 400 }, armures: { 'Gilets simples': 700, 'Gilets renforcés': 250 }, hommes: { 'Gardes': 2800, 'Gangsters': 3500, 'Tueurs': 1200 }, travailleurs: { 'Braqueurs': 700, 'Tricheurs': 450, 'Faussaires': 350 }, ressources: { 'Vans': 22, 'Tabac': 1600, 'Alcool': 1300 }, avatar: 'T' }
+            ],
+            capos: [
+                { nom: 'Luca', famille: 'noctera', grade: 'Capo', niveau: 38, argent: 2500000, armes: { '9mm': 1000, 'AK47': 500, 'Thompson': 350 }, armures: { 'Gilets simples': 600, 'Gilets renforcés': 200 }, hommes: { 'Gardes': 2200, 'Gangsters': 2800, 'Tueurs': 900 }, travailleurs: { 'Braqueurs': 600, 'Tricheurs': 380, 'Faussaires': 300 }, ressources: { 'Vans': 18, 'Tabac': 1300, 'Alcool': 1000 }, avatar: 'L' },
+                { nom: 'Peter', famille: 'noctera', grade: 'Capo', niveau: 35, argent: 2100000, armes: { '9mm': 900, 'AK47': 450, 'Thompson': 320 }, armures: { 'Gilets simples': 550, 'Gilets renforcés': 180 }, hommes: { 'Gardes': 2000, 'Gangsters': 2500, 'Tueurs': 800 }, travailleurs: { 'Braqueurs': 550, 'Tricheurs': 350, 'Faussaires': 280 }, ressources: { 'Vans': 16, 'Tabac': 1200, 'Alcool': 900 }, avatar: 'P' },
+                { nom: 'Rocco', famille: 'noctera', grade: 'Capo', niveau: 32, argent: 1800000, armes: { '9mm': 800, 'AK47': 400, 'Thompson': 280 }, armures: { 'Gilets simples': 500, 'Gilets renforcés': 150 }, hommes: { 'Gardes': 1800, 'Gangsters': 2200, 'Tueurs': 700 }, travailleurs: { 'Braqueurs': 500, 'Tricheurs': 320, 'Faussaires': 250 }, ressources: { 'Vans': 14, 'Tabac': 1000, 'Alcool': 800 }, avatar: 'R' },
+                { nom: 'Frank', famille: 'noctera', grade: 'Capo', niveau: 30, argent: 1550000, armes: { '9mm': 750, 'AK47': 380, 'Thompson': 250 }, armures: { 'Gilets simples': 450, 'Gilets renforcés': 130 }, hommes: { 'Gardes': 1600, 'Gangsters': 2000, 'Tueurs': 600 }, travailleurs: { 'Braqueurs': 450, 'Tricheurs': 300, 'Faussaires': 220 }, ressources: { 'Vans': 12, 'Tabac': 900, 'Alcool': 700 }, avatar: 'F' },
+                { nom: 'Tony', famille: 'noctera', grade: 'Capo', niveau: 28, argent: 1300000, armes: { '9mm': 700, 'AK47': 350, 'Thompson': 220 }, armures: { 'Gilets simples': 400, 'Gilets renforcés': 110 }, hommes: { 'Gardes': 1400, 'Gangsters': 1800, 'Tueurs': 500 }, travailleurs: { 'Braqueurs': 400, 'Tricheurs': 280, 'Faussaires': 200 }, ressources: { 'Vans': 10, 'Tabac': 800, 'Alcool': 600 }, avatar: 'T' }
+            ],
+            soldats: [
+                { nom: 'Vincent', famille: 'noctera', grade: 'Soldat', niveau: 26, argent: 1100000, armes: { '9mm': 650, 'AK47': 320, 'Thompson': 200 }, armures: { 'Gilets simples': 350, 'Gilets renforcés': 90 }, hommes: { 'Gardes': 1200, 'Gangsters': 1600, 'Tueurs': 450 }, travailleurs: { 'Braqueurs': 350, 'Tricheurs': 250, 'Faussaires': 180 }, ressources: { 'Vans': 8, 'Tabac': 700, 'Alcool': 500 }, avatar: 'V' },
+                { nom: 'Sal', famille: 'noctera', grade: 'Soldat', niveau: 24, argent: 950000, armes: { '9mm': 600, 'AK47': 300, 'Thompson': 180 }, armures: { 'Gilets simples': 300, 'Gilets renforcés': 70 }, hommes: { 'Gardes': 1000, 'Gangsters': 1400, 'Tueurs': 400 }, travailleurs: { 'Braqueurs': 300, 'Tricheurs': 220, 'Faussaires': 160 }, ressources: { 'Vans': 6, 'Tabac': 600, 'Alcool': 400 }, avatar: 'S' },
+                { nom: 'Nick', famille: 'noctera', grade: 'Soldat', niveau: 22, argent: 800000, armes: { '9mm': 550, 'AK47': 280, 'Thompson': 160 }, armures: { 'Gilets simples': 250, 'Gilets renforcés': 50 }, hommes: { 'Gardes': 800, 'Gangsters': 1200, 'Tueurs': 350 }, travailleurs: { 'Braqueurs': 250, 'Tricheurs': 200, 'Faussaires': 140 }, ressources: { 'Vans': 4, 'Tabac': 500, 'Alcool': 300 }, avatar: 'N' },
+                { nom: 'Paulie', famille: 'noctera', grade: 'Soldat', niveau: 20, argent: 650000, armes: { '9mm': 400, 'AK47': 200, 'Thompson': 120 }, armures: { 'Gilets simples': 200, 'Gilets renforcés': 30 }, hommes: { 'Gardes': 600, 'Gangsters': 800, 'Tueurs': 200 }, travailleurs: { 'Braqueurs': 200, 'Tricheurs': 150, 'Faussaires': 100 }, ressources: { 'Vans': 3, 'Tabac': 400, 'Alcool': 250 }, avatar: 'P' },
+                { nom: 'Carlo', famille: 'noctera', grade: 'Soldat', niveau: 18, argent: 500000, armes: { '9mm': 350, 'AK47': 180, 'Thompson': 100 }, armures: { 'Gilets simples': 180, 'Gilets renforcés': 20 }, hommes: { 'Gardes': 500, 'Gangsters': 600, 'Tueurs': 150 }, travailleurs: { 'Braqueurs': 180, 'Tricheurs': 130, 'Faussaires': 80 }, ressources: { 'Vans': 2, 'Tabac': 300, 'Alcool': 200 }, avatar: 'C' },
+                { nom: 'Bruno', famille: 'noctera', grade: 'Soldat', niveau: 16, argent: 380000, armes: { '9mm': 300, 'AK47': 150, 'Thompson': 80 }, armures: { 'Gilets simples': 150, 'Gilets renforcés': 15 }, hommes: { 'Gardes': 400, 'Gangsters': 500, 'Tueurs': 120 }, travailleurs: { 'Braqueurs': 150, 'Tricheurs': 100, 'Faussaires': 60 }, ressources: { 'Vans': 1, 'Tabac': 250, 'Alcool': 150 }, avatar: 'B' }
+            ]
+        };
+
+        // ===== LISTE DE MOTS INTERDITS =====
+        const motsInterdits = ['con', 'putain', 'merde', 'salope', 'enculé', 'bâtard', 'connard', 'pute', 'fuck', 'shit', 'asshole', 'bitch'];
+
+        // ===== MISE À JOUR DU THÈME FAMILLE =====
+        function updateFamilleTheme(familleId) {
+            document.getElementById('familleTitle').className = `page-title ${familleId}`;
+            document.getElementById('familleTitle').textContent = `⚜️ ${familleNoms[familleId]} ⚜️`;
+            document.getElementById('familleNom').textContent = familleNoms[familleId];
+        }
+
+        // ===== AFFICHAGE DE L'ARBRE FAMILIAL =====
+        function displayArbreFamille() {
+            const container = document.getElementById('arbreFamille');
+            let html = '';
+
+            // Niveau Parrain
+            html += `<div class="arbre-niveau"><div class="niveau-titre">PARRAIN</div><div class="niveau-contenu">`;
+            html += `<div class="membre-card parrain ${membres.parrain.famille}" onclick='showPlayerProfile("parrain", "${membres.parrain.nom}", "allie")'>`;
+            html += `<div class="membre-avatar">${membres.parrain.avatar}</div>`;
+            html += `<div class="membre-nom">${membres.parrain.nom}</div>`;
+            html += `<div class="membre-grade">${membres.parrain.grade}</div>`;
+            html += `<div class="membre-detail">Niv.${membres.parrain.niveau}</div>`;
+            html += `</div></div></div>`;
+
+            // Niveau Sous-Chefs
+            html += `<div class="arbre-niveau"><div class="niveau-titre">SOUS-CHEFS</div><div class="niveau-contenu">`;
+            membres.souschefs.forEach(s => {
+                html += `<div class="membre-card ${s.famille}" onclick='showPlayerProfile("souschef", "${s.nom}", "allie")'>`;
+                html += `<div class="membre-avatar">${s.avatar}</div>`;
+                html += `<div class="membre-nom">${s.nom}</div>`;
+                html += `<div class="membre-grade">${s.grade}</div>`;
+                html += `<div class="membre-detail">Niv.${s.niveau}</div>`;
+                html += `</div>`;
+            });
+            html += `</div></div>`;
+
+            // Niveau Capos
+            html += `<div class="arbre-niveau"><div class="niveau-titre">CAPOS</div><div class="niveau-contenu">`;
+            membres.capos.forEach(c => {
+                html += `<div class="membre-card ${c.famille}" onclick='showPlayerProfile("capo", "${c.nom}", "allie")'>`;
+                html += `<div class="membre-avatar">${c.avatar}</div>`;
+                html += `<div class="membre-nom">${c.nom}</div>`;
+                html += `<div class="membre-grade">${c.grade}</div>`;
+                html += `<div class="membre-detail">Niv.${c.niveau}</div>`;
+                html += `</div>`;
+            });
+            html += `</div></div>`;
+
+            // Niveau Soldats
+            html += `<div class="arbre-niveau"><div class="niveau-titre">SOLDATS</div><div class="niveau-contenu">`;
+            membres.soldats.forEach(s => {
+                html += `<div class="membre-card ${s.famille}" onclick='showPlayerProfile("soldat", "${s.nom}", "allie")'>`;
+                html += `<div class="membre-avatar">${s.avatar}</div>`;
+                html += `<div class="membre-nom">${s.nom}</div>`;
+                html += `<div class="membre-grade">${s.grade}</div>`;
+                html += `<div class="membre-detail">Niv.${s.niveau}</div>`;
+                html += `</div>`;
+            });
+            html += `</div></div>`;
+
+            container.innerHTML = html;
+            document.getElementById('membresCount').textContent = `${1 + membres.souschefs.length + membres.capos.length + membres.soldats.length} membres`;
+        }
+
+        // ===== PROFIL JOUEUR =====
+        function showMyProfile() { showPlayerProfile('moi', 'VitoLuciano', 'moi'); }
+        
+        function showPlayerProfile(type, nom, relation) {
+            let player;
+            if (type === 'moi') {
+                player = { nom: 'VitoLuciano', famille: currentFamille, familleNom: familleNoms[currentFamille], grade: 'Capo', niveau: 32, argent: money, armes: { '9mm': 1000, 'AK47': 540, 'Thompson': 820 }, armures: { 'Gilets simples': 980, 'Gilets renforcés': 420 }, hommes: { 'Gardes': 2500, 'Gangsters': 3200, 'Tueurs': 1800 }, travailleurs: { 'Braqueurs': 890, 'Tricheurs': 450, 'Faussaires': 380 }, ressources: { 'Vans': 24, 'Tabac': 1200, 'Alcool': 950 } };
+            } else if (type === 'parrain') { player = membres.parrain; }
+            else if (type === 'souschef') { player = membres.souschefs.find(b => b.nom === nom); }
+            else if (type === 'capo') { player = membres.capos.find(c => c.nom === nom); }
+            else if (type === 'soldat') { player = membres.soldats.find(s => s.nom === nom); }
+            if (!player) return;
+
+            const popup = document.getElementById('playerPopup');
+            const content = document.getElementById('popupContent');
+            const header = document.getElementById('popupHeader');
+            const familleClass = player.famille || currentFamille;
+            content.className = `popup-content ${familleClass}`;
+            header.className = `popup-header ${familleClass}`;
+            
+            document.getElementById('popupNom').textContent = player.nom;
+            document.getElementById('popupFamille').textContent = player.familleNom || familleNoms[player.famille] || familleNoms[currentFamille];
+            const status = document.getElementById('popupStatus');
+            status.textContent = relation === 'moi' ? 'MOI' : (relation === 'ennemi' ? 'ENNEMI' : 'ALLIÉ');
+            status.className = `popup-status ${relation === 'moi' ? 'moi' : (relation === 'ennemi' ? 'ennemi' : 'allie')}`;
+            
+            // Argent avec la même couleur que les autres valeurs
+            document.getElementById('popupArgentValue').textContent = player.argent.toLocaleString() + ' $';
+            
+            document.getElementById('popupArmes').innerHTML = Object.entries(player.armes).map(([k,v]) => `<div class="popup-stat-row"><span class="popup-stat-label">${k}</span><span class="popup-stat-value">${v.toLocaleString()}</span></div>`).join('');
+            document.getElementById('popupArmures').innerHTML = Object.entries(player.armures).map(([k,v]) => `<div class="popup-stat-row"><span class="popup-stat-label">${k}</span><span class="popup-stat-value">${v.toLocaleString()}</span></div>`).join('');
+            document.getElementById('popupHommes').innerHTML = Object.entries(player.hommes).map(([k,v]) => `<div class="popup-stat-row"><span class="popup-stat-label">${k}</span><span class="popup-stat-value">${v.toLocaleString()}</span></div>`).join('');
+            document.getElementById('popupTravailleurs').innerHTML = Object.entries(player.travailleurs).map(([k,v]) => `<div class="popup-stat-row"><span class="popup-stat-label">${k}</span><span class="popup-stat-value">${v.toLocaleString()}</span></div>`).join('');
+            document.getElementById('popupRessources').innerHTML = Object.entries(player.ressources).map(([k,v]) => `<div class="popup-stat-row"><span class="popup-stat-label">${k}</span><span class="popup-stat-value">${v.toLocaleString()}</span></div>`).join('');
+            popup.classList.add('show');
+        }
+        
+        function closePlayerPopup() { document.getElementById('playerPopup').classList.remove('show'); }
+
+        // ===== CHAT =====
+        function checkEnter(event) { if (event.key === 'Enter') sendMessage(); }
+        function censorMessage(message) {
+            let censored = message;
+            motsInterdits.forEach(mot => { const regex = new RegExp(mot, 'gi'); censored = censored.replace(regex, '*'.repeat(mot.length)); });
+            return censored;
+        }
+        function sendMessage() {
+            const input = document.getElementById('chatInput'); let message = input.value.trim(); if (!message) return;
+            const censoredMessage = censorMessage(message); const isCensored = censoredMessage !== message;
+            const messagesDiv = document.getElementById('chatMessages'); const now = new Date(); const time = `${now.getHours()}:${now.getMinutes().toString().padStart(2, '0')}`;
+            const messageHtml = `<div class="chat-message"><div class="message-header"><span class="message-author">VitoLuciano</span><span class="message-time">${time}</span></div><div class="message-content ${isCensored ? 'censored' : ''}">${censoredMessage}</div></div>`;
+            messagesDiv.insertAdjacentHTML('beforeend', messageHtml); messagesDiv.scrollTop = messagesDiv.scrollHeight; input.value = '';
+            if (isCensored) showNotification('Message censuré (langage inapproprié)');
+            setTimeout(() => {
+                const reponses = ["Bien reçu 👍", "On compte sur toi !", "Parfait, j'arrive", "💪💪💪"];
+                const reponse = reponses[Math.floor(Math.random() * reponses.length)];
+                const reponseHtml = `<div class="chat-message"><div class="message-header"><span class="message-author">Don Corleone</span><span class="message-time">${new Date().getHours()}:${new Date().getMinutes().toString().padStart(2, '0')}</span></div><div class="message-content">${reponse}</div></div>`;
+                messagesDiv.insertAdjacentHTML('beforeend', reponseHtml); messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            }, 2000);
+        }
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `position: fixed; top: 20px; right: 20px; background: var(--gris-anthracite); border: 2px solid var(--or-vieilli); border-radius: 10px; padding: 1rem; color: var(--blanc-pur); font-family: 'Cinzel', serif; z-index: 9999; animation: slideIn 0.3s ease; box-shadow: 0 0 20px rgba(195, 154, 91, 0.3);`;
+            notification.textContent = message; document.body.appendChild(notification);
+            setTimeout(() => { notification.style.animation = 'slideOut 0.3s ease'; setTimeout(() => { document.body.removeChild(notification); }, 300); }, 2000);
+        }
+
+        // ===== TRADUCTIONS =====
+        const translations = {
+            fr: { menu_regles: "RÈGLES", menu_recrutement: "RECRUTEMENT", menu_production: "PRODUCTION", menu_villes: "VILLES", menu_famille: "FAMILLE", menu_podium: "PODIUM", menu_profil: "PROFIL", menu_banque: "BANQUE", titre_mafia: "MAFIA", titre_famiglia: "FAMIGLIA", fin_round: "Fin du round :", cadeaux_round: "Cadeaux du round", bonus_diamonds: "Bonus diamonds dans :", joueur_nom: "VitoLuciano", joueur_role: "Capo • P2", argent: "Argent", diamonds: "Diamonds", revenu_horaire: "Revenu horaire", gilet_simple: "Gilets pare-balles", gilet_renforce: "Gilets renforcés", garde_corps: "Garde du corps", gangsters: "Gangsters", tueurs: "Tueurs", vans: "Vans", tabac: "Tabac", alcool: "Alcool", braqueurs: "Braqueurs", tricheurs: "Tricheurs", faussaires: "Faussaires", titre_armes: "ARMES & ARMURES", titre_hommes: "HOMMES", titre_travailleurs: "TRAVAILLEURS", titre_ressources: "RESSOURCES", famille_fixed: "⚜️ La famille est fixée pour ce round ⚜️", membres_clan: "Membres du Clan", chat_groupe: "💬 Chat du Clan", chat_placeholder: "Votre message...", envoyer: "ENVOYER", ville_paris: "Paris", parrainage: "Parrainage", parrainage_texte: "Invite un ami → 500 💎 + 1M$", inviter: "INVITER" },
+            en: { menu_regles: "RULES", menu_recrutement: "RECRUITMENT", menu_production: "PRODUCTION", menu_villes: "CITIES", menu_famille: "FAMILY", menu_podium: "PODIUM", menu_profil: "PROFILE", menu_banque: "BANK", titre_mafia: "MAFIA", titre_famiglia: "FAMILY", fin_round: "Round end:", cadeaux_round: "Round gifts", bonus_diamonds: "Bonus diamonds in:", joueur_nom: "VitoLuciano", joueur_role: "Capo • P2", argent: "Money", diamonds: "Diamonds", revenu_horaire: "Hourly income", gilet_simple: "Bulletproof vest", gilet_renforce: "Reinforced vests", garde_corps: "Bodyguard", gangsters: "Gangsters", tueurs: "Killers", vans: "Vans", tabac: "Tobacco", alcool: "Alcohol", braqueurs: "Robbers", tricheurs: "Cheaters", faussaires: "Forgers", titre_armes: "WEAPONS & ARMOR", titre_hommes: "MEN", titre_travailleurs: "WORKERS", titre_ressources: "RESOURCES", famille_fixed: "⚜️ The family is fixed for this round ⚜️", membres_clan: "Clan Members", chat_groupe: "💬 Clan Chat", chat_placeholder: "Your message...", envoyer: "SEND", ville_paris: "Paris", parrainage: "Sponsorship", parrainage_texte: "Invite a friend → 500 💎 + $1M", inviter: "INVITE" },
+            de: { menu_regles: "REGELN", menu_recrutement: "REKRUTIERUNG", menu_production: "PRODUKTION", menu_villes: "STÄDTE", menu_famille: "FAMILIE", menu_podium: "PODIUM", menu_profil: "PROFIL", menu_banque: "BANK", titre_mafia: "MAFIA", titre_famiglia: "FAMILIE", fin_round: "Rundenende:", cadeaux_round: "Rundengeschenke", bonus_diamonds: "Bonus-Diamanten in:", joueur_nom: "VitoLuciano", joueur_role: "Capo • P2", argent: "Geld", diamonds: "Diamanten", revenu_horaire: "Stundeneinkommen", gilet_simple: "Kugelsichere Weste", gilet_renforce: "Verstärkte Westen", garde_corps: "Leibwächter", gangsters: "Gangster", tueurs: "Killer", vans: "Lieferwagen", tabac: "Tabak", alcool: "Alkohol", braqueurs: "Räuber", tricheurs: "Betrüger", faussaires: "Fälscher", titre_armes: "WAFFEN & RÜSTUNG", titre_hommes: "MÄNNER", titre_travailleurs: "ARBEITER", titre_ressources: "RESSOURCEN", famille_fixed: "⚜️ Die Familie ist für diese Runde festgelegt ⚜️", membres_clan: "Clan-Mitglieder", chat_groupe: "💬 Clan-Chat", chat_placeholder: "Ihre Nachricht...", envoyer: "SENDEN", ville_paris: "Paris", parrainage: "Patenschaft", parrainage_texte: "Lade einen Freund ein → 500 💎 + 1M$", inviter: "EINLADEN" }
+        };
+        let currentLang = 'fr';
+        function setLang(lang) {
+            currentLang = lang;
+            document.querySelectorAll('.lang-btn').forEach(btn => { btn.classList.remove('active'); if (btn.textContent.includes(lang.toUpperCase()) || (lang === 'de' && btn.textContent.includes('DE'))) btn.classList.add('active'); });
+            document.querySelectorAll('[data-i18n]').forEach(el => { const key = el.getAttribute('data-i18n'); if (translations[lang] && translations[lang][key]) el.textContent = translations[lang][key]; });
+        }
+
+        // Initialisation
+        setLang('fr');
+        displayArbreFamille();
+        updateFamilleTheme(currentFamille);
+        
+        // Animations CSS
+        const style = document.createElement('style');
+        style.textContent = `@keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } } @keyframes slideOut { from { transform: translateX(0); opacity: 1; } to { transform: translateX(100%); opacity: 0; } }`;
+        document.head.appendChild(style);
+    </script>
+<!-- JavaScript Global -->
+<script src="js/main.js"></script></body>
+</html>
